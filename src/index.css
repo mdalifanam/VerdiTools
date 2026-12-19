@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #ffffff;
+  --color-brand-900: #14532d;
+  --color-brand-800: #166534;
+  --color-brand-100: #dcfce7;
+  --color-brand-50: #f0fdf4;
+  --color-border-subtle: #e5e7eb;
+  --color-text-main: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-surface-muted: #f9fafb;
+
+  --font-display: "Oswald", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-text-main);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: 0.005em;
+    font-weight: 500;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #166534;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth subtle micro-interactions */
+.vt-transition {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vt-card-hover {
+  transition-property: transform, box-shadow, border-color, background-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vt-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #bbf7d0;
+  box-shadow: 0 10px 30px -14px rgba(20, 83, 45, 0.1);
+}
+
+.vt-nav-link {
+  position: relative;
+}
+
+.vt-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: #14532d;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vt-nav-link:hover::after,
+.vt-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Subtle accordion panel transition */
+.vt-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+
+.vt-accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.vt-accordion-inner {
+  overflow: hidden;
+}
+
+/* Crisp output reveal transition */
+@keyframes vt-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vt-reveal {
+  animation: vt-reveal-up 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .vt-transition,
+  .vt-card-hover,
+  .vt-nav-link::after,
+  .vt-accordion-content {
+    transition: none !important;
+  }
+
+  .vt-reveal {
+    animation: none !important;
+  }
+
+  .vt-card-hover:hover {
+    transform: none;
+  }
+}

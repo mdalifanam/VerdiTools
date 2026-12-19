@@ -1,0 +1,6 @@
+{
+  "name": "VerdiTools",
+  "description": "Simple Tools. Better Work. Free, fast, privacy-friendly online tools designed to make everyday tasks easier.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
