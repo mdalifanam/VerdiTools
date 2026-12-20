@@ -44,7 +44,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
  * Add a new entry here when launching a new tool page.
  */
 export const TOOLS_REGISTRY: ToolEntry[] = [
-  {
+    {
     id: 'word-counter',
     name: 'Word Counter',
     slug: 'word-counter',
@@ -53,11 +53,15 @@ export const TOOLS_REGISTRY: ToolEntry[] = [
     shortLabel: 'Count & readability',
     description: 'Count words, characters, sentences, reading time, readability, and platform limits.',
     keywords: [
+      'word counter',
       'word count',
+      'online word counter',
       'character counter',
+      'character count',
       'sentence counter',
       'paragraph count',
       'reading time',
+      'reading time calculator',
       'speaking time',
       'readability',
       'text analyzer',
@@ -93,7 +97,7 @@ export const TOOLS_REGISTRY: ToolEntry[] = [
     iconName: 'CaseSensitive',
     addedAt: '2026-12-18',
   },
-  {
+    {
     id: 'age-calculator',
     name: 'Age Calculator',
     slug: 'age-calculator',
@@ -103,11 +107,15 @@ export const TOOLS_REGISTRY: ToolEntry[] = [
     description: 'Calculate exact age, next birthday countdown, total days lived, zodiac, and milestones.',
     keywords: [
       'age calculator',
-      'birthday',
-      'exact age',
+      'calculate age',
+      'age calculator by date of birth',
       'how old am i',
+      'exact age',
+      'age in days',
       'days lived',
+      'how many days old am i',
       'next birthday',
+      'birthday countdown',
       'zodiac',
       'date of birth',
       'milestone',
