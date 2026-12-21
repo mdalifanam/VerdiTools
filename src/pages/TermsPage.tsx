@@ -45,7 +45,7 @@ export function TermsPage() {
         <h1 className="font-display text-[clamp(2.25rem,4vw,3.1rem)] font-medium leading-[1.1] tracking-[-0.005em] text-[#14532D]">
           Terms &amp; Conditions
         </h1>
-        <p className="mt-3 text-sm text-[#6B7280]">Last updated: December 18, 2026</p>
+        <p className="mt-3 text-sm text-[#6B7280]">Last updated: December 21, 2026</p>
 
         <div className="mt-10 space-y-9 border-t border-[#E5E7EB] pt-10 text-[15px] leading-[1.78] text-[#374151]">
           <section>
@@ -78,8 +78,8 @@ export function TermsPage() {
             <p className="mt-3">
               You retain full ownership and responsibility for any text or material you
               process using VerdiTools. Because calculations run locally in your
-              browser, we do not claim any license or right over the content you paste
-              into the Word Counter.
+              browser, we do not claim any license or right over the text or dates you
+              enter into the Word Counter, Case Converter or Age Calculator.
             </p>
           </section>
 
@@ -89,10 +89,11 @@ export function TermsPage() {
             </h2>
             <p className="mt-3">
               Tools on VerdiTools are provided &ldquo;as is&rdquo; without warranties
-              of any kind. While we work to keep counts, estimates, and formatting
-              logic accurate, automated sentence segmentation and reading-time
-              estimates can vary slightly from other editors or publication software.
-              Please verify critical figures whenever strict compliance is required.
+              of any kind. While we work to keep counts, conversions, date calculations and
+              estimates accurate, automated sentence segmentation, title-case rules,
+              reading-time estimates and age results can differ slightly from other
+              software or official records. Please verify critical figures, such as
+              legal ages or strict word limits, whenever compliance is required.
             </p>
           </section>
 

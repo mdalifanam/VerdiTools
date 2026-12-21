@@ -5,6 +5,8 @@ export const SITE_CONFIG = {
   url: 'https://tools.shavesmartly.com',
   contactEmail: 'alifanam3210@gmail.com',
   locale: 'en_US',
+  /** 1200x630 PNG placed in /public. Used for Google Discover, WhatsApp, Facebook, X, LinkedIn previews. */
+  ogImage: '/og-image.png',
   /**
    * Future AdSense integration flag.
    * Keep false until approved and configured with real publisher/slot IDs.

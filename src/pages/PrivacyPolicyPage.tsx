@@ -9,7 +9,7 @@ export function PrivacyPolicyPage() {
     applyPageSeo({
       title: 'Privacy Policy — VerdiTools',
       description:
-        'Read how VerdiTools protects your privacy. All Word Counter processing runs locally in your browser without uploading your text.',
+                'How VerdiTools handles your data. The Word Counter, Case Converter and Age Calculator run locally in your browser, and we never upload your text or dates.',
       path: '/privacy-policy',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -45,7 +45,7 @@ export function PrivacyPolicyPage() {
         <h1 className="font-display text-[clamp(2.25rem,4vw,3.1rem)] font-medium leading-[1.1] tracking-[-0.005em] text-[#14532D]">
           Privacy Policy
         </h1>
-        <p className="mt-3 text-sm text-[#6B7280]">Last updated: December 18, 2026</p>
+        <p className="mt-3 text-sm text-[#6B7280]">Last updated: December 21, 2026</p>
 
         <div className="mt-10 space-y-9 border-t border-[#E5E7EB] pt-10 text-[15px] leading-[1.78] text-[#374151]">
           <section>
@@ -62,13 +62,15 @@ export function PrivacyPolicyPage() {
 
           <section>
             <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              2. Text processed in our Word Counter
+                            2. Text and dates you enter into our tools
             </h2>
             <p className="mt-3">
-              All calculations in the VerdiTools Word Counter—including word count,
-              character count, sentence count, paragraph count, reading time, and word
-              frequency—run strictly inside your web browser. We do not transmit, log,
-              collect, or store the text you enter or paste into the tool.
+              Every VerdiTools tool runs strictly inside your web browser. This covers
+              the Word Counter (word, character, sentence and paragraph counts, reading
+              time and word frequency), the Case Converter (all 12 text formats) and the
+              Age Calculator (your date of birth and the dates you compare). We do not
+              transmit, log, collect, or store the text or dates you enter or paste
+              into these tools.
             </p>
           </section>
 

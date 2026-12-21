@@ -9,6 +9,7 @@ export function NotFoundPage() {
       title: 'Page Not Found — VerdiTools',
       description: 'The requested page could not be found on VerdiTools.',
       path: '/404',
+      noindex: true,
     });
   }, []);
 

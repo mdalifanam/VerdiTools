@@ -3,56 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VerdiTools — Simple Tools. Better Work.</title>
+    <title>VerdiTools: Free Online Word Counter, Case Converter &amp; Age Calculator</title>
     <meta name="google-site-verification" content="-DyiZQRSgV3OLB6nA87WOlEnhJlvxr28m5VW3ZrnqPI" />
     <meta
       name="description"
-      content="Free, fast, and privacy-friendly online tools designed to make everyday tasks easier. Start with our instant browser-based Word Counter."
+      content="Free online tools that run in your browser: Word Counter, Case Converter and Age Calculator. No sign-up, no uploads, instant results."
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://tools.shavesmartly.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#14532D" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="VerdiTools" />
-    <meta property="og:title" content="VerdiTools — Simple Tools. Better Work." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="VerdiTools: Free Online Word Counter, Case Converter &amp; Age Calculator" />
     <meta
       property="og:description"
-      content="Free, fast, and privacy-friendly online tools designed to make everyday tasks easier. Start with our instant browser-based Word Counter."
+      content="Free online tools that run in your browser: Word Counter, Case Converter and Age Calculator. No sign-up, no uploads, instant results."
     />
     <meta property="og:url" content="https://tools.shavesmartly.com/" />
+    <meta property="og:image" content="https://tools.shavesmartly.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VerdiTools: Simple Tools. Better Work." />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="VerdiTools — Simple Tools. Better Work." />
+    <meta name="twitter:title" content="VerdiTools: Free Online Word Counter, Case Converter &amp; Age Calculator" />
     <meta
       name="twitter:description"
-      content="Free, fast, and privacy-friendly online tools designed to make everyday tasks easier. Start with our instant browser-based Word Counter."
+      content="Free online tools that run in your browser: Word Counter, Case Converter and Age Calculator. No sign-up, no uploads, instant results."
     />
+    <meta name="twitter:image" content="https://tools.shavesmartly.com/og-image.png" />
 
-    <!-- Typography: Oswald (Display) & Manrope (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts are self-hosted through @fontsource (imported in src/main.tsx). No Google Fonts request. -->
 
-    <!-- Base WebSite JSON-LD -->
+    <!-- Site-wide structured data: WebSite + Organization -->
     <script type="application/ld+json" id="ld-base-website">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "VerdiTools",
-        "url": "https://tools.shavesmartly.com/",
-        "description": "Free online tools designed to make everyday tasks easier.",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://tools.shavesmartly.com/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tools.shavesmartly.com/#website",
+            "name": "VerdiTools",
+            "url": "https://tools.shavesmartly.com/",
+            "description": "Free online tools designed to make everyday tasks easier.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://tools.shavesmartly.com/#organization",
+            "name": "VerdiTools",
+            "url": "https://tools.shavesmartly.com/",
+            "logo": "https://tools.shavesmartly.com/favicon.svg",
+            "email": "alifanam3210@gmail.com"
+          }
+        ]
       }
     </script>
   </head>

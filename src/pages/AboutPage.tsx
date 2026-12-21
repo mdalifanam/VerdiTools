@@ -10,7 +10,7 @@ export function AboutPage() {
     applyPageSeo({
       title: 'About — VerdiTools',
       description:
-        'Learn about VerdiTools, our approach to clean, fast, privacy-friendly browser utilities, and what we are building next.',
+        'About VerdiTools: free, fast, privacy-friendly browser tools including a Word Counter, Case Converter and Age Calculator, and how we build them.',
       path: '/about',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -70,22 +70,68 @@ export function AboutPage() {
             </h2>
             <p className="mt-3">
               Every tool released on VerdiTools is designed to run locally in your web
-              browser whenever possible. When you paste a draft into our Word Counter,
-              your text stays on your device. No account is required, and no copy is
-              uploaded to a remote server for counting or word frequency checks.
+              browser whenever possible. When you paste a draft into our Word Counter or
+              enter a date of birth in our Age Calculator, it stays on your device. No
+              account is required, and nothing is uploaded to a remote server for
+              counting, converting or calculating.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              Growing thoughtfully over time
+              The tools available today
+            </h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-[#14532D]">
+              <li>
+                <Link href="/word-counter" className="font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]">
+                  Word Counter
+                </Link>
+                : words, characters, sentences, reading time, readability and character
+                limits for SEO titles and social posts.
+              </li>
+              <li>
+                <Link href="/case-converter" className="font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]">
+                  Case Converter
+                </Link>
+                : 12 formats including Title Case, UPPER CASE, camelCase, snake_case and
+                kebab-case.
+              </li>
+              <li>
+                <Link href="/age-calculator" className="font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]">
+                  Age Calculator
+                </Link>
+                : exact age in years, months and days, total days lived, birthday
+                countdown and milestones.
+              </li>
+            </ul>
+            <p className="mt-3">
+              New utilities are added one at a time, and each one is tested for accuracy
+              before it goes live.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
+              Who is behind VerdiTools
             </h2>
             <p className="mt-3">
-              VerdiTools launches with one complete, carefully tested tool: the Word
-              Counter. Behind the scenes, our platform is structured so new text
-              utilities, everyday calculators, image converters, PDF helpers, developer
-              tools, and productivity timers can be added one by one—each held to the
-              same clean design and accuracy standards.
+              VerdiTools is published by the team behind{' '}
+              <a
+                href="https://shavesmartly.com/"
+                className="font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]"
+              >
+                ShaveSmartly
+              </a>
+              , an independent men&rsquo;s grooming and electric shaver review site. If you
+              find a mistake in a tool or have an idea for a new one, we read every
+              message sent to our{' '}
+              <Link
+                href="/contact"
+                className="font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]"
+              >
+                contact page
+              </Link>
+              .
             </p>
           </section>
 

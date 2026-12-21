@@ -20,9 +20,9 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-8 sm:gap-12 md:col-span-7 md:justify-items-end">
             <div>
-              <h2 className="font-display text-sm font-semibold text-[#1F2937]">
+              <p className="font-display text-sm font-semibold text-[#1F2937]">
                 Tools &amp; Platform
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5">
                 {SITE_CONFIG.footerLinks.platform.map((item) => (
                   <li key={item.href}>
@@ -38,9 +38,9 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="font-display text-sm font-semibold text-[#1F2937]">
+              <p className="font-display text-sm font-semibold text-[#1F2937]">
                 Information
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5">
                 {SITE_CONFIG.footerLinks.company.map((item) => (
                   <li key={item.href}>

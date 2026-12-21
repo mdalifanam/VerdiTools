@@ -1,5 +1,6 @@
 import {Footer} from './components/Footer';
 import {Header} from './components/Header';
+import {RelatedTools} from './components/RelatedTools';
 import {RouterProvider, useRouter} from './components/Router';
 import {AboutPage} from './pages/AboutPage';
 import {AgeCalculatorPage} from './pages/AgeCalculatorPage';
@@ -12,6 +13,8 @@ import {NotFoundPage} from './pages/NotFoundPage';
 import {PrivacyPolicyPage} from './pages/PrivacyPolicyPage';
 import {TermsPage} from './pages/TermsPage';
 import {WordCounterPage} from './pages/WordCounterPage';
+
+const TOOL_PATHS = ['/word-counter', '/case-converter', '/age-calculator'];
 
 function AppRoutes() {
   const {pathname} = useRouter();
@@ -54,6 +57,7 @@ function AppRoutes() {
       <Header />
       <div id="main-content" className="flex-1">
         {renderPage()}
+        {TOOL_PATHS.includes(pathname) && <RelatedTools currentHref={pathname} />}
       </div>
       <Footer />
     </div>

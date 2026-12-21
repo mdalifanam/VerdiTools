@@ -72,9 +72,9 @@ export function HomePage() {
 
   useEffect(() => {
     applyPageSeo({
-      title: 'VerdiTools — Simple Tools. Better Work.',
+      title: 'VerdiTools: Free Online Word Counter, Case Converter & Age Calculator',
       description:
-        'Free, fast, and privacy-friendly online tools: Word Counter, Case Converter, and Age Calculator.',
+                'Free online tools that run in your browser: Word Counter, Case Converter and Age Calculator. No sign-up, no uploads, instant results.',
       path: '/',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -103,11 +103,13 @@ export function HomePage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#166534]">
             Free Online Tools
           </p>
-          <h1 className="mx-auto mt-4 max-w-3xl font-display text-[clamp(2.65rem,5.4vw,4.35rem)] font-medium leading-[1.06] tracking-[-0.005em] text-[#14532D]">
-            Simple Tools for Everyday Tasks
+                    <h1 className="mx-auto mt-4 max-w-3xl font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-medium leading-[1.06] tracking-[-0.005em] text-[#14532D]">
+            Free Online Tools: Word Counter, Case Converter &amp; Age Calculator
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-[16px] leading-[1.65] text-[#6B7280]">
-            Fast, lightweight utilities that open like an app right in your browser.
+                        Fast, private utilities that open like an app in your browser. Count words,
+            change text case or work out your exact age in seconds, with no account and
+            no uploads.
           </p>
 
           <div className="mx-auto mt-8 max-w-xl">
