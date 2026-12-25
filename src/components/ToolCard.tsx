@@ -1,11 +1,68 @@
-import {ArrowRight, CalendarClock, CaseSensitive, FileText} from 'lucide-react';
-import {getCategoryById, type ToolEntry} from '../lib/tools';
-import {Link} from './Router';
+
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUpDown,
+  BarChart2,
+  Binary,
+  Blocks,
+  Bot,
+  Braces,
+  CalendarClock,
+  CaseSensitive,
+  FileCode,
+  FileCode2,
+  FileDiff,
+  FilePenLine,
+  FileText,
+  Fingerprint,
+  FlipHorizontal2,
+  KeyRound,
+  Link as LinkIcon,
+  Link2,
+  Network,
+  Palette,
+  Regex,
+  Search,
+  Share2,
+  Sparkles,
+  Table2,
+  Tags,
+  Terminal,
+} from 'lucide-react';
+
+import { getCategoryById, type ToolEntry } from '../lib/tools';
+import { Link } from './Router';
 
 const TOOL_ICON_MAP = {
   FileText,
   CaseSensitive,
   CalendarClock,
+  Sparkles,
+  ArrowUpDown,
+  FileDiff,
+  FlipHorizontal2,
+  Braces,
+  FileCode,
+  Palette,
+  Terminal,
+  Binary,
+  Link2,
+  FileCode2,
+  Table2,
+  Fingerprint,
+  Regex,
+  KeyRound,
+  FilePenLine,
+  Tags,
+  Search,
+  Bot,
+  Network,
+  BarChart2,
+  Blocks,
+  Share2,
+  ArrowLeftRight,
+  Link: LinkIcon,
 } as const;
 
 interface ToolCardProps {
@@ -13,7 +70,7 @@ interface ToolCardProps {
   variant?: 'featured' | 'compact';
 }
 
-export function ToolCard({tool, variant = 'compact'}: ToolCardProps) {
+export function ToolCard({ tool, variant = 'compact' }: ToolCardProps) {
   const category = getCategoryById(tool.categoryId);
   const Icon = TOOL_ICON_MAP[tool.iconName] ?? FileText;
 
@@ -25,6 +82,7 @@ export function ToolCard({tool, variant = 'compact'}: ToolCardProps) {
             <div className="vt-transition inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#F0FDF4] text-[#14532D] ring-1 ring-[#DCFCE7] group-hover:bg-[#14532D] group-hover:text-white group-hover:ring-[#14532D]">
               <Icon size={25} strokeWidth={1.75} aria-hidden="true" />
             </div>
+
             <div className="max-w-xl">
               <p className="text-xs text-[#6B7280]">{category?.name}</p>
               <h3 className="mt-1 font-display text-[28px] font-medium leading-tight tracking-[0.005em] text-[#14532D]">
@@ -57,10 +115,13 @@ export function ToolCard({tool, variant = 'compact'}: ToolCardProps) {
         <div className="vt-transition inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0FDF4] text-[#14532D] ring-1 ring-[#DCFCE7] group-hover:bg-[#14532D] group-hover:text-white group-hover:ring-[#14532D]">
           <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
         </div>
+
         <p className="mt-4 text-xs text-[#6B7280]">{category?.name}</p>
+
         <h3 className="mt-1 font-display text-xl font-medium tracking-[0.005em] text-[#14532D]">
           {tool.name}
         </h3>
+
         <p className="mt-1.5 text-sm leading-relaxed text-[#6B7280]">
           {tool.description}
         </p>

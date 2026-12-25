@@ -5,16 +5,70 @@ import {RouterProvider, useRouter} from './components/Router';
 import {AboutPage} from './pages/AboutPage';
 import {AgeCalculatorPage} from './pages/AgeCalculatorPage';
 import {AllToolsPage} from './pages/AllToolsPage';
+import {Base64ToolPage} from './pages/Base64ToolPage';
 import {CaseConverterPage} from './pages/CaseConverterPage';
 import {CategoriesPage} from './pages/CategoriesPage';
 import {ContactPage} from './pages/ContactPage';
+import {CssFormatterPage} from './pages/CssFormatterPage';
+import {CsvJsonConverterPage} from './pages/CsvJsonConverterPage';
 import {HomePage} from './pages/HomePage';
+import {HtmlFormatterPage} from './pages/HtmlFormatterPage';
+import {JsFormatterPage} from './pages/JsFormatterPage';
+import {JsonFormatterPage} from './pages/JsonFormatterPage';
+import {JwtDecoderPage} from './pages/JwtDecoderPage';
+import {KeywordDensityPage} from './pages/KeywordDensityPage';
+import {MarkdownEditorPage} from './pages/MarkdownEditorPage';
+import {MetaTagGeneratorPage} from './pages/MetaTagGeneratorPage';
 import {NotFoundPage} from './pages/NotFoundPage';
+import {OgTwitterGeneratorPage} from './pages/OgTwitterGeneratorPage';
 import {PrivacyPolicyPage} from './pages/PrivacyPolicyPage';
+import {RedirectCheckerPage} from './pages/RedirectCheckerPage';
+import {RegexTesterPage} from './pages/RegexTesterPage';
+import {RobotsTxtGeneratorPage} from './pages/RobotsTxtGeneratorPage';
+import {SchemaGeneratorPage} from './pages/SchemaGeneratorPage';
+import {SeoSlugGeneratorPage} from './pages/SeoSlugGeneratorPage';
+import {SerpPreviewPage} from './pages/SerpPreviewPage';
+import {SitemapGeneratorPage} from './pages/SitemapGeneratorPage';
 import {TermsPage} from './pages/TermsPage';
+import {TextCleanerPage} from './pages/TextCleanerPage';
+import {TextDiffPage} from './pages/TextDiffPage';
+import {TextReverserPage} from './pages/TextReverserPage';
+import {TextSorterPage} from './pages/TextSorterPage';
+import {UrlEncoderPage} from './pages/UrlEncoderPage';
+import {UuidGeneratorPage} from './pages/UuidGeneratorPage';
 import {WordCounterPage} from './pages/WordCounterPage';
+import {XmlFormatterPage} from './pages/XmlFormatterPage';
 
-const TOOL_PATHS = ['/word-counter', '/case-converter', '/age-calculator'];
+const TOOL_PATHS = [
+  '/word-counter',
+  '/case-converter',
+  '/text-cleaner',
+  '/text-sorter',
+  '/text-diff',
+  '/text-reverser',
+  '/json-formatter',
+  '/html-formatter',
+  '/css-formatter',
+  '/js-formatter',
+  '/base64-tool',
+  '/url-encoder',
+  '/xml-formatter',
+  '/csv-json-converter',
+  '/uuid-generator',
+  '/regex-tester',
+  '/jwt-decoder',
+  '/markdown-editor',
+  '/meta-tag-generator',
+  '/serp-preview',
+  '/robots-txt-generator',
+  '/sitemap-generator',
+  '/keyword-density',
+  '/schema-generator',
+  '/og-twitter-generator',
+  '/redirect-checker',
+  '/seo-slug-generator',
+  '/age-calculator',
+];
 
 function AppRoutes() {
   const {pathname} = useRouter();
@@ -31,6 +85,56 @@ function AppRoutes() {
         return <WordCounterPage />;
       case '/case-converter':
         return <CaseConverterPage />;
+      case '/text-cleaner':
+        return <TextCleanerPage />;
+      case '/text-sorter':
+        return <TextSorterPage />;
+      case '/text-diff':
+        return <TextDiffPage />;
+      case '/text-reverser':
+        return <TextReverserPage />;
+      case '/json-formatter':
+        return <JsonFormatterPage />;
+      case '/html-formatter':
+        return <HtmlFormatterPage />;
+      case '/css-formatter':
+        return <CssFormatterPage />;
+      case '/js-formatter':
+        return <JsFormatterPage />;
+      case '/base64-tool':
+        return <Base64ToolPage />;
+      case '/url-encoder':
+        return <UrlEncoderPage />;
+      case '/xml-formatter':
+        return <XmlFormatterPage />;
+      case '/csv-json-converter':
+        return <CsvJsonConverterPage />;
+      case '/uuid-generator':
+        return <UuidGeneratorPage />;
+      case '/regex-tester':
+        return <RegexTesterPage />;
+      case '/jwt-decoder':
+        return <JwtDecoderPage />;
+      case '/markdown-editor':
+        return <MarkdownEditorPage />;
+      case '/meta-tag-generator':
+        return <MetaTagGeneratorPage />;
+      case '/serp-preview':
+        return <SerpPreviewPage />;
+      case '/robots-txt-generator':
+        return <RobotsTxtGeneratorPage />;
+      case '/sitemap-generator':
+        return <SitemapGeneratorPage />;
+      case '/keyword-density':
+        return <KeywordDensityPage />;
+      case '/schema-generator':
+        return <SchemaGeneratorPage />;
+      case '/og-twitter-generator':
+        return <OgTwitterGeneratorPage />;
+      case '/redirect-checker':
+        return <RedirectCheckerPage />;
+      case '/seo-slug-generator':
+        return <SeoSlugGeneratorPage />;
       case '/age-calculator':
         return <AgeCalculatorPage />;
       case '/about':

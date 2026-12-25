@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {Calculator, FileText} from 'lucide-react';
+import {Calculator, Code2, FileText, Globe} from 'lucide-react';
 import {Breadcrumb} from '../components/Breadcrumb';
 import {ToolAppTile} from '../components/ToolAppTile';
 import {applyPageSeo} from '../lib/seo';
@@ -8,6 +8,8 @@ import {getToolsByCategory, TOOL_CATEGORIES} from '../lib/tools';
 
 const CATEGORY_ICON_MAP = {
   FileText,
+  Code2,
+  Globe,
   Calculator,
 } as const;
 
@@ -16,7 +18,7 @@ export function CategoriesPage() {
     applyPageSeo({
       title: 'Categories — VerdiTools',
       description:
-        'Explore VerdiTools organized by category: Text Tools and Calculators.',
+        'Explore VerdiTools organized by category: Text Tools, Developer Tools, SEO Tools, and Calculators.',
       path: '/categories',
       jsonLd: {
         '@context': 'https://schema.org',

@@ -1,5 +1,15 @@
 import {useEffect} from 'react';
-import {ArrowRight, Calculator, FileText, Lock, Sparkles, UserCheck, Zap} from 'lucide-react';
+import {
+  ArrowRight,
+  Calculator,
+  Code2,
+  FileText,
+  Globe,
+  Lock,
+  Sparkles,
+  UserCheck,
+  Zap,
+} from 'lucide-react';
 import {AdPlaceholder} from '../components/AdPlaceholder';
 import {FAQ, type FAQItem} from '../components/FAQ';
 import {Link} from '../components/Router';
@@ -64,6 +74,8 @@ const BENEFITS = [
 
 const CATEGORY_ICON_MAP = {
   FileText,
+  Code2,
+  Globe,
   Calculator,
 } as const;
 
@@ -72,9 +84,9 @@ export function HomePage() {
 
   useEffect(() => {
     applyPageSeo({
-      title: 'VerdiTools: Free Online Word Counter, Case Converter & Age Calculator',
+      title: 'VerdiTools: Free Online Text, Developer, SEO & Everyday Tools',
       description:
-                'Free online tools that run in your browser: Word Counter, Case Converter and Age Calculator. No sign-up, no uploads, instant results.',
+        'Free online tools that run locally in your browser: Word Counter, Case Converter, JSON Formatter, Meta Tag Generator, Age Calculator and more. No sign-up, no uploads.',
       path: '/',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -103,13 +115,13 @@ export function HomePage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#166534]">
             Free Online Tools
           </p>
-                    <h1 className="mx-auto mt-4 max-w-3xl font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-medium leading-[1.06] tracking-[-0.005em] text-[#14532D]">
-            Free Online Tools: Word Counter, Case Converter &amp; Age Calculator
+          <h1 className="mx-auto mt-4 max-w-3xl font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-medium leading-[1.06] tracking-[-0.005em] text-[#14532D]">
+            Simple Tools. Better Work.
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-[16px] leading-[1.65] text-[#6B7280]">
-                        Fast, private utilities that open like an app in your browser. Count words,
-            change text case or work out your exact age in seconds, with no account and
-            no uploads.
+            Fast, private utilities that open like an app in your browser. Text
+            tools, developer utilities, SEO helpers, and everyday calculators with
+            no account and no uploads.
           </p>
 
           <div className="mx-auto mt-8 max-w-xl">

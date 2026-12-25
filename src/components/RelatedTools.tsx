@@ -8,14 +8,26 @@ interface RelatedToolsProps {
 
 /**
  * Internal-linking block shown under every tool page.
- * It lists the other live tools with keyword-rich anchor text.
- * Automatically grows when you add a new tool to TOOLS_REGISTRY.
+ * Prioritizes tools in the same category and caps the list at 6 items
+ * so pages stay clean as the tool catalog grows.
  */
 export function RelatedTools({currentHref}: RelatedToolsProps) {
-  const others = getAvailableTools().filter((tool) => tool.href !== currentHref);
+  const all = getAvailableTools();
+  const current = all.find((tool) => tool.href === currentHref);
+  const others = all.filter((tool) => tool.href !== currentHref);
+
   if (others.length === 0) {
     return null;
   }
+
+  const sameCategory = current
+    ? others.filter((tool) => tool.categoryId === current.categoryId)
+    : [];
+  const otherCategories = current
+    ? others.filter((tool) => tool.categoryId !== current.categoryId)
+    : others;
+
+  const related = [...sameCategory, ...otherCategories].slice(0, 6);
 
   return (
     <section
@@ -23,14 +35,24 @@ export function RelatedTools({currentHref}: RelatedToolsProps) {
       className="border-t border-[#E5E7EB] bg-[#F9FAFB]/60"
     >
       <div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <h2
-          id="related-tools-heading"
-          className="font-display text-[24px] font-medium tracking-[0.005em] text-[#14532D]"
-        >
-          More free tools
-        </h2>
+        <div className="flex items-end justify-between gap-4">
+          <h2
+            id="related-tools-heading"
+            className="font-display text-[24px] font-medium tracking-[0.005em] text-[#14532D]"
+          >
+            More free tools
+          </h2>
+          <Link
+            href="/all-tools"
+            className="vt-transition inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[#14532D] hover:text-[#166534]"
+          >
+            <span>View all</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+
         <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {others.map((tool) => (
+          {related.map((tool) => (
             <li key={tool.id}>
               <Link
                 href={tool.href}

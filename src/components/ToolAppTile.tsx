@@ -1,11 +1,67 @@
-import {CalendarClock, CaseSensitive, FileText} from 'lucide-react';
-import type {ToolEntry} from '../lib/tools';
-import {Link} from './Router';
+
+import {
+  ArrowLeftRight,
+  ArrowUpDown,
+  BarChart2,
+  Binary,
+  Blocks,
+  Bot,
+  Braces,
+  CalendarClock,
+  CaseSensitive,
+  FileCode,
+  FileCode2,
+  FileDiff,
+  FilePenLine,
+  FileText,
+  Fingerprint,
+  FlipHorizontal2,
+  KeyRound,
+  Link as LinkIcon,
+  Link2,
+  Network,
+  Palette,
+  Regex,
+  Search,
+  Share2,
+  Sparkles,
+  Table2,
+  Tags,
+  Terminal,
+} from 'lucide-react';
+
+import type { ToolEntry } from '../lib/tools';
+import { Link } from './Router';
 
 const TOOL_ICON_MAP = {
   FileText,
   CaseSensitive,
   CalendarClock,
+  Sparkles,
+  ArrowUpDown,
+  FileDiff,
+  FlipHorizontal2,
+  Braces,
+  FileCode,
+  Palette,
+  Terminal,
+  Binary,
+  Link2,
+  FileCode2,
+  Table2,
+  Fingerprint,
+  Regex,
+  KeyRound,
+  FilePenLine,
+  Tags,
+  Search,
+  Bot,
+  Network,
+  BarChart2,
+  Blocks,
+  Share2,
+  ArrowLeftRight,
+  Link: LinkIcon,
 } as const;
 
 interface ToolAppTileProps {
@@ -13,12 +69,7 @@ interface ToolAppTileProps {
   showSubtitle?: boolean;
 }
 
-/**
- * Clean Android/iOS app-launcher style tile:
- * rounded icon surface + crisp tool title (+ optional compact 2-3 word hint).
- * Clicking opens the dedicated tool page directly.
- */
-export function ToolAppTile({tool, showSubtitle = true}: ToolAppTileProps) {
+export function ToolAppTile({ tool, showSubtitle = true }: ToolAppTileProps) {
   const Icon = TOOL_ICON_MAP[tool.iconName] ?? FileText;
 
   return (
@@ -36,7 +87,9 @@ export function ToolAppTile({tool, showSubtitle = true}: ToolAppTileProps) {
       </h3>
 
       {showSubtitle && (
-        <p className="mt-1 text-xs text-[#6B7280]">{tool.shortLabel}</p>
+        <p className="mt-1 text-xs text-[#6B7280]">
+          {tool.shortLabel}
+        </p>
       )}
     </Link>
   );
