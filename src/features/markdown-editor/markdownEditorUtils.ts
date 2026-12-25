@@ -4,7 +4,7 @@ export interface MarkdownStats {
   lines: number;
 }
 
-export const SAMPLE_MARKDOWN_TEXT = `# Welcome to VerdiTools
+export const SAMPLE_MARKDOWN_TEXT = `## Welcome to VerdiTools
 
 Write **Markdown** on the left and see clean live HTML on the right.
 
