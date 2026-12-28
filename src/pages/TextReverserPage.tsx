@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {TextReverser} from '../features/text-reverser/TextReverser';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { TextReverser } from '../features/text-reverser/TextReverser';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,11 +46,11 @@ const TEXT_REVERSER_FAQS: FAQItem[] = [
   },
 ];
 
-const MODE_EXAMPLES: Array<{mode: string; example: string}> = [
-  {mode: 'Reverse text', example: '"Hello world" → "dlrow olleH"'},
-  {mode: 'Reverse words', example: '"Hello world" → "world Hello"'},
-  {mode: 'Flip each word', example: '"Hello world" → "olleH dlrow"'},
-  {mode: 'Reverse lines', example: 'Moves the bottom line to the top and top line to the bottom'},
+const MODE_EXAMPLES: Array<{ mode: string; example: string }> = [
+  { mode: 'Reverse text', example: '"Hello world" → "dlrow olleH"' },
+  { mode: 'Reverse words', example: '"Hello world" → "world Hello"' },
+  { mode: 'Flip each word', example: '"Hello world" → "olleH dlrow"' },
+  { mode: 'Reverse lines', example: 'Moves the bottom line to the top and top line to the bottom' },
 ];
 
 export function TextReverserPage() {
@@ -121,9 +121,9 @@ export function TextReverserPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Text Tools', href: '/categories'},
-            {label: 'Text Reverser'},
+            { label: 'Home', href: '/' },
+            { label: 'Text Tools', href: '/categories' },
+            { label: 'Text Reverser' },
           ]}
         />
 
@@ -229,6 +229,19 @@ export function TextReverserPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>Practical Uses for Reversed Text</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
+              <li><strong>Newest first:</strong> “Reverse lines” flips a log or timeline that runs oldest to newest.</li>
+              <li><strong>Puzzles and games:</strong> “Flip each word” keeps the word order but scrambles how each word reads.</li>
+              <li><strong>Palindromes:</strong> words such as level or radar read the same both ways. The check ignores case, spaces and punctuation.</li>
+              <li><strong>Testing:</strong> try names, accents and emoji to see how your own app handles them.</li>
+            </ul>
+            <p className="mt-4 leading-[1.75]">
+              Reversing is not encryption. Anyone can undo it, so never use it to hide passwords or private
+              information.
+            </p>
           </section>
 
           <section>

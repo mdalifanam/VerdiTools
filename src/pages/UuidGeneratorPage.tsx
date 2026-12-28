@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {UuidGenerator} from '../features/uuid-generator/UuidGenerator';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { UuidGenerator } from '../features/uuid-generator/UuidGenerator';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -51,7 +51,7 @@ const UUID_FAQS: FAQItem[] = [
   },
 ];
 
-const UUID_FORMATS: Array<{format: string; example: string; length: string}> = [
+const UUID_FORMATS: Array<{ format: string; example: string; length: string }> = [
   {
     format: 'Standard (lowercase, hyphens)',
     example: '550e8400-e29b-41d4-a716-446655440000',
@@ -137,9 +137,9 @@ export function UuidGeneratorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'UUID Generator'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'UUID Generator' },
           ]}
         />
 
@@ -227,6 +227,19 @@ export function UuidGeneratorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>When to Use a UUID v4</h2>
+            <p className="mt-4 leading-[1.75]">
+              Version 4 UUIDs are random, so different systems can create IDs without asking a central
+              database. They suit record IDs, file names and test data. A repeat is extremely unlikely with
+              a secure random generator.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              They do not sort by creation time, which can slow indexing in very large tables. Do not treat
+              a UUID as a password or as your only access control.
+            </p>
           </section>
 
           <section>

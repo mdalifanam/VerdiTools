@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {TextSorter} from '../features/text-sorter/TextSorter';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { TextSorter } from '../features/text-sorter/TextSorter';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -56,13 +56,13 @@ const TEXT_SORTER_FAQS: FAQItem[] = [
   },
 ];
 
-const SORT_MODE_GUIDE: Array<{mode: string; description: string}> = [
-  {mode: 'A → Z', description: 'Sorts lines alphabetically from A to Z (with natural number order).'},
-  {mode: 'Z → A', description: 'Sorts lines in reverse alphabetical order from Z to A.'},
-  {mode: 'Shortest first', description: 'Orders lines from fewest characters to most.'},
-  {mode: 'Longest first', description: 'Orders lines from most characters to fewest.'},
-  {mode: 'Reverse', description: 'Flips the current order of your list upside down.'},
-  {mode: 'Shuffle', description: 'Randomizes the order of all lines cleanly.'},
+const SORT_MODE_GUIDE: Array<{ mode: string; description: string }> = [
+  { mode: 'A → Z', description: 'Sorts lines alphabetically from A to Z (with natural number order).' },
+  { mode: 'Z → A', description: 'Sorts lines in reverse alphabetical order from Z to A.' },
+  { mode: 'Shortest first', description: 'Orders lines from fewest characters to most.' },
+  { mode: 'Longest first', description: 'Orders lines from most characters to fewest.' },
+  { mode: 'Reverse', description: 'Flips the current order of your list upside down.' },
+  { mode: 'Shuffle', description: 'Randomizes the order of all lines cleanly.' },
 ];
 
 export function TextSorterPage() {
@@ -133,9 +133,9 @@ export function TextSorterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Text Tools', href: '/categories'},
-            {label: 'Text Sorter & Duplicate Remover'},
+            { label: 'Home', href: '/' },
+            { label: 'Text Tools', href: '/categories' },
+            { label: 'Text Sorter & Duplicate Remover' },
           ]}
         />
 
@@ -242,6 +242,22 @@ export function TextSorterPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>Tips for Sorting Email Lists, Keywords and Inventory</h2>
+            <p className="mt-4 leading-[1.75]">
+              Put one item on each line. “Remove duplicates” is on by default, so turn it off if repeated
+              lines matter, for example in a list of orders. With “Ignore case” on, Apple and apple count as
+              the same item and the first one is kept.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              A to Z sorting places item2 before item10. It is not a full numeric sort, so negative numbers
+              and decimals may not come out in mathematical order. Use a spreadsheet for those.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              Messy list? Run it through the{' '}
+              <Link href="/text-cleaner" className={LINK_CLASS}>Text Cleaner</Link> first.
+            </p>
           </section>
 
           <section>

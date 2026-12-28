@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {RegexTester} from '../features/regex-tester/RegexTester';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { RegexTester } from '../features/regex-tester/RegexTester';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,13 +46,13 @@ const REGEX_FAQS: FAQItem[] = [
   },
 ];
 
-const QUICK_CHEATSHEET: Array<{token: string; meaning: string}> = [
-  {token: '\\d / \\w / \\s', meaning: 'Any digit (0–9), word character, or whitespace'},
-  {token: '. / + / * / ?', meaning: 'Any char, 1 or more, 0 or more, optional (0 or 1)'},
-  {token: '^ and $', meaning: 'Start and end of string (or line with m flag)'},
-  {token: '[abc] / [^abc]', meaning: 'Character set matching a, b, or c (or anything except)'},
-  {token: '(...)', meaning: 'Capturing group to extract part of a match'},
-  {token: '\\b', meaning: 'Word boundary for matching whole words'},
+const QUICK_CHEATSHEET: Array<{ token: string; meaning: string }> = [
+  { token: '\\d / \\w / \\s', meaning: 'Any digit (0–9), word character, or whitespace' },
+  { token: '. / + / * / ?', meaning: 'Any char, 1 or more, 0 or more, optional (0 or 1)' },
+  { token: '^ and $', meaning: 'Start and end of string (or line with m flag)' },
+  { token: '[abc] / [^abc]', meaning: 'Character set matching a, b, or c (or anything except)' },
+  { token: '(...)', meaning: 'Capturing group to extract part of a match' },
+  { token: '\\b', meaning: 'Word boundary for matching whole words' },
 ];
 
 export function RegexTesterPage() {
@@ -123,9 +123,9 @@ export function RegexTesterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'Regex Tester'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'Regex Tester' },
           ]}
         />
 
@@ -211,6 +211,19 @@ export function RegexTesterPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Why a Pattern May Not Match as Expected</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
+              <li><strong>Only one result:</strong> turn on the g flag to find every match.</li>
+              <li><strong>Line anchors:</strong> use the m flag so ^ and $ work on each line.</li>
+              <li><strong>Special characters:</strong> write \. to match a real dot.</li>
+              <li><strong>Other languages:</strong> this tool uses JavaScript syntax, which differs in places from PCRE or Python.</li>
+            </ul>
+            <p className="mt-4 leading-[1.75]">
+              Nested repeats such as (a+)+ can freeze a page on long input, so test them on short text.
+            </p>
           </section>
 
           <section>

@@ -13,7 +13,10 @@ export const SAMPLE_REVERSE_TEXT = `Simple tools make everyday work faster.
 Type or paste any text to reverse it instantly.`;
 
 function reverseString(value: string): string {
-  return Array.from(value).reverse().join('');
+  const segmenter = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
+  return Array.from(segmenter.segment(value), (part) => part.segment)
+    .reverse()
+    .join('');
 }
 
 function reverseWordOrder(text: string): string {

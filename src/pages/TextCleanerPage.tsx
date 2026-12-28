@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {TextCleaner} from '../features/text-cleaner/TextCleaner';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { TextCleaner } from '../features/text-cleaner/TextCleaner';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -56,7 +56,7 @@ const TEXT_CLEANER_FAQS: FAQItem[] = [
   },
 ];
 
-const OPTION_GUIDE: Array<{option: string; whatItDoes: string}> = [
+const OPTION_GUIDE: Array<{ option: string; whatItDoes: string }> = [
   {
     option: 'Remove extra spaces',
     whatItDoes: 'Trims leading/trailing spaces and turns double spaces into one.',
@@ -151,9 +151,9 @@ export function TextCleanerPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Text Tools', href: '/categories'},
-            {label: 'Text Cleaner & Formatter'},
+            { label: 'Home', href: '/' },
+            { label: 'Text Tools', href: '/categories' },
+            { label: 'Text Cleaner & Formatter' },
           ]}
         />
 
@@ -262,6 +262,23 @@ export function TextCleanerPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>Cleaning Text Copied From PDFs, Emails and Web Pages</h2>
+            <p className="mt-4 leading-[1.75]">
+              Copied text often arrives with double spaces, empty lines and lines that break halfway through
+              a sentence. Pick options based on where the text came from.
+            </p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
+              <li><strong>PDF:</strong> remove extra spaces and line breaks. Clean one paragraph at a time so separate paragraphs don’t merge.</li>
+              <li><strong>Web page or CMS:</strong> remove HTML tags and blank lines.</li>
+              <li><strong>Word processor to code:</strong> fix smart quotes. This also turns long dashes into hyphens, so leave it off for finished prose.</li>
+            </ul>
+            <p className="mt-4 leading-[1.75]">
+              Check the result before publishing. Tag removal can also delete ordinary text written between
+              &lt; and &gt;, and it is not a security filter for untrusted HTML. To compare the cleaned copy
+              with the original, use the <Link href="/text-diff" className={LINK_CLASS}>Text Diff Checker</Link>.
+            </p>
           </section>
 
           <section>

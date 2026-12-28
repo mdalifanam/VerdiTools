@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {JwtDecoder} from '../features/jwt-decoder/JwtDecoder';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { JwtDecoder } from '../features/jwt-decoder/JwtDecoder';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const JWT_FAQS: FAQItem[] = [
   },
 ];
 
-const JWT_PARTS: Array<{part: string; description: string}> = [
-  {part: 'Header', description: 'Declares the token type (typ) and signing algorithm (alg), such as HS256 or RS256.'},
-  {part: 'Payload', description: 'Holds claims like sub (subject), iss (issuer), iat (issued at), exp (expiration), and custom user data.'},
-  {part: 'Signature', description: 'Cryptographic signature used by your backend to confirm the token has not been tampered with.'},
+const JWT_PARTS: Array<{ part: string; description: string }> = [
+  { part: 'Header', description: 'Declares the token type (typ) and signing algorithm (alg), such as HS256 or RS256.' },
+  { part: 'Payload', description: 'Holds claims like sub (subject), iss (issuer), iat (issued at), exp (expiration), and custom user data.' },
+  { part: 'Signature', description: 'Cryptographic signature used by your backend to confirm the token has not been tampered with.' },
 ];
 
 export function JwtDecoderPage() {
@@ -120,9 +120,9 @@ export function JwtDecoderPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'JWT Decoder'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'JWT Decoder' },
           ]}
         />
 
@@ -207,6 +207,19 @@ export function JwtDecoderPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Decoding a JWT Does Not Verify It</h2>
+            <p className="mt-4 leading-[1.75]">
+              A token’s header and payload are only encoded, so anyone holding it can read them. This tool
+              shows their contents but does not check the signature. Your server must verify the signature,
+              expiry, issuer and audience before trusting a token.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              A live token can give access to an account. Use test tokens where you can, and never put
+              passwords or other secrets in a payload.
+            </p>
           </section>
 
           <section>

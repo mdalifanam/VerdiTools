@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {JsFormatter} from '../features/js-formatter/JsFormatter';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { JsFormatter } from '../features/js-formatter/JsFormatter';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const JS_FAQS: FAQItem[] = [
   },
 ];
 
-const JS_MODES: Array<{mode: string; bestFor: string}> = [
-  {mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for modern JS and TypeScript.'},
-  {mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested functions and blocks.'},
-  {mode: 'Minify JS', bestFor: 'Removing comments and extra whitespace to shrink script size.'},
+const JS_MODES: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for modern JS and TypeScript.' },
+  { mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested functions and blocks.' },
+  { mode: 'Minify JS', bestFor: 'Removing comments and extra whitespace to shrink script size.' },
 ];
 
 export function JsFormatterPage() {
@@ -120,9 +120,9 @@ export function JsFormatterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'JavaScript Formatter & Minifier'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'JavaScript Formatter & Minifier' },
           ]}
         />
 
@@ -217,6 +217,19 @@ export function JsFormatterPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>Format for Reading, Minify With Care</h2>
+            <p className="mt-4 leading-[1.75]">
+              Formatting helps you read compressed scripts, such as a snippet from a third-party widget.
+              Minifying removes comments and extra whitespace from small scripts. Always keep the original
+              file and test the minified copy before using it.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              The minifier reads your code with a JavaScript parser and keeps line breaks where the original
+              had them. It does not rename variables, so for a production app a build tool such as Vite or
+              esbuild will give smaller files.
+            </p>
           </section>
 
           <section>

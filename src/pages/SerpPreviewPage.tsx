@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {SerpPreview} from '../features/serp-preview/SerpPreview';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { SerpPreview } from '../features/serp-preview/SerpPreview';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const SERP_FAQS: FAQItem[] = [
   },
 ];
 
-const SERP_LIMITS: Array<{element: string; desktop: string; mobile: string}> = [
-  {element: 'SEO Title', desktop: '~580px (50–60 chars)', mobile: '~540px (50–55 chars)'},
-  {element: 'Meta Description', desktop: '~920px (140–160 chars)', mobile: '~680px (110–130 chars)'},
-  {element: 'URL Breadcrumb', desktop: 'Domain + clean path', mobile: 'Truncated if very deep'},
+const SERP_LIMITS: Array<{ element: string; desktop: string; mobile: string }> = [
+  { element: 'SEO Title', desktop: '~580px (50–60 chars)', mobile: '~540px (50–55 chars)' },
+  { element: 'Meta Description', desktop: '~920px (140–160 chars)', mobile: '~680px (110–130 chars)' },
+  { element: 'URL Breadcrumb', desktop: 'Domain + clean path', mobile: 'Truncated if very deep' },
 ];
 
 export function SerpPreviewPage() {
@@ -120,9 +120,9 @@ export function SerpPreviewPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'SERP Snippet Preview'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'SERP Snippet Preview' },
           ]}
         />
 
@@ -215,6 +215,15 @@ export function SerpPreviewPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Why Google May Show a Different Snippet</h2>
+            <p className="mt-4 leading-[1.75]">
+              A preview is an estimate. Google cuts titles by available width rather than a fixed character
+              count, and it may pick other text from your page to match a search. Put the important words
+              first.
+            </p>
           </section>
 
           <section>

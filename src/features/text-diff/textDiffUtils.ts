@@ -58,110 +58,92 @@ function computeLcsDiff(
   b: string[],
   options: DiffOptions,
 ): DiffPart[] {
-  const n = a.length;
-  const m = b.length;
-
-  // Guard for very large inputs so the browser stays responsive
-  if (n * m > 1_600_000) {
-    const parts: DiffPart[] = [];
-    const maxLen = Math.max(n, m);
-    for (let i = 0; i < maxLen; i += 1) {
-      const left = a[i];
-      const right = b[i];
-      if (left !== undefined && right !== undefined) {
-        if (normalizeToken(left, options) === normalizeToken(right, options)) {
-          parts.push({type: 'equal', value: right});
-        } else {
-          parts.push({type: 'removed', value: left});
-          parts.push({type: 'added', value: right});
-        }
-      } else if (left !== undefined) {
-        parts.push({type: 'removed', value: left});
-      } else if (right !== undefined) {
-        parts.push({type: 'added', value: right});
-      }
+  // Turn each token into a number so comparisons are fast
+  const ids = new Map<string, number>();
+  const toId = (token: string): number => {
+    const key = normalizeToken(token, options);
+    let id = ids.get(key);
+    if (id === undefined) {
+      id = ids.size;
+      ids.set(key, id);
     }
-    return parts;
-  }
+    return id;
+  };
+  const x = a.map(toId);
+  const y = b.map(toId);
+  const parts: DiffPart[] = [];
 
-  // Trim shared prefix and suffix for speed
-  let start = 0;
-  while (
-    start < n &&
-    start < m &&
-    normalizeToken(a[start], options) === normalizeToken(b[start], options)
-  ) {
-    start += 1;
-  }
+  // LCS lengths for one half, keeping only two rows in memory
+  const lcsRow = (
+    aStart: number,
+    aEnd: number,
+    bStart: number,
+    bEnd: number,
+    backward: boolean,
+  ): Uint32Array => {
+    const width = bEnd - bStart;
+    let prev = new Uint32Array(width + 1);
+    let curr = new Uint32Array(width + 1);
+    for (let i = 0; i < aEnd - aStart; i += 1) {
+      const left = x[backward ? aEnd - 1 - i : aStart + i];
+      for (let j = 1; j <= width; j += 1) {
+        const right = y[backward ? bEnd - j : bStart + j - 1];
+        curr[j] = left === right ? prev[j - 1] + 1 : Math.max(prev[j], curr[j - 1]);
+      }
+      [prev, curr] = [curr, prev];
+    }
+    return prev;
+  };
 
-  let endA = n - 1;
-  let endB = m - 1;
-  while (
-    endA >= start &&
-    endB >= start &&
-    normalizeToken(a[endA], options) === normalizeToken(b[endB], options)
-  ) {
-    endA -= 1;
-    endB -= 1;
-  }
+  // Hirschberg's algorithm: exact diff for long texts with low memory
+  const walk = (aStart: number, aEnd: number, bStart: number, bEnd: number): void => {
+    // Shared beginning
+    while (aStart < aEnd && bStart < bEnd && x[aStart] === y[bStart]) {
+      parts.push({type: 'equal', value: b[bStart]});
+      aStart += 1;
+      bStart += 1;
+    }
+    // Shared ending (added after the middle part)
+    let shared = 0;
+    while (aStart < aEnd && bStart < bEnd && x[aEnd - 1] === y[bEnd - 1]) {
+      aEnd -= 1;
+      bEnd -= 1;
+      shared += 1;
+    }
 
-  const prefix: DiffPart[] = [];
-  for (let i = 0; i < start; i += 1) {
-    prefix.push({type: 'equal', value: b[i]});
-  }
-
-  const midA = a.slice(start, endA + 1);
-  const midB = b.slice(start, endB + 1);
-  const rows = midA.length;
-  const cols = midB.length;
-
-  const dp: Uint32Array[] = Array.from(
-    {length: rows + 1},
-    () => new Uint32Array(cols + 1),
-  );
-
-  for (let i = rows - 1; i >= 0; i -= 1) {
-    const keyA = normalizeToken(midA[i], options);
-    for (let j = cols - 1; j >= 0; j -= 1) {
-      if (keyA === normalizeToken(midB[j], options)) {
-        dp[i][j] = dp[i + 1][j + 1] + 1;
+    if (aStart === aEnd) {
+      for (let j = bStart; j < bEnd; j += 1) parts.push({type: 'added', value: b[j]});
+    } else if (bStart === bEnd) {
+      for (let i = aStart; i < aEnd; i += 1) parts.push({type: 'removed', value: a[i]});
+    } else if (aEnd - aStart === 1) {
+      let match = bStart;
+      while (match < bEnd && y[match] !== x[aStart]) match += 1;
+      if (match === bEnd) {
+        parts.push({type: 'removed', value: a[aStart]});
+        for (let j = bStart; j < bEnd; j += 1) parts.push({type: 'added', value: b[j]});
       } else {
-        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        for (let j = bStart; j < bEnd; j += 1) {
+          parts.push({type: j === match ? 'equal' : 'added', value: b[j]});
+        }
       }
-    }
-  }
-
-  const middle: DiffPart[] = [];
-  let i = 0;
-  let j = 0;
-  while (i < rows && j < cols) {
-    if (normalizeToken(midA[i], options) === normalizeToken(midB[j], options)) {
-      middle.push({type: 'equal', value: midB[j]});
-      i += 1;
-      j += 1;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      middle.push({type: 'removed', value: midA[i]});
-      i += 1;
     } else {
-      middle.push({type: 'added', value: midB[j]});
-      j += 1;
+      const mid = (aStart + aEnd) >> 1;
+      const head = lcsRow(aStart, mid, bStart, bEnd, false);
+      const tail = lcsRow(mid, aEnd, bStart, bEnd, true);
+      const width = bEnd - bStart;
+      let split = 0;
+      for (let j = 1; j <= width; j += 1) {
+        if (head[j] + tail[width - j] > head[split] + tail[width - split]) split = j;
+      }
+      walk(aStart, mid, bStart, bStart + split);
+      walk(mid, aEnd, bStart + split, bEnd);
     }
-  }
-  while (i < rows) {
-    middle.push({type: 'removed', value: midA[i]});
-    i += 1;
-  }
-  while (j < cols) {
-    middle.push({type: 'added', value: midB[j]});
-    j += 1;
-  }
 
-  const suffix: DiffPart[] = [];
-  for (let k = endB + 1; k < m; k += 1) {
-    suffix.push({type: 'equal', value: b[k]});
-  }
+    for (let k = 0; k < shared; k += 1) parts.push({type: 'equal', value: b[bEnd + k]});
+  };
 
-  return [...prefix, ...middle, ...suffix];
+  walk(0, a.length, 0, b.length);
+  return parts;
 }
 
 function mergeAdjacentWordParts(parts: DiffPart[]): DiffPart[] {

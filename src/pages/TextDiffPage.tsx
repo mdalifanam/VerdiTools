@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {TextDiff} from '../features/text-diff/TextDiff';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { TextDiff } from '../features/text-diff/TextDiff';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -51,11 +51,11 @@ const TEXT_DIFF_FAQS: FAQItem[] = [
   },
 ];
 
-const DIFF_GUIDE: Array<{feature: string; bestFor: string}> = [
-  {feature: 'By words', bestFor: 'Checking edits in articles, essays, emails, and copy.'},
-  {feature: 'By lines', bestFor: 'Comparing lists, code blocks, CSV rows, and config files.'},
-  {feature: 'Ignore case', bestFor: 'Focusing on actual wording changes rather than capitalization.'},
-  {feature: 'Ignore extra spaces', bestFor: 'Skipping accidental double spaces or indentation shifts.'},
+const DIFF_GUIDE: Array<{ feature: string; bestFor: string }> = [
+  { feature: 'By words', bestFor: 'Checking edits in articles, essays, emails, and copy.' },
+  { feature: 'By lines', bestFor: 'Comparing lists, code blocks, CSV rows, and config files.' },
+  { feature: 'Ignore case', bestFor: 'Focusing on actual wording changes rather than capitalization.' },
+  { feature: 'Ignore extra spaces', bestFor: 'Skipping accidental double spaces or indentation shifts.' },
 ];
 
 export function TextDiffPage() {
@@ -126,9 +126,9 @@ export function TextDiffPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Text Tools', href: '/categories'},
-            {label: 'Text Diff Checker'},
+            { label: 'Home', href: '/' },
+            { label: 'Text Tools', href: '/categories' },
+            { label: 'Text Diff Checker' },
           ]}
         />
 
@@ -237,6 +237,22 @@ export function TextDiffPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>How to Get a Clear Comparison</h2>
+            <p className="mt-4 leading-[1.75]">
+              Use “By words” to review edits in an essay, email or contract clause. Use “By lines” for
+              lists, settings files and code, where each line is a separate item.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              Long documents can be compared in one go, though very large texts may take a moment. If the page
+              feels slow while you edit, compare one section at a time.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              Comparing JSON? Format and sort both files in the{' '}
+              <Link href="/json-formatter" className={LINK_CLASS}>JSON Formatter</Link> first, so that key
+              order doesn’t create false differences.
+            </p>
           </section>
 
           <section>

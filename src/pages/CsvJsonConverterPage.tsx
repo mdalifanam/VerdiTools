@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {CsvJsonConverter} from '../features/csv-json-converter/CsvJsonConverter';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { CsvJsonConverter } from '../features/csv-json-converter/CsvJsonConverter';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const CSV_JSON_FAQS: FAQItem[] = [
   },
 ];
 
-const MODE_GUIDE: Array<{mode: string; bestFor: string}> = [
-  {mode: 'CSV → JSON', bestFor: 'Turning spreadsheet exports into clean JSON arrays for APIs and apps.'},
-  {mode: 'JSON → CSV', bestFor: 'Converting API responses into CSV files ready for Excel or Google Sheets.'},
-  {mode: 'Detect numbers & booleans', bestFor: 'Keeping numeric and true/false values typed properly in JSON.'},
+const MODE_GUIDE: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'CSV → JSON', bestFor: 'Turning spreadsheet exports into clean JSON arrays for APIs and apps.' },
+  { mode: 'JSON → CSV', bestFor: 'Converting API responses into CSV files ready for Excel or Google Sheets.' },
+  { mode: 'Detect numbers & booleans', bestFor: 'Keeping numeric and true/false values typed properly in JSON.' },
 ];
 
 export function CsvJsonConverterPage() {
@@ -120,9 +120,9 @@ export function CsvJsonConverterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'CSV to JSON & JSON to CSV Converter'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'CSV to JSON & JSON to CSV Converter' },
           ]}
         />
 
@@ -206,6 +206,16 @@ export function CsvJsonConverterPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Check Your Data Before and After Converting</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
+              <li><strong>Use commas:</strong> this tool reads comma-separated files. Semicolon or tab-separated exports need to be changed first.</li>
+              <li><strong>Quote values with commas:</strong> write {'"Dhaka, Bangladesh"'} so it stays in one column.</li>
+              <li><strong>Watch long IDs:</strong> when numbers are converted automatically, very long digit strings can be rounded.</li>
+              <li><strong>Opening in a spreadsheet:</strong> cells that start with = may run as formulas, so review data from unknown sources.</li>
+            </ul>
           </section>
 
           <section>

@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {HtmlFormatter} from '../features/html-formatter/HtmlFormatter';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { HtmlFormatter } from '../features/html-formatter/HtmlFormatter';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,12 +46,12 @@ const HTML_FAQS: FAQItem[] = [
   },
 ];
 
-const MODE_GUIDE: Array<{mode: string; bestFor: string}> = [
-  {mode: 'Format (2 spaces)', bestFor: 'Clean, compact indentation for everyday HTML templates.'},
-  {mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested layouts.'},
-  {mode: 'Minify', bestFor: 'Stripping comments and whitespace for production builds.'},
-  {mode: 'Encode Entities', bestFor: 'Escaping HTML tags so code displays safely as text.'},
-  {mode: 'Decode Entities', bestFor: 'Turning &lt;div&gt; entities back into normal HTML.'},
+const MODE_GUIDE: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'Format (2 spaces)', bestFor: 'Clean, compact indentation for everyday HTML templates.' },
+  { mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested layouts.' },
+  { mode: 'Minify', bestFor: 'Stripping comments and whitespace for production builds.' },
+  { mode: 'Encode Entities', bestFor: 'Escaping HTML tags so code displays safely as text.' },
+  { mode: 'Decode Entities', bestFor: 'Turning &lt;div&gt; entities back into normal HTML.' },
 ];
 
 export function HtmlFormatterPage() {
@@ -122,9 +122,9 @@ export function HtmlFormatterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'HTML Formatter, Minifier & Encoder/Decoder'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'HTML Formatter, Minifier & Encoder/Decoder' },
           ]}
         />
 
@@ -209,6 +209,15 @@ export function HtmlFormatterPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>Before You Minify or Encode HTML</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
+              <li><strong>Preformatted text:</strong> minifying can change spacing inside pre and textarea elements.</li>
+              <li><strong>Inline elements:</strong> removing space between two links or buttons can join them visually.</li>
+              <li><strong>Showing code on a page:</strong> encode it so {'<div>'} appears as text instead of becoming an element.</li>
+            </ul>
+            <p className="mt-4 leading-[1.75]">Formatting does not validate or repair broken HTML.</p>
           </section>
 
           <section>

@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {OgTwitterGenerator} from '../features/og-twitter-generator/OgTwitterGenerator';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { OgTwitterGenerator } from '../features/og-twitter-generator/OgTwitterGenerator';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,12 +46,12 @@ const OG_FAQS: FAQItem[] = [
   },
 ];
 
-const TAG_REFERENCE: Array<{tag: string; purpose: string}> = [
-  {tag: 'og:title / twitter:title', purpose: 'Headline shown on the shared link card.'},
-  {tag: 'og:description / twitter:description', purpose: 'Short summary displayed under the title.'},
-  {tag: 'og:image / twitter:image', purpose: 'Full HTTPS URL to your 1200 × 630 preview image.'},
-  {tag: 'og:url', purpose: 'Canonical URL of the page being shared.'},
-  {tag: 'twitter:card', purpose: 'Controls whether X shows a large banner or small thumbnail.'},
+const TAG_REFERENCE: Array<{ tag: string; purpose: string }> = [
+  { tag: 'og:title / twitter:title', purpose: 'Headline shown on the shared link card.' },
+  { tag: 'og:description / twitter:description', purpose: 'Short summary displayed under the title.' },
+  { tag: 'og:image / twitter:image', purpose: 'Full HTTPS URL to your 1200 × 630 preview image.' },
+  { tag: 'og:url', purpose: 'Canonical URL of the page being shared.' },
+  { tag: 'twitter:card', purpose: 'Controls whether X shows a large banner or small thumbnail.' },
 ];
 
 export function OgTwitterGeneratorPage() {
@@ -122,9 +122,9 @@ export function OgTwitterGeneratorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'Open Graph & Twitter Card Generator'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'Open Graph & Twitter Card Generator' },
           ]}
         />
 
@@ -226,6 +226,15 @@ export function OgTwitterGeneratorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Getting a Clean Social Share Preview</h2>
+            <p className="mt-4 leading-[1.75]">
+              Use a 1200×630 image with large text and keep key details away from the edges. Give the full
+              https address of the image. If an old preview still appears after an update, the platform has
+              probably cached it, so use its sharing debugger where one exists.
+            </p>
           </section>
 
           <section>

@@ -703,7 +703,7 @@ export function searchTools(query: string): ToolEntry[] {
     ]
       .join(' ')
       .toLowerCase();
-    return haystack.includes(normalized);
+    return normalized.split(/\s+/).every((word) => haystack.includes(word));
   }).sort((a, b) => {
     const aStarts = a.name.toLowerCase().startsWith(normalized) ? 0 : 1;
     const bStarts = b.name.toLowerCase().startsWith(normalized) ? 0 : 1;

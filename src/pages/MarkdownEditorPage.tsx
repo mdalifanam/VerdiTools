@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {MarkdownEditor} from '../features/markdown-editor/MarkdownEditor';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { MarkdownEditor } from '../features/markdown-editor/MarkdownEditor';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,13 +46,13 @@ const MARKDOWN_FAQS: FAQItem[] = [
   },
 ];
 
-const SYNTAX_GUIDE: Array<{syntax: string; output: string}> = [
-  {syntax: '# Heading 1 / ## Heading 2', output: 'Section headings'},
-  {syntax: '**bold** and *italic*', output: 'Strong emphasis and italics'},
-  {syntax: '`inline code`', output: 'Monospace inline code highlight'},
-  {syntax: '- [x] Done / - [ ] To do', output: 'Interactive-style checklist items'},
-  {syntax: '[Label](https://example.com)', output: 'Clickable external link'},
-  {syntax: '> Quoted line', output: 'Styled blockquote callout'},
+const SYNTAX_GUIDE: Array<{ syntax: string; output: string }> = [
+  { syntax: '# Heading 1 / ## Heading 2', output: 'Section headings' },
+  { syntax: '**bold** and *italic*', output: 'Strong emphasis and italics' },
+  { syntax: '`inline code`', output: 'Monospace inline code highlight' },
+  { syntax: '- [x] Done / - [ ] To do', output: 'Interactive-style checklist items' },
+  { syntax: '[Label](https://example.com)', output: 'Clickable external link' },
+  { syntax: '> Quoted line', output: 'Styled blockquote callout' },
 ];
 
 export function MarkdownEditorPage() {
@@ -123,9 +123,9 @@ export function MarkdownEditorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'Markdown Editor & Previewer'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'Markdown Editor & Previewer' },
           ]}
         />
 
@@ -227,6 +227,18 @@ export function MarkdownEditorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Writing READMEs and Notes in Markdown</h2>
+            <p className="mt-4 leading-[1.75]">
+              Start with one main heading, use ## for sections and keep paragraphs short. Put code between
+              lines of three backticks so its spacing is kept. Give links clear text instead of “click here”.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              Markdown features differ between platforms, so check the final file where you plan to publish
+              it. Download your work when you finish instead of relying on the open tab.
+            </p>
           </section>
 
           <section>

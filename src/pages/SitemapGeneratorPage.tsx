@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {SitemapGenerator} from '../features/sitemap-generator/SitemapGenerator';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { SitemapGenerator } from '../features/sitemap-generator/SitemapGenerator';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,11 +46,11 @@ const SITEMAP_FAQS: FAQItem[] = [
   },
 ];
 
-const SITEMAP_TAGS: Array<{tag: string; role: string}> = [
-  {tag: '<loc>', role: 'Required. The full canonical URL of each page (including https://).'},
-  {tag: '<lastmod>', role: 'Optional. The YYYY-MM-DD date when the page was last meaningfully updated.'},
-  {tag: '<changefreq>', role: 'Optional. Hint about how often the page changes (daily, weekly, monthly).'},
-  {tag: '<priority>', role: 'Optional. Relative importance of the URL on your site (0.0 to 1.0).'},
+const SITEMAP_TAGS: Array<{ tag: string; role: string }> = [
+  { tag: '<loc>', role: 'Required. The full canonical URL of each page (including https://).' },
+  { tag: '<lastmod>', role: 'Optional. The YYYY-MM-DD date when the page was last meaningfully updated.' },
+  { tag: '<changefreq>', role: 'Optional. Hint about how often the page changes (daily, weekly, monthly).' },
+  { tag: '<priority>', role: 'Optional. Relative importance of the URL on your site (0.0 to 1.0).' },
 ];
 
 export function SitemapGeneratorPage() {
@@ -121,9 +121,9 @@ export function SitemapGeneratorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'XML Sitemap Generator'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'XML Sitemap Generator' },
           ]}
         />
 
@@ -225,6 +225,15 @@ export function SitemapGeneratorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>What Belongs in a Sitemap</h2>
+            <p className="mt-4 leading-[1.75]">
+              List the main version of each page you want in search. Leave out redirects, error pages and
+              noindex pages. Change the last modified date only when the content really changes. Google
+              ignores the priority and changefreq values.
+            </p>
           </section>
 
           <section>

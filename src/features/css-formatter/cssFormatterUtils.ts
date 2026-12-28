@@ -66,7 +66,8 @@ export function minifyCss(input: string): string {
   }
 
   return out
-    .replace(/\s*([{}:;,>~])\s*/g, '$1')
+    .replace(/\s*([{};,>~])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
     .replace(/;}/g, '}')
     .replace(/\s+!important/g, '!important')
     .trim();

@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {UrlEncoder} from '../features/url-encoder/UrlEncoder';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { UrlEncoder } from '../features/url-encoder/UrlEncoder';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,11 +46,11 @@ const URL_FAQS: FAQItem[] = [
   },
 ];
 
-const URL_MODES: Array<{mode: string; bestFor: string}> = [
-  {mode: 'Encode Component', bestFor: 'Encoding query parameter values, redirect URLs, and special symbols.'},
-  {mode: 'Decode Component', bestFor: 'Decoding %20, %2F, and %3F back into readable text.'},
-  {mode: 'Encode Full URL', bestFor: 'Encoding spaces and Unicode in a full link while keeping https:// and ? intact.'},
-  {mode: 'Decode Full URL', bestFor: 'Turning an encoded full link back into a human-readable URL.'},
+const URL_MODES: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'Encode Component', bestFor: 'Encoding query parameter values, redirect URLs, and special symbols.' },
+  { mode: 'Decode Component', bestFor: 'Decoding %20, %2F, and %3F back into readable text.' },
+  { mode: 'Encode Full URL', bestFor: 'Encoding spaces and Unicode in a full link while keeping https:// and ? intact.' },
+  { mode: 'Decode Full URL', bestFor: 'Turning an encoded full link back into a human-readable URL.' },
 ];
 
 export function UrlEncoderPage() {
@@ -121,9 +121,9 @@ export function UrlEncoderPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'URL Encoder & Decoder'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'URL Encoder & Decoder' },
           ]}
         />
 
@@ -208,6 +208,18 @@ export function UrlEncoderPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Component or Full URL: Which Should You Encode?</h2>
+            <p className="mt-4 leading-[1.75]">
+              Encode a component when you have one value, such as a search term containing {'&'} or =.
+              Encode a full URL when you want to keep its structure, including slashes and the question
+              mark. Encoding a whole link as a component turns {'https://'} into {'https%3A%2F%2F'}.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              If you see %2520, the text was probably encoded twice. %25 is the code for the percent sign.
+            </p>
           </section>
 
           <section>

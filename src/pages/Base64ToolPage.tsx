@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {Base64Tool} from '../features/base64-tool/Base64Tool';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { Base64Tool } from '../features/base64-tool/Base64Tool';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const BASE64_FAQS: FAQItem[] = [
   },
 ];
 
-const BASE64_MODES: Array<{mode: string; bestFor: string}> = [
-  {mode: 'Encode to Base64', bestFor: 'Converting plain text, headers, or JSON snippets into ASCII Base64.'},
-  {mode: 'Decode Base64', bestFor: 'Reading standard or URL-safe Base64 strings back as plain UTF-8 text.'},
-  {mode: 'URL-safe (- _)', bestFor: 'Creating Base64 strings safe for URLs, filenames, and JWT segments.'},
+const BASE64_MODES: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'Encode to Base64', bestFor: 'Converting plain text, headers, or JSON snippets into ASCII Base64.' },
+  { mode: 'Decode Base64', bestFor: 'Reading standard or URL-safe Base64 strings back as plain UTF-8 text.' },
+  { mode: 'URL-safe (- _)', bestFor: 'Creating Base64 strings safe for URLs, filenames, and JWT segments.' },
 ];
 
 export function Base64ToolPage() {
@@ -120,9 +120,9 @@ export function Base64ToolPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'Base64 Encoder & Decoder'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'Base64 Encoder & Decoder' },
           ]}
         />
 
@@ -207,6 +207,18 @@ export function Base64ToolPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>Base64 Is Encoding, Not Encryption</h2>
+            <p className="mt-4 leading-[1.75]">
+              Anyone can decode a Base64 string, so it does not protect passwords or API keys. It exists to
+              carry data through systems that expect plain text. The output is usually about one third
+              larger than the original.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              Use the URL-safe option for values placed in links. This tool is made for text. Decoding an
+              image or other binary file will show unreadable characters.
+            </p>
           </section>
 
           <section>

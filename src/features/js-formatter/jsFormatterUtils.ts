@@ -1,3 +1,4 @@
+import {parse, type Token} from 'acorn';
 export type JsActionMode = 'format-2' | 'format-4' | 'minify';
 
 export interface JsProcessResult {
@@ -11,95 +12,62 @@ export interface JsProcessResult {
 export const SAMPLE_JS_TEXT = `// Greet a user and format a simple message
 function greetUser(name,role){const cleanName=(name||"Guest").trim();if(!cleanName){return "Hello there!";}return \`Hello, \${cleanName}! Welcome to VerdiTools (\${role||"member"}).\`;}`;
 
-function isWordChar(ch: string | undefined): boolean {
-  return Boolean(ch && /[A-Za-z0-9_$]/.test(ch));
-}
-
 export function minifyJs(input: string): string {
   const src = input.replace(/\r\n?/g, '\n');
-  let out = '';
-  let inString: string | null = null;
-  let escaped = false;
-  let inLineComment = false;
-  let inBlockComment = false;
-  let pendingSpace = false;
+  const tokens: Token[] = [];
 
-  for (let i = 0; i < src.length; i += 1) {
-    const ch = src[i];
-    const next = src[i + 1];
+  const read = (sourceType: 'module' | 'script') => {
+    tokens.length = 0;
+    parse(src, {
+      ecmaVersion: 'latest',
+      sourceType,
+      allowHashBang: true,
+      onToken: (token) => tokens.push(token),
+    });
+  };
 
-    if (inLineComment) {
-      if (ch === '\n') {
-        inLineComment = false;
-        pendingSpace = true;
-      }
-      continue;
+  try {
+    try {
+      read('script');
+    } catch {
+      read('module');
     }
+  } catch (error) {
+    return `// Could not minify: ${(error as Error).message}\n${input}`;
+  }
 
-    if (inBlockComment) {
-      if (ch === '*' && next === '/') {
-        inBlockComment = false;
-        pendingSpace = true;
-        i += 1;
-      }
-      continue;
-    }
+  const wordChar = /[\p{L}\p{N}\p{M}_$#\\\u200C\u200D]/u;
+  let out = src.startsWith('#!') ? `${src.split('\n')[0]}\n` : '';
+  let previousEnd = -1;
 
-    if (inString) {
-      out += ch;
-      if (escaped) {
-        escaped = false;
-      } else if (ch === '\\') {
-        escaped = true;
-      } else if (ch === inString) {
-        inString = null;
-      }
-      continue;
-    }
+  for (const token of tokens) {
+    if (token.start === token.end) continue;
+    const text = src.slice(token.start, token.end);
 
-    if (ch === '/' && next === '/') {
-      inLineComment = true;
-      i += 1;
-      continue;
-    }
-
-    if (ch === '/' && next === '*') {
-      inBlockComment = true;
-      i += 1;
-      continue;
-    }
-
-    if (ch === '"' || ch === "'" || ch === '`') {
-      if (pendingSpace) {
-        const prev = out[out.length - 1];
-        if (isWordChar(prev)) out += ' ';
-        pendingSpace = false;
-      }
-      inString = ch;
-      out += ch;
-      continue;
-    }
-
-    if (ch === ' ' || ch === '\t' || ch === '\n') {
-      pendingSpace = true;
-      continue;
-    }
-
-    if (pendingSpace && out.length > 0) {
-      const prev = out[out.length - 1];
-      const needsSpace =
-        (isWordChar(prev) && isWordChar(ch)) ||
-        (prev === '+' && ch === '+') ||
-        (prev === '-' && ch === '-');
-      if (needsSpace) {
+    if (previousEnd >= 0 && token.start > previousEnd) {
+      const gap = src.slice(previousEnd, token.start);
+      const last = out[out.length - 1];
+      const first = text[0];
+      if (/[\n\u2028\u2029]/.test(gap)) {
+        // Keep line breaks, so code without semicolons still works
+        out += '\n';
+      } else if (
+        (wordChar.test(last) && wordChar.test(first)) ||
+        (last === '/' && (wordChar.test(first) || first === '/' || first === '*')) ||
+        (last === '+' && first === '+') ||
+        (last === '-' && first === '-') ||
+        (last === '<' && first === '!') ||
+        (/\d/.test(last) && first === '.')
+      ) {
         out += ' ';
       }
     }
-    pendingSpace = false;
-    out += ch;
+
+    out += text;
+    previousEnd = token.end;
   }
 
-  return out.trim();
+  return out;
 }
 
 export function formatJs(input: string, spaces: 2 | 4 = 2): string {

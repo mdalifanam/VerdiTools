@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {CssFormatter} from '../features/css-formatter/CssFormatter';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { CssFormatter } from '../features/css-formatter/CssFormatter';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const CSS_FAQS: FAQItem[] = [
   },
 ];
 
-const CSS_MODES: Array<{mode: string; bestFor: string}> = [
-  {mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for modern stylesheets.'},
-  {mode: 'Format (4 spaces)', bestFor: 'Wider spacing for deeply nested @media and @supports rules.'},
-  {mode: 'Minify CSS', bestFor: 'Stripping comments and whitespace for faster production loads.'},
+const CSS_MODES: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for modern stylesheets.' },
+  { mode: 'Format (4 spaces)', bestFor: 'Wider spacing for deeply nested @media and @supports rules.' },
+  { mode: 'Minify CSS', bestFor: 'Stripping comments and whitespace for faster production loads.' },
 ];
 
 export function CssFormatterPage() {
@@ -120,9 +120,9 @@ export function CssFormatterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'CSS Formatter & Minifier'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'CSS Formatter & Minifier' },
           ]}
         />
 
@@ -207,6 +207,14 @@ export function CssFormatterPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>When to Beautify and When to Minify CSS</h2>
+            <p className="mt-4 leading-[1.75]">
+              Beautify a compressed stylesheet when you need to find a rule or debug a layout. Minify a copy
+              for your live site and keep the readable file for editing. Check your pages afterwards,
+              especially if your CSS has text inside quotes, such as <code>content</code> values.
+            </p>
           </section>
 
           <section>

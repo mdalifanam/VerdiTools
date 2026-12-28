@@ -9,6 +9,34 @@ export interface PageSeoConfig {
   noindex?: boolean;
 }
 
+const TITLE_OVERRIDES: Record<string, string> = {
+    '/': 'Free Online Tools for Text, Code & SEO | VerdiTools',
+  '/html-formatter': 'HTML Formatter, Minifier & Entity Encoder | VerdiTools',
+  '/jwt-decoder': 'JWT Decoder: Inspect Header & Payload | VerdiTools',
+  '/keyword-density': 'Free Keyword Density Checker (1–3 Words) | VerdiTools',
+  '/og-twitter-generator': 'Open Graph & Twitter Card Generator | VerdiTools',
+  '/redirect-checker': '301/302 Redirect Chain Analyzer | VerdiTools',
+  '/regex-tester': 'Regex Tester with Live Highlighting | VerdiTools',
+  '/seo-slug-generator': 'SEO Slug Generator (Single & Bulk) | VerdiTools',
+  '/serp-preview': 'Google SERP Snippet Preview Tool | VerdiTools',
+  '/sitemap-generator': 'Free XML Sitemap Generator | VerdiTools',
+  '/text-diff': 'Text Diff Checker: Compare Two Texts | VerdiTools',
+  '/text-reverser': 'Text Reverser: Reverse Words & Lines | VerdiTools',
+  '/all-tools': 'All Free Online Tools: Text, Code & SEO | VerdiTools',
+  '/categories': 'Tool Categories: Text, Developer, SEO | VerdiTools',
+  '/about': 'About VerdiTools: Private, Free Browser Tools',
+  '/contact': 'Contact VerdiTools: Report a Bug or Request a Tool',
+};
+
+const DESCRIPTION_OVERRIDES: Record<string, string> = {
+  '/all-tools':
+    'Browse free online text, developer, SEO and calculator tools. Count words, format JSON, preview search snippets and more, with no sign-up.',
+  '/about':
+    'Learn what VerdiTools is: free browser-based text, developer, SEO and calculator tools, built to be fast, simple and privacy friendly.',
+  '/privacy-policy':
+    'How VerdiTools handles your data: what our tools process in your browser, plus our approach to cookies, server logs and analytics.',
+};
+
 function setMetaTag(attr: 'name' | 'property', key: string, content: string): void {
   let element = document.querySelector(`meta[${attr}="${key}"]`);
   if (!element) {
@@ -29,18 +57,17 @@ function setCanonical(url: string): void {
   link.setAttribute('href', url);
 }
 
-export function applyPageSeo({title, description, path, jsonLd, noindex}: PageSeoConfig): void {
+export function applyPageSeo(config: PageSeoConfig): void {
+  const {path, jsonLd, noindex} = config;
   const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+  const title = TITLE_OVERRIDES[normalizedPath] ?? config.title;
+  const description = DESCRIPTION_OVERRIDES[normalizedPath] ?? config.description;
   const canonicalUrl = `${SITE_CONFIG.url}${normalizedPath}`;
   const imageUrl = `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`;
 
   document.title = title;
   setMetaTag('name', 'description', description);
-  setMetaTag(
-    'name',
-    'robots',
-    noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1',
-  );
+  setMetaTag('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
   setCanonical(canonicalUrl);
 
   setMetaTag('property', 'og:type', 'website');
@@ -52,22 +79,17 @@ export function applyPageSeo({title, description, path, jsonLd, noindex}: PageSe
   setMetaTag('property', 'og:image', imageUrl);
   setMetaTag('property', 'og:image:width', '1200');
   setMetaTag('property', 'og:image:height', '630');
-  setMetaTag('property', 'og:image:alt', `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`);
+  setMetaTag('property', 'og:image:alt', `${SITE_CONFIG.name}: ${SITE_CONFIG.tagline}`);
 
   setMetaTag('name', 'twitter:card', 'summary_large_image');
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
   setMetaTag('name', 'twitter:image', imageUrl);
 
-  const scriptId = 'ld-page-schema';
-  const existing = document.getElementById(scriptId);
-  if (existing) {
-    existing.remove();
-  }
-
+  document.getElementById('ld-page-schema')?.remove();
   if (jsonLd) {
     const script = document.createElement('script');
-    script.id = scriptId;
+    script.id = 'ld-page-schema';
     script.type = 'application/ld+json';
     script.textContent = JSON.stringify(jsonLd);
     document.head.appendChild(script);

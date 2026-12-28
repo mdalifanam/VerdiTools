@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {RedirectChecker} from '../features/redirect-checker/RedirectChecker';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { RedirectChecker } from '../features/redirect-checker/RedirectChecker';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,11 +46,11 @@ const REDIRECT_FAQS: FAQItem[] = [
   },
 ];
 
-const STATUS_CODE_GUIDE: Array<{code: string; meaning: string}> = [
-  {code: '200 OK', meaning: 'Final destination loaded normally.'},
-  {code: '301 / 308', meaning: 'Permanent redirect — preferred for SEO migrations.'},
-  {code: '302 / 307', meaning: 'Temporary redirect — use only for short-term moves.'},
-  {code: '404 / 410', meaning: 'Broken or removed destination — fix or redirect to a live page.'},
+const STATUS_CODE_GUIDE: Array<{ code: string; meaning: string }> = [
+  { code: '200 OK', meaning: 'Final destination loaded normally.' },
+  { code: '301 / 308', meaning: 'Permanent redirect — preferred for SEO migrations.' },
+  { code: '302 / 307', meaning: 'Temporary redirect — use only for short-term moves.' },
+  { code: '404 / 410', meaning: 'Broken or removed destination — fix or redirect to a live page.' },
 ];
 
 export function RedirectCheckerPage() {
@@ -121,9 +121,9 @@ export function RedirectCheckerPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'Redirect Checker'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'Redirect Checker' },
           ]}
         />
 
@@ -225,6 +225,15 @@ export function RedirectCheckerPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Fixing Redirect Chains</h2>
+            <p className="mt-4 leading-[1.75]">
+              Point old addresses straight to the final page and update internal links to use it. Use 301 or
+              308 for permanent moves, and 302 or 307 for temporary ones. When your browser cannot read
+              another site’s headers, run the curl command shown and paste the result here.
+            </p>
           </section>
 
           <section>

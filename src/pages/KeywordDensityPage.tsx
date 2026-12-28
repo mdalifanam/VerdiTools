@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {KeywordDensity} from '../features/keyword-density/KeywordDensity';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { KeywordDensity } from '../features/keyword-density/KeywordDensity';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const KEYWORD_DENSITY_FAQS: FAQItem[] = [
   },
 ];
 
-const DENSITY_RANGES: Array<{range: string; meaning: string}> = [
-  {range: 'Under 0.5%', meaning: 'Light mention — fine for secondary topics, may be low for a main keyword.'},
-  {range: '0.5% – 2.5%', meaning: 'Natural, readable range for most primary SEO keywords.'},
-  {range: 'Over 3.0%', meaning: 'High repetition — review your draft so it still sounds natural to readers.'},
+const DENSITY_RANGES: Array<{ range: string; meaning: string }> = [
+  { range: 'Under 0.5%', meaning: 'Light mention — fine for secondary topics, may be low for a main keyword.' },
+  { range: '0.5% – 2.5%', meaning: 'Natural, readable range for most primary SEO keywords.' },
+  { range: 'Over 3.0%', meaning: 'High repetition — review your draft so it still sounds natural to readers.' },
 ];
 
 export function KeywordDensityPage() {
@@ -120,9 +120,9 @@ export function KeywordDensityPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'Keyword Density Checker'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'Keyword Density Checker' },
           ]}
         />
 
@@ -224,6 +224,14 @@ export function KeywordDensityPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>There Is No Perfect Keyword Density</h2>
+            <p className="mt-4 leading-[1.75]">
+              Use this report to spot repetition, not to reach a target percentage. If a phrase sounds forced
+              when read aloud, rewrite the sentence. Cover the questions your reader has in natural language.
+            </p>
           </section>
 
           <section>

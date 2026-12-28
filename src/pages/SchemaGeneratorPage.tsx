@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {SchemaGenerator} from '../features/schema-generator/SchemaGenerator';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { SchemaGenerator } from '../features/schema-generator/SchemaGenerator';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,12 +46,12 @@ const SCHEMA_FAQS: FAQItem[] = [
   },
 ];
 
-const SCHEMA_OVERVIEW: Array<{type: string; bestFor: string}> = [
-  {type: 'Article / BlogPosting', bestFor: 'Blog posts, tutorials, and news articles with author and publish dates.'},
-  {type: 'FAQ Page', bestFor: 'Pages with a list of common questions and clear answers.'},
-  {type: 'Organization', bestFor: 'Company homepages with official logo, email, and social profiles.'},
-  {type: 'Local Business', bestFor: 'Physical shops, clinics, and agencies with address and phone details.'},
-  {type: 'Product', bestFor: 'E-commerce product pages with brand, price, currency, and stock status.'},
+const SCHEMA_OVERVIEW: Array<{ type: string; bestFor: string }> = [
+  { type: 'Article / BlogPosting', bestFor: 'Blog posts, tutorials, and news articles with author and publish dates.' },
+  { type: 'FAQ Page', bestFor: 'Pages with a list of common questions and clear answers.' },
+  { type: 'Organization', bestFor: 'Company homepages with official logo, email, and social profiles.' },
+  { type: 'Local Business', bestFor: 'Physical shops, clinics, and agencies with address and phone details.' },
+  { type: 'Product', bestFor: 'E-commerce product pages with brand, price, currency, and stock status.' },
 ];
 
 export function SchemaGeneratorPage() {
@@ -122,9 +122,9 @@ export function SchemaGeneratorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'Schema Markup Generator'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'Schema Markup Generator' },
           ]}
         />
 
@@ -226,6 +226,14 @@ export function SchemaGeneratorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Match Your Schema to What Visitors See</h2>
+            <p className="mt-4 leading-[1.75]">
+              Mark up only information that appears on the page, and never invent ratings or reviews. FAQ
+              markup is still valid, but Google stopped showing FAQ rich results in May 2026.
+            </p>
           </section>
 
           <section>

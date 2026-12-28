@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {SeoSlugGenerator} from '../features/seo-slug-generator/SeoSlugGenerator';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { SeoSlugGenerator } from '../features/seo-slug-generator/SeoSlugGenerator';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const SLUG_FAQS: FAQItem[] = [
   },
 ];
 
-const SLUG_TIPS: Array<{practice: string; example: string}> = [
-  {practice: 'Keep it concise (3–5 words)', example: '/meta-tag-generator'},
-  {practice: 'Use lowercase & hyphens', example: '/keyword-density-checker'},
-  {practice: 'Strip accents & symbols', example: 'Café & SEO → cafe-and-seo'},
+const SLUG_TIPS: Array<{ practice: string; example: string }> = [
+  { practice: 'Keep it concise (3–5 words)', example: '/meta-tag-generator' },
+  { practice: 'Use lowercase & hyphens', example: '/keyword-density-checker' },
+  { practice: 'Strip accents & symbols', example: 'Café & SEO → cafe-and-seo' },
 ];
 
 export function SeoSlugGeneratorPage() {
@@ -120,9 +120,9 @@ export function SeoSlugGeneratorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'SEO Slug Generator'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'SEO Slug Generator' },
           ]}
         />
 
@@ -226,6 +226,15 @@ export function SeoSlugGeneratorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Good URL Slugs Are Short and Stable</h2>
+            <p className="mt-4 leading-[1.75]">
+              Keep the words that describe the page and drop filler. This tool creates slugs from Latin
+              letters and numbers, so Bangla and other non-Latin text is removed. If you change the address
+              of a published page, add a permanent redirect from the old one.
+            </p>
           </section>
 
           <section>

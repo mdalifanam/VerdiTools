@@ -33,7 +33,7 @@ import {
 import type { ToolEntry } from '../lib/tools';
 import { Link } from './Router';
 
-const TOOL_ICON_MAP = {
+export const TOOL_ICON_MAP = {
   FileText,
   CaseSensitive,
   CalendarClock,

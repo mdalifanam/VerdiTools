@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {RobotsTxtGenerator} from '../features/robots-txt-generator/RobotsTxtGenerator';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { RobotsTxtGenerator } from '../features/robots-txt-generator/RobotsTxtGenerator';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,12 +46,12 @@ const ROBOTS_FAQS: FAQItem[] = [
   },
 ];
 
-const DIRECTIVES_GUIDE: Array<{directive: string; meaning: string}> = [
-  {directive: 'User-agent: *', meaning: 'Applies the following rules to all search engine crawlers.'},
-  {directive: 'Disallow: /admin/', meaning: 'Tells crawlers not to visit URLs starting with /admin/.'},
-  {directive: 'Allow: /path', meaning: 'Permits crawling a specific file or subfolder inside a disallowed directory.'},
-  {directive: 'Sitemap: https://...', meaning: 'Points crawlers directly to your XML sitemap file.'},
-  {directive: 'Crawl-delay: 10', meaning: 'Asks supported bots to wait 10 seconds between requests.'},
+const DIRECTIVES_GUIDE: Array<{ directive: string; meaning: string }> = [
+  { directive: 'User-agent: *', meaning: 'Applies the following rules to all search engine crawlers.' },
+  { directive: 'Disallow: /admin/', meaning: 'Tells crawlers not to visit URLs starting with /admin/.' },
+  { directive: 'Allow: /path', meaning: 'Permits crawling a specific file or subfolder inside a disallowed directory.' },
+  { directive: 'Sitemap: https://...', meaning: 'Points crawlers directly to your XML sitemap file.' },
+  { directive: 'Crawl-delay: 10', meaning: 'Asks supported bots to wait 10 seconds between requests.' },
 ];
 
 export function RobotsTxtGeneratorPage() {
@@ -122,9 +122,9 @@ export function RobotsTxtGeneratorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'Robots.txt Generator'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'Robots.txt Generator' },
           ]}
         />
 
@@ -226,6 +226,16 @@ export function RobotsTxtGeneratorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Check These Before Uploading robots.txt</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
+              <li>Upload it to the root of your domain, as /robots.txt.</li>
+              <li>Make sure you have not blocked the whole site with “Disallow: /” by mistake.</li>
+              <li>Do not use it to hide private files. Anyone can read it.</li>
+              <li>Google ignores the Crawl-delay line, although some other crawlers read it.</li>
+            </ul>
           </section>
 
           <section>

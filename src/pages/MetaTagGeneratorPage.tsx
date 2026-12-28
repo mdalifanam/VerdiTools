@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {MetaTagGenerator} from '../features/meta-tag-generator/MetaTagGenerator';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { MetaTagGenerator } from '../features/meta-tag-generator/MetaTagGenerator';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,12 +46,12 @@ const META_FAQS: FAQItem[] = [
   },
 ];
 
-const SEO_TAG_GUIDE: Array<{tag: string; purpose: string}> = [
-  {tag: '<title>', purpose: 'Main clickable headline shown in Google search results and browser tabs.'},
-  {tag: 'meta description', purpose: 'Short summary snippet shown beneath the title in search results.'},
-  {tag: 'link rel="canonical"', purpose: 'Tells search engines which URL is the primary version of a page.'},
-  {tag: 'meta robots', purpose: 'Controls whether search engines should index the page or follow its links.'},
-  {tag: 'og:* & twitter:*', purpose: 'Sets the title, summary, and preview image for social media shares.'},
+const SEO_TAG_GUIDE: Array<{ tag: string; purpose: string }> = [
+  { tag: '<title>', purpose: 'Main clickable headline shown in Google search results and browser tabs.' },
+  { tag: 'meta description', purpose: 'Short summary snippet shown beneath the title in search results.' },
+  { tag: 'link rel="canonical"', purpose: 'Tells search engines which URL is the primary version of a page.' },
+  { tag: 'meta robots', purpose: 'Controls whether search engines should index the page or follow its links.' },
+  { tag: 'og:* & twitter:*', purpose: 'Sets the title, summary, and preview image for social media shares.' },
 ];
 
 export function MetaTagGeneratorPage() {
@@ -122,9 +122,9 @@ export function MetaTagGeneratorPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'SEO Tools', href: '/categories#seo'},
-            {label: 'Meta Tag Generator & Analyzer'},
+            { label: 'Home', href: '/' },
+            { label: 'SEO Tools', href: '/categories#seo' },
+            { label: 'Meta Tag Generator & Analyzer' },
           ]}
         />
 
@@ -227,6 +227,15 @@ export function MetaTagGeneratorPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Writing Meta Tags People Want to Click</h2>
+            <p className="mt-4 leading-[1.75]">
+              Give every page its own title that says what the page does. Write a description with one clear
+              benefit, and keep the promise on the page. Google may rewrite either one, and it does not use
+              the meta keywords tag for ranking.
+            </p>
           </section>
 
           <section>

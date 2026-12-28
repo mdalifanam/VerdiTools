@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {JsonFormatter} from '../features/json-formatter/JsonFormatter';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { JsonFormatter } from '../features/json-formatter/JsonFormatter';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,11 +46,11 @@ const JSON_FAQS: FAQItem[] = [
   },
 ];
 
-const JSON_MODES: Array<{mode: string; bestFor: string}> = [
-  {mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for JavaScript, APIs, and configs.'},
-  {mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested objects and documentation.'},
-  {mode: 'Minify', bestFor: 'Compact single-line JSON for HTTP requests, cookies, and storage.'},
-  {mode: 'Sort keys A–Z', bestFor: 'Consistent key order before running a diff between two JSON files.'},
+const JSON_MODES: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for JavaScript, APIs, and configs.' },
+  { mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested objects and documentation.' },
+  { mode: 'Minify', bestFor: 'Compact single-line JSON for HTTP requests, cookies, and storage.' },
+  { mode: 'Sort keys A–Z', bestFor: 'Consistent key order before running a diff between two JSON files.' },
 ];
 
 export function JsonFormatterPage() {
@@ -121,9 +121,9 @@ export function JsonFormatterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'JSON Formatter, Validator & Minifier'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'JSON Formatter, Validator & Minifier' },
           ]}
         />
 
@@ -209,6 +209,46 @@ export function JsonFormatterPage() {
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </section>
+          <section>
+            <h2 className={H2_CLASS}>Is It Safe to Paste JSON Into an Online Formatter?</h2>
+            <p className="mt-4 leading-[1.75]">
+              It depends on where the text goes. In November 2025, researchers at watchTowr reported that
+              saved and “recent” links on some popular formatting sites had exposed passwords, keys and
+              other private data. This formatter parses your JSON in your browser and has no save or share
+              link. You can check any tool yourself: open your browser’s developer tools, select the Network
+              tab, paste some dummy data and look for requests that carry it. Whatever tool you use, remove
+              live tokens and customer details first.
+            </p>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>How to Fix Common JSON Errors</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
+              <li><strong>Trailing comma:</strong> delete the comma after the last item in an object or array.</li>
+              <li><strong>Single quotes:</strong> JSON strings and keys need double quotes.</li>
+              <li><strong>Unquoted keys:</strong> write <code>{'"id": 1'}</code>, not <code>{'id: 1'}</code>.</li>
+              <li><strong>Comments:</strong> standard JSON does not allow // or /* */.</li>
+              <li><strong>undefined or NaN:</strong> use null or a real number instead.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className={H2_CLASS}>Two Things to Check Before You Copy the Output</h2>
+            <p className="mt-4 leading-[1.75]">
+              <strong>Very large numbers can change.</strong> This tool uses JavaScript’s JSON parser, so
+              integers above 9,007,199,254,740,991 may be rounded. If an API sends long IDs, keep them as
+              strings.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              <strong>Duplicate keys are dropped.</strong> If an object repeats a key, only the last value
+              is kept. Compare the original and formatted text if a field seems to be missing.
+            </p>
+            <p className="mt-3 leading-[1.75]">
+              Working with spreadsheets or tokens? Try the{' '}
+              <Link href="/csv-json-converter" className={LINK_CLASS}>CSV to JSON converter</Link> or the{' '}
+              <Link href="/jwt-decoder" className={LINK_CLASS}>JWT decoder</Link>.
+            </p>
           </section>
 
           <section>

@@ -1,12 +1,12 @@
-import {useEffect} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {AdPlaceholder} from '../components/AdPlaceholder';
-import {Breadcrumb} from '../components/Breadcrumb';
-import {FAQ, type FAQItem} from '../components/FAQ';
-import {Link} from '../components/Router';
-import {XmlFormatter} from '../features/xml-formatter/XmlFormatter';
-import {applyPageSeo} from '../lib/seo';
-import {SITE_CONFIG} from '../lib/site';
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AdPlaceholder } from '../components/AdPlaceholder';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { FAQ, type FAQItem } from '../components/FAQ';
+import { Link } from '../components/Router';
+import { XmlFormatter } from '../features/xml-formatter/XmlFormatter';
+import { applyPageSeo } from '../lib/seo';
+import { SITE_CONFIG } from '../lib/site';
 
 const H2_CLASS =
   'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
@@ -46,10 +46,10 @@ const XML_FAQS: FAQItem[] = [
   },
 ];
 
-const XML_MODES: Array<{mode: string; bestFor: string}> = [
-  {mode: 'Format (2 spaces)', bestFor: 'Clean, compact indentation for sitemaps, feeds, and configs.'},
-  {mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested XML trees.'},
-  {mode: 'Minify XML', bestFor: 'Removing comments and extra whitespace for smaller payloads.'},
+const XML_MODES: Array<{ mode: string; bestFor: string }> = [
+  { mode: 'Format (2 spaces)', bestFor: 'Clean, compact indentation for sitemaps, feeds, and configs.' },
+  { mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested XML trees.' },
+  { mode: 'Minify XML', bestFor: 'Removing comments and extra whitespace for smaller payloads.' },
 ];
 
 export function XmlFormatterPage() {
@@ -120,9 +120,9 @@ export function XmlFormatterPage() {
       <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <Breadcrumb
           items={[
-            {label: 'Home', href: '/'},
-            {label: 'Developer Tools', href: '/categories#developer'},
-            {label: 'XML Formatter'},
+            { label: 'Home', href: '/' },
+            { label: 'Developer Tools', href: '/categories#developer' },
+            { label: 'XML Formatter' },
           ]}
         />
 
@@ -219,6 +219,15 @@ export function XmlFormatterPage() {
               </Link>
             </div>
           </section>
+          <section>
+            <h2 className={H2_CLASS}>Checking Sitemaps, Feeds and API Responses</h2>
+            <p className="mt-4 leading-[1.75]">
+              Common XML errors include a missing closing tag, tag names with different capital letters, and
+              a bare {'&'} that should be written as {'&amp;'}. A file can be well formed and still be a bad
+              sitemap, so also check that it lists the correct URLs. Minifying removes comments.
+            </p>
+          </section>
+
 
           <section>
             <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
