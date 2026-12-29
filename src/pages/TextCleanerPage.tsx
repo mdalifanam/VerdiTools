@@ -1,293 +1,97 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { TextCleaner } from '../features/text-cleaner/TextCleaner';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {TextCleaner} from '../features/text-cleaner/TextCleaner';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const TEXT_CLEANER_FAQS: FAQItem[] = [
-  {
-    question: 'Does the Text Cleaner upload or save my text?',
-    answer:
-      'No. Everything runs locally in your browser using JavaScript. Your text never leaves your device, so it is safe for private notes, drafts, and client work.',
-  },
-  {
-    question: 'How do I remove extra spaces and blank lines?',
-    answer:
-      'Both Remove extra spaces and Remove blank lines are already turned on by default. Just paste your text and click Clean Text.',
-  },
-  {
-    question: 'How do I fix broken lines copied from a PDF?',
-    answer:
-      'Turn on Join all lines and click Clean Text. It merges broken lines into one clean paragraph with single spaces.',
-  },
-  {
-    question: 'How does Remove duplicate lines work?',
-    answer:
-      'It keeps the first copy of each line and removes repeated lines below it, ignoring uppercase and lowercase differences.',
-  },
-  {
-    question: 'Can it strip HTML tags from web copy?',
-    answer:
-      'Yes. Turn on Remove HTML tags to strip tags like <p>, <div>, and <a> while keeping the readable text inside.',
-  },
-  {
-    question: 'What does Fix smart quotes do?',
-    answer:
-      'It converts curly quotes (“ ” ‘ ’) and long dashes (—) into plain straight quotes and hyphens so your text works cleanly in code, CSVs, and forms.',
-  },
-  {
-    question: 'Is the Text Cleaner & Formatter free?',
-    answer:
-      'Yes. It is free to use with no account, no sign-up, and no usage limits on desktop or mobile.',
-  },
+const FAQS: FAQItem[] = [
+  {question: 'Does the Text Cleaner upload or save my text?', answer: 'No. Cleaning happens inside your browser. Your text is not sent to a server or saved.'},
+  {question: 'How do I remove extra spaces and blank lines?', answer: 'Paste your text. Both options are on by default, so the clean version appears immediately.'},
+  {question: 'How do I fix broken lines copied from a PDF?', answer: 'Turn on Remove line breaks, then check the result and add back any paragraph breaks you need.'},
+  {question: 'How does Remove duplicate lines work?', answer: 'It keeps the first copy of each repeated line. Capital letters are ignored, so Apple and apple count as the same line.'},
+  {question: 'Can it remove HTML tags from web copy?', answer: 'Yes. Turn on Remove HTML tags. It is meant for tidying copied text, not for making untrusted HTML safe.'},
+  {question: 'What does Fix smart quotes do?', answer: 'It turns curly quotes, long dashes and the ellipsis character into plain keyboard characters.'},
+  {question: 'Is the Text Cleaner free?', answer: 'Yes. It is free, with no account and nothing to install.'},
 ];
 
-const OPTION_GUIDE: Array<{ option: string; whatItDoes: string }> = [
-  {
-    option: 'Remove extra spaces',
-    whatItDoes: 'Trims leading/trailing spaces and turns double spaces into one.',
-  },
-  {
-    option: 'Remove blank lines',
-    whatItDoes: 'Deletes empty lines between paragraphs or list items.',
-  },
-  {
-    option: 'Join all lines',
-    whatItDoes: 'Merges multiple lines into a single clean paragraph.',
-  },
-  {
-    option: 'Remove duplicate lines',
-    whatItDoes: 'Keeps only the first occurrence of each repeated line.',
-  },
-  {
-    option: 'Remove HTML tags',
-    whatItDoes: 'Strips HTML markup and decodes basic entities like &amp;.',
-  },
-  {
-    option: 'Fix smart quotes',
-    whatItDoes: 'Turns curly quotes and em-dashes into standard straight characters.',
-  },
+const USES = [
+  ['Text copied from a PDF', 'PDFs often break every line. Turn on Remove line breaks to join sentences again.'],
+  ['Emails and chat messages', 'Remove double spaces and empty lines before pasting into a document.'],
+  ['Web page copy', 'Strip leftover HTML tags so only the readable text stays.'],
+  ['Lists and spreadsheets', 'Remove repeated names, email addresses or keywords, one per line.'],
 ];
 
 export function TextCleanerPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/text-cleaner`;
     applyPageSeo({
-      title: 'Free Online Text Cleaner & Formatter | VerdiTools',
-      description:
-        'Clean messy text in one click: remove extra spaces, blank lines, line breaks, duplicate lines, HTML tags, and smart quotes. Free and private.',
+      title: 'Text Cleaner: Remove Extra Spaces & Line Breaks | VerdiTools',
+      description: 'Clean messy text online. Remove extra spaces, blank lines, line breaks, duplicate lines and HTML tags instantly. Free, no sign-up.',
       path: '/text-cleaner',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools Text Cleaner & Formatter',
-          url: `${SITE_CONFIG.url}/text-cleaner`,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based text cleaner and formatter to remove extra spaces, blank lines, duplicate lines, HTML tags, and smart quotes.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Text Tools',
-              item: `${SITE_CONFIG.url}/categories`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Text Cleaner & Formatter',
-              item: `${SITE_CONFIG.url}/text-cleaner`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: TEXT_CLEANER_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools Text Cleaner', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'Text Cleaner', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Text Tools', href: '/categories' },
-            { label: 'Text Cleaner & Formatter' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            Text Cleaner &amp; Formatter
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Remove extra spaces, blank lines, duplicate lines, and HTML tags in one
-            click. Runs privately in your browser.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <TextCleaner />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder slotId="text-cleaner-mid" format="horizontal" className="my-8" />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Text Tools', href: '/categories#text'}, {label: 'Text Cleaner'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">Text Cleaner: Remove Extra Spaces and Line Breaks</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Paste messy text and get a clean copy instantly. Choose what to remove, then copy or download the result.</p>
+        <TextCleaner />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>What Is a Text Cleaner &amp; Formatter?</h2>
-            <p className="mt-3">
-              Copying text from PDFs, emails, or web pages often brings extra spaces,
-              empty lines, broken paragraphs, or leftover HTML tags. This tool strips
-              out that clutter in one click so your text is clean and ready to use.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="text-cleaner-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>What Each Option Does</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Option</th>
-                    <th className={TH_CLASS}>What It Does</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {OPTION_GUIDE.map((row) => (
-                    <tr key={row.option}>
-                      <td className="px-4 py-3 font-medium text-[#1F2937]">{row.option}</td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.whatItDoes}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>How to clean text online</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5">
+            <li>Paste your text into the left box.</li>
+            <li>Tick the cleaning options you need.</li>
+            <li>Check the clean version, then press <strong>Copy clean text</strong>.</li>
+          </ol>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>How to Use It</h2>
-            <ol className="mt-3 list-decimal space-y-2 pl-5">
-              <li>Paste your text into the box above.</li>
-              <li>Click the cleanup pills you want turned on.</li>
-              <li>
-                Click <strong>Clean Text</strong> to see the tidy version right away.
-              </li>
-              <li>
-                Click <strong>Copy</strong> or <strong>Download TXT</strong> to save it.
-              </li>
-            </ol>
-          </section>
+        <section className={CARD}>
+          <h2 className={H2}>Before and after</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <pre className="whitespace-pre-wrap rounded-xl bg-[#FEF2F2] p-4 text-sm">{'Meeting   notes  \n\n\nSend the   report'}</pre>
+            <pre className="whitespace-pre-wrap rounded-xl bg-[#DCFCE7] p-4 text-sm">{'Meeting notes\nSend the report'}</pre>
+          </div>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Your Text Stays Private</h2>
-            <p className="mt-3">
-              Everything runs locally in your browser. Nothing is uploaded, stored, or
-              shared with any server.
-            </p>
-          </section>
+        <section className={CARD}>
+          <h2 className={H2}>When is a text cleaner useful?</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {USES.map(([title, body]) => (
+              <div key={title} className="rounded-xl border-t-4 border-[#14532D] bg-[#F0FDF4] p-4">
+                <h3 className="font-bold text-[#052E16]">{title}</h3>
+                <p className="mt-1 text-sm">{body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4">Next, count the result with the <Link href="/word-counter" className={LINK}>Word Counter</Link>, fix capitals with the <Link href="/case-converter" className={LINK}>Case Converter</Link>, or order a list with the <Link href="/text-sorter" className={LINK}>Text Sorter</Link>.</p>
+        </section>
 
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Need to fix letter case or check word count next?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Convert headlines with the{' '}
-              <Link href="/case-converter" className={LINK_CLASS}>
-                Case Converter
-              </Link>{' '}
-              or check length and reading time in the{' '}
-              <Link href="/word-counter" className={LINK_CLASS}>
-                Word Counter
-              </Link>
-              .
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                href="/case-converter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open Case Converter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link
-                href="/word-counter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]"
-              >
-                <span>Open Word Counter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-          <section>
-            <h2 className={H2_CLASS}>Cleaning Text Copied From PDFs, Emails and Web Pages</h2>
-            <p className="mt-4 leading-[1.75]">
-              Copied text often arrives with double spaces, empty lines and lines that break halfway through
-              a sentence. Pick options based on where the text came from.
-            </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
-              <li><strong>PDF:</strong> remove extra spaces and line breaks. Clean one paragraph at a time so separate paragraphs don’t merge.</li>
-              <li><strong>Web page or CMS:</strong> remove HTML tags and blank lines.</li>
-              <li><strong>Word processor to code:</strong> fix smart quotes. This also turns long dashes into hyphens, so leave it off for finished prose.</li>
-            </ul>
-            <p className="mt-4 leading-[1.75]">
-              Check the result before publishing. Tag removal can also delete ordinary text written between
-              &lt; and &gt;, and it is not a security filter for untrusted HTML. To compare the cleaned copy
-              with the original, use the <Link href="/text-diff" className={LINK_CLASS}>Text Diff Checker</Link>.
-            </p>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={TEXT_CLEANER_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );

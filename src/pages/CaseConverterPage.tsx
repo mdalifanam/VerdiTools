@@ -9,15 +9,14 @@ import {applyPageSeo} from '../lib/seo';
 import {SITE_CONFIG} from '../lib/site';
 
 const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const H3_CLASS = 'font-display text-[20px] font-medium text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
+  'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const H3_CLASS = 'font-display text-[20px] font-semibold text-[#052E16]';
+const LINK_CLASS = 'font-semibold text-[#14532D] underline underline-offset-2';
+const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border-2 border-[#A7D3B6]';
 const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const THEAD_CLASS = 'bg-[#052E16] text-white';
+const TH_CLASS = 'px-4 py-3 font-bold';
+const TBODY_CLASS = 'divide-y divide-[#DCFCE7]';
 
 const CASE_CONVERTER_FAQS: FAQItem[] = [
   {
@@ -210,8 +209,8 @@ export function CaseConverterPage() {
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="border-b border-[#E5E7EB] bg-[#F9FAFB]/40">
+    <main className="bg-[#E8F3EC]">
+      <section className="border-b-2 border-[#A7D3B6]">
         <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8">
           <Breadcrumb
             items={[
@@ -222,12 +221,12 @@ export function CaseConverterPage() {
           />
 
           <div className="max-w-2xl">
-            <h1 className="font-display text-[clamp(2.25rem,4vw,3.1rem)] font-medium leading-[1.1] tracking-[-0.005em] text-[#14532D]">
+            <h1 className="font-display text-[clamp(2.1rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">
               Free Online Case Converter
             </h1>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#6B7280]">
-              Paste your text once and click Convert Text to generate 12 clean writing
-              and developer formats immediately.
+            <p className="mt-3 text-[16px] leading-relaxed text-[#374151]">
+              Type or paste your text to get 12 writing and developer formats
+              instantly.
             </p>
           </div>
 
@@ -242,7 +241,7 @@ export function CaseConverterPage() {
       </div>
 
       <article className="mx-auto max-w-[820px] px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.78] text-[#374151]">
+        <div className="space-y-6 text-[16px] leading-[1.75] text-[#1F2937] [&>section]:rounded-2xl [&>section]:border-2 [&>section]:border-[#A7D3B6] [&>section]:bg-white [&>section]:p-5 [&>section]:shadow-md sm:[&>section]:p-7">
           <section>
             <h2 className={H2_CLASS}>What Is a Case Converter?</h2>
             <p className="mt-3.5">
@@ -576,19 +575,19 @@ export function CaseConverterPage() {
             </p>
           </section>
 
-          <section className="flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-[#F0FDF4]/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <section className="flex flex-col gap-4 !border-[#052E16] !bg-[#052E16] sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-display text-xl font-medium tracking-[0.005em] text-[#14532D]">
+              <h2 className="font-display text-xl font-semibold text-white">
                 Need to check word count or reading time?
               </h2>
-              <p className="mt-1 text-sm text-[#4B5563]">
+              <p className="mt-1 text-sm text-[#DCFCE7]">
                 The Word Counter shows words, characters, sentences, reading time and
                 common character limits for titles and social posts.
               </p>
             </div>
             <Link
               href="/word-counter"
-              className="vt-transition inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#166534]"
+              className="vt-transition inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#4ADE80] px-6 font-bold text-[#052E16] hover:bg-[#86EFAC]"
             >
               <span>Open Word Counter</span>
               <ArrowRight size={15} aria-hidden="true" />

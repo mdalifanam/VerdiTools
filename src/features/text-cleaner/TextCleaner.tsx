@@ -1,387 +1,99 @@
-import React, {useMemo, useRef, useState} from 'react';
-import {
-  ArrowDown,
-  ArrowRight,
-  Check,
-  Copy,
-  Download,
-  Lock,
-  RotateCcw,
-  Trash2,
-} from 'lucide-react';
-import {
-  cleanText,
-  DEFAULT_CLEANER_OPTIONS,
-  SAMPLE_MESSY_TEXT,
-  type TextCleanerOptions,
-} from './textCleanerUtils';
+import {useDeferredValue, useMemo, useState} from 'react';
+import {Copy, Download, FileText, Trash2} from 'lucide-react';
+import {cleanText, DEFAULT_CLEANER_OPTIONS, SAMPLE_MESSY_TEXT, type TextCleanerOptions} from './textCleanerUtils';
 
-const OPTION_LIST: Array<{key: keyof TextCleanerOptions; label: string}> = [
-  {key: 'removeExtraSpaces', label: 'Remove extra spaces'},
-  {key: 'removeBlankLines', label: 'Remove blank lines'},
-  {key: 'removeLineBreaks', label: 'Join all lines'},
-  {key: 'removeDuplicateLines', label: 'Remove duplicate lines'},
-  {key: 'removeHtmlTags', label: 'Remove HTML tags'},
-  {key: 'fixSmartQuotes', label: 'Fix smart quotes'},
+const BTN =
+  'vt-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D] disabled:cursor-not-allowed disabled:opacity-40';
+const SOLID = `${BTN} bg-[#14532D] text-white hover:bg-[#052E16]`;
+const LIGHT = `${BTN} border-2 border-[#14532D] bg-white text-[#052E16] hover:bg-[#DCFCE7]`;
+const BOX = 'block min-h-[260px] w-full resize-y p-4 text-base leading-relaxed text-[#111827] focus:outline-none focus:ring-4 focus:ring-inset focus:ring-[#4ADE80]/50';
+const HEAD = 'flex justify-between gap-2 bg-[#052E16] px-4 py-3 text-sm font-semibold text-white';
+
+const OPTIONS: [keyof TextCleanerOptions, string][] = [
+  ['removeExtraSpaces', 'Remove extra spaces'],
+  ['removeBlankLines', 'Remove blank lines'],
+  ['removeLineBreaks', 'Remove line breaks'],
+  ['removeDuplicateLines', 'Remove duplicate lines'],
+  ['removeHtmlTags', 'Remove HTML tags'],
+  ['fixSmartQuotes', 'Fix smart quotes'],
 ];
-
-function countQuickStats(text: string) {
-  const trimmed = text.trim();
-  const words = trimmed ? trimmed.split(/\s+/).length : 0;
-  return {words, characters: text.length};
-}
 
 export function TextCleaner() {
   const [text, setText] = useState('');
   const [options, setOptions] = useState<TextCleanerOptions>(DEFAULT_CLEANER_OPTIONS);
-  const [snapshot, setSnapshot] = useState<{
-    source: string;
-    options: TextCleanerOptions;
-  } | null>(null);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [downloadDone, setDownloadDone] = useState(false);
-  const [emptyHint, setEmptyHint] = useState(false);
+  const [message, setMessage] = useState('');
+  const deferred = useDeferredValue(text);
+  const result = useMemo(() => cleanText(deferred, options), [deferred, options]);
 
-  const outputTopRef = useRef<HTMLDivElement>(null);
-  const editorRef = useRef<HTMLTextAreaElement>(null);
-
-  const liveStats = useMemo(() => countQuickStats(text), [text]);
-  const result = useMemo(
-    () => (snapshot ? cleanText(snapshot.source, snapshot.options) : null),
-    [snapshot],
-  );
-
-  const hasCleaned = result !== null;
-  const hasChanges =
-    hasCleaned &&
-    (text !== snapshot.source ||
-      JSON.stringify(options) !== JSON.stringify(snapshot.options));
-
-  const toggleOption = (key: keyof TextCleanerOptions) => {
-    setOptions((prev) => ({...prev, [key]: !prev[key]}));
-  };
-
-  const copyText = async (value: string, id: string) => {
+  const copy = async () => {
     try {
-      await navigator.clipboard.writeText(value);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
+      await navigator.clipboard.writeText(result.output);
+      setMessage('Copied');
     } catch {
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = value;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        setCopiedId(id);
-        setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
-      } catch {
-        setCopiedId(null);
-      }
+      setMessage('Copy failed. Select the text and copy it manually.');
     }
+    setTimeout(() => setMessage(''), 2500);
   };
 
-  const handleDownload = () => {
-    if (!result) return;
-    const blob = new Blob([result.output], {type: 'text/plain;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([result.output], {type: 'text/plain;charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url;
     link.download = 'verditools-cleaned-text.txt';
-    document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    setDownloadDone(true);
-    setTimeout(() => setDownloadDone(false), 2000);
   };
-
-  const handleClean = () => {
-    if (!text.trim()) {
-      setEmptyHint(true);
-      editorRef.current?.focus();
-      return;
-    }
-    setEmptyHint(false);
-    setSnapshot({source: text, options: {...options}});
-    requestAnimationFrame(() => {
-      outputTopRef.current?.scrollIntoView({behavior: 'smooth', block: 'start'});
-    });
-  };
-
-  const handleReset = () => {
-    setText('');
-    setSnapshot(null);
-    setEmptyHint(false);
-    setCopiedId(null);
-    setDownloadDone(false);
-    setOptions(DEFAULT_CLEANER_OPTIONS);
-    requestAnimationFrame(() => editorRef.current?.focus());
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
-      event.preventDefault();
-      handleClean();
-    }
-  };
-
-  const scrollToEditor = () => {
-    editorRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'});
-    setTimeout(() => editorRef.current?.focus(), 220);
-  };
-
-  const editorCard = (
-    <div
-      className={`overflow-hidden rounded-2xl border bg-white ${
-        hasCleaned
-          ? 'border-[#E5E7EB]'
-          : 'border-[#E5E7EB] shadow-[0_14px_38px_-26px_rgba(20,83,45,0.22)]'
-      }`}
-    >
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[#4B5563]">
-          <label htmlFor="tc-editor" className="font-medium text-[#1F2937]">
-            {hasCleaned ? 'Your text (edit & re-clean)' : 'Enter or paste your text'}
-          </label>
-          {!text && (
-            <>
-              <span aria-hidden="true" className="text-[#D1D5DB]">
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setText(SAMPLE_MESSY_TEXT);
-                  setEmptyHint(false);
-                }}
-                className="vt-transition text-xs font-medium text-[#14532D] underline decoration-[#DCFCE7] decoration-2 underline-offset-4 hover:decoration-[#14532D]"
-              >
-                Try sample text
-              </button>
-            </>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => copyText(text, 'original')}
-            disabled={!text}
-            className="vt-transition inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D] disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            {copiedId === 'original' ? (
-              <>
-                <Check size={13} aria-hidden="true" className="text-[#166534]" />
-                <span>Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy size={13} aria-hidden="true" />
-                <span>Copy</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleReset}
-            disabled={!text && !hasCleaned}
-            className="vt-transition inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#6B7280] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#991B1B] disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <Trash2 size={13} aria-hidden="true" />
-            <span>Clear</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Textarea */}
-      <textarea
-        ref={editorRef}
-        id="tc-editor"
-        value={text}
-        onChange={(event) => {
-          setText(event.target.value);
-          if (emptyHint && event.target.value.trim()) {
-            setEmptyHint(false);
-          }
-        }}
-        onKeyDown={handleKeyDown}
-        placeholder="Paste messy text here..."
-        spellCheck={false}
-        className={`vt-transition block w-full resize-y border-0 bg-white px-5 py-5 text-[16px] leading-[1.7] text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#166534]/20 sm:px-7 sm:py-6 ${
-          hasCleaned ? 'min-h-[140px]' : 'min-h-[220px] sm:min-h-[250px]'
-        }`}
-      />
-
-      {/* Simple Toggle Pills */}
-      <div className="border-t border-[#E5E7EB] bg-white px-5 py-3.5 sm:px-7">
-        <div className="flex flex-wrap gap-2">
-          {OPTION_LIST.map((item) => {
-            const active = options[item.key];
-            return (
-              <button
-                key={item.key}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggleOption(item.key)}
-                className={`vt-transition inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
-                  active
-                    ? 'border-[#14532D] bg-[#F0FDF4] text-[#14532D]'
-                    : 'border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#D1D5DB] hover:text-[#1F2937]'
-                }`}
-              >
-                {active && <Check size={12} strokeWidth={2.25} aria-hidden="true" />}
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {emptyHint && (
-        <div
-          role="alert"
-          className="border-t border-[#FEE2E2] bg-[#FEF2F2]/70 px-5 py-2.5 text-xs font-medium text-[#B91C1C] sm:px-7"
-        >
-          Please type or paste some text first, or click &ldquo;Try sample text&rdquo;
-          above.
-        </div>
-      )}
-
-      {/* Footer Bar */}
-      <div className="flex flex-col gap-4 border-t border-[#E5E7EB] bg-[#F9FAFB]/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6B7280]">
-          <span className="inline-flex items-center gap-1.5">
-            <Lock size={12} strokeWidth={1.75} aria-hidden="true" />
-            <span>Processed locally in your browser</span>
-          </span>
-          <span aria-hidden="true" className="text-[#D1D5DB]">
-            ·
-          </span>
-          <span className="tabular-nums text-[#374151]">
-            {liveStats.words.toLocaleString()} {liveStats.words === 1 ? 'word' : 'words'}
-            {' · '}
-            {liveStats.characters.toLocaleString()}{' '}
-            {liveStats.characters === 1 ? 'character' : 'characters'}
-          </span>
-          {hasChanges && (
-            <>
-              <span aria-hidden="true" className="text-[#D1D5DB]">
-                ·
-              </span>
-              <span className="font-medium text-[#B45309]">
-                Updated — click Re-clean
-              </span>
-            </>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={handleClean}
-          className="vt-transition inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#14532D] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#166534] active:scale-[0.98]"
-        >
-          <span>{hasCleaned ? 'Re-clean Text' : 'Clean Text'}</span>
-          <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  );
 
   return (
-    <div ref={outputTopRef} className="scroll-mt-24 space-y-6">
-      {result && (
-        <section
-          aria-label="Cleaned text result"
-          className="vt-reveal overflow-hidden rounded-2xl border border-[#BBF7D0]/80 bg-white shadow-[0_18px_48px_-28px_rgba(20,83,45,0.22)]"
-        >
-          {/* Output Header */}
-          <div className="flex flex-col gap-4 border-b border-[#E5E7EB] bg-[#F0FDF4]/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <div>
-              <h2 className="font-display text-[26px] font-medium leading-tight tracking-[0.005em] text-[#14532D]">
-                Cleaned Text
-              </h2>
-              <p className="mt-1 text-sm tabular-nums text-[#4B5563]">
-                {result.cleanedWords.toLocaleString()} words ·{' '}
-                {result.cleanedChars.toLocaleString()} characters
-                {result.charsRemoved > 0 && (
-                  <> ({result.charsRemoved.toLocaleString()} removed)</>
-                )}
-              </p>
-            </div>
+    <div className="space-y-4">
+      <fieldset className="rounded-2xl border-2 border-[#A7D3B6] bg-white p-4">
+        <legend className="px-2 text-sm font-bold text-[#052E16]">Cleaning options</legend>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {OPTIONS.map(([key, label]) => (
+            <label key={key} className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-2 px-3 text-sm font-semibold text-[#052E16] ${options[key] ? 'border-[#14532D] bg-[#DCFCE7]' : 'border-[#A7D3B6]'}`}>
+              <input type="checkbox" checked={options[key]} onChange={() => setOptions({...options, [key]: !options[key]})} className="h-5 w-5 accent-[#14532D]" />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => copyText(result.output, 'cleaned')}
-                className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#14532D] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#166534]"
-              >
-                {copiedId === 'cleaned' ? (
-                  <>
-                    <Check size={14} aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={14} aria-hidden="true" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDownload}
-                className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#BBF7D0] bg-white px-3 py-1.5 text-xs font-medium text-[#14532D] hover:bg-[#DCFCE7]/50"
-              >
-                {downloadDone ? (
-                  <>
-                    <Check size={14} aria-hidden="true" />
-                    <span>Downloaded</span>
-                  </>
-                ) : (
-                  <>
-                    <Download size={14} aria-hidden="true" />
-                    <span>Download TXT</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={scrollToEditor}
-                className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2937] hover:bg-[#F9FAFB]"
-              >
-                <ArrowDown size={13} aria-hidden="true" />
-                <span>Edit text</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleReset}
-                className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#6B7280] hover:text-[#1F2937]"
-              >
-                <RotateCcw size={13} aria-hidden="true" />
-                <span>New text</span>
-              </button>
-            </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-2xl border-2 border-[#14532D] bg-white">
+          <div className={HEAD}>
+            <label htmlFor="tc-input">Your messy text</label>
+            <span className="tabular-nums text-[#86EFAC]">{result.originalChars.toLocaleString()} characters</span>
           </div>
-
-          {/* Output Body */}
-          <div className="p-5 sm:p-7">
-            <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-4 font-sans text-[15px] leading-[1.7] text-[#1F2937]">
-              {result.output || 'Your cleaned text is empty.'}
-            </pre>
+          <textarea id="tc-input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your text here..." className={BOX} />
+        </div>
+        <div className="overflow-hidden rounded-2xl border-2 border-[#14532D] bg-[#F0FDF4]">
+          <div className={HEAD}>
+            <label htmlFor="tc-output">Cleaned text</label>
+            <span className="tabular-nums text-[#86EFAC]">{result.cleanedChars.toLocaleString()} characters</span>
           </div>
-        </section>
-      )}
+          <textarea id="tc-output" value={result.output} readOnly placeholder="The clean version appears here as you type." className={`${BOX} bg-[#F0FDF4]`} />
+        </div>
+      </div>
 
-      {editorCard}
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={copy} disabled={!result.output} className={SOLID}>
+          <Copy size={16} aria-hidden="true" /> Copy clean text
+        </button>
+        <button type="button" onClick={download} disabled={!result.output} className={LIGHT}>
+          <Download size={16} aria-hidden="true" /> Download
+        </button>
+        <button type="button" onClick={() => setText('')} disabled={!text} className={`${BTN} border-2 border-[#991B1B] bg-white text-[#991B1B]`}>
+          <Trash2 size={16} aria-hidden="true" /> Clear
+        </button>
+        {!text && (
+          <button type="button" onClick={() => setText(SAMPLE_MESSY_TEXT)} className={LIGHT}>
+            <FileText size={16} aria-hidden="true" /> Try sample
+          </button>
+        )}
+        <p role="status" className="text-sm font-semibold text-[#14532D]">
+          {message || (text ? `${result.charsRemoved.toLocaleString()} characters removed` : '')}
+        </p>
+      </div>
     </div>
   );
 }

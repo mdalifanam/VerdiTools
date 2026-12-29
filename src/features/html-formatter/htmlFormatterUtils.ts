@@ -27,8 +27,9 @@ const VOID_TAGS = new Set([
 
 export function formatHtml(input: string, spaces: 2 | 4 = 2): string {
   const step = ' '.repeat(spaces);
-  const compact = input.replace(/>\s+</g, '><').trim();
-  const tokens = compact.match(/<!--[\s\S]*?-->|<\/?[^>]+>|[^<]+/g) ?? [];
+  const {html, restore} = protectRaw(input);
+  const compact = html.replace(/>\s+</g, '><').trim();
+  const tokens = compact.match(/<!--[\s\S]*?-->|<\/?(?:"[^"]*"|'[^']*'|[^'">])+>|<|[^<]+/g) ?? [];
   const lines: string[] = [];
   let indent = 0;
 
@@ -78,15 +79,23 @@ export function formatHtml(input: string, spaces: 2 | 4 = 2): string {
     }
   }
 
-  return lines.join('\n');
+  return restore(lines.join('\n'));
+}
+
+// Keep the content of these elements exactly as written
+function protectRaw(input: string) {
+  const blocks: string[] = [];
+  const html = input.replace(
+    /<(pre|textarea|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    (block) => `<!vt${blocks.push(block) - 1}>`,
+  );
+  const restore = (value: string) => value.replace(/<!vt(\d+)>/g, (_, n) => blocks[Number(n)]);
+  return {html, restore};
 }
 
 export function minifyHtml(input: string): string {
-  return input
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/\s{2,}/g, ' ')
-    .replace(/>\s+</g, '><')
-    .trim();
+  const {html, restore} = protectRaw(input);
+  return restore(html.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim());
 }
 
 export function encodeHtmlEntities(input: string): string {
@@ -99,17 +108,12 @@ export function encodeHtmlEntities(input: string): string {
 }
 
 export function decodeHtmlEntities(input: string): string {
-  return input
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) =>
-      String.fromCharCode(parseInt(hex, 16)),
-    )
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&');
+  const named: Record<string, string> = {quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', amp: '&'};
+  return input.replace(/&(#x[0-9a-f]+|#\d+|quot|apos|lt|gt|nbsp|amp);/gi, (match, code: string) => {
+    if (code[0] !== '#') return named[code.toLowerCase()];
+    const value = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : Number(code.slice(1));
+    return value <= 0x10ffff ? String.fromCodePoint(value) : match;
+  });
 }
 
 export function processHtml(

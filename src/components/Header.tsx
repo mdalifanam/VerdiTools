@@ -41,31 +41,21 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-          {/* Zone 1: Brand mark & wordmark */}
-          <Link
-            href="/"
-            aria-label="VerdiTools home"
-            className="inline-flex items-center whitespace-nowrap shrink-0 rounded-md focus-visible:outline-offset-4"
-          >
-            <BrandLogo />
+      <header className="sticky top-0 z-40 border-b border-[#166534] bg-[#052E16] shadow-lg shadow-black/20">
+        <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="VerdiTools home" className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-white">
+            <BrandLogo light />
           </Link>
 
-          {/* Zone 2: Clean single-line navigation links */}
-          <nav
-            aria-label="Primary"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4B5563]"
-          >
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {SITE_CONFIG.navLinks.map((item) => {
               const active = isNavActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  data-active={active}
-                  className={`vt-nav-link vt-transition whitespace-nowrap shrink-0 ${
-                    active ? 'text-[#14532D]' : 'text-[#4B5563] hover:text-[#14532D]'
+                  className={`vt-transition inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold focus-visible:outline-white lg:px-4 ${
+                    active ? 'bg-[#166534] text-white' : 'text-[#DCFCE7] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -74,21 +64,20 @@ export function Header() {
             })}
           </nav>
 
-          {/* Zone 3: Search trigger + Primary CTA */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search tools"
               title="Search tools (Ctrl+K)"
-              className="vt-transition inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#4B5563] hover:bg-[#F0FDF4] hover:text-[#14532D]"
+              className="vt-transition inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 text-white hover:bg-white/10 focus-visible:outline-white"
             >
-              <Search size={18} strokeWidth={1.75} />
+              <Search size={19} aria-hidden="true" />
             </button>
 
             <Link
               href="/all-tools"
-              className="vt-transition hidden sm:inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534] active:scale-[0.98]"
+              className="vt-transition hidden h-11 items-center whitespace-nowrap rounded-xl bg-[#4ADE80] px-5 text-sm font-bold text-[#052E16] shadow-md hover:bg-[#86EFAC] focus-visible:outline-white active:scale-[0.97] sm:inline-flex md:hidden lg:inline-flex"
             >
               Explore Tools
             </Link>
@@ -98,80 +87,60 @@ export function Header() {
               onClick={() => setMobileOpen((open) => !open)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="vt-transition inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#1F2937] hover:bg-[#F9FAFB] md:hidden"
+              className="vt-transition inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#166534] text-white focus-visible:outline-white md:hidden"
             >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile navigation drawer */}
         {mobileOpen && (
-          <nav
-            aria-label="Mobile"
-            className="border-t border-[#E5E7EB] bg-white px-4 pb-5 pt-3 md:hidden"
-          >
-            <div className="flex flex-col space-y-1">
-              {SITE_CONFIG.navLinks.map((item) => {
-                const active = isNavActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`vt-transition flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium ${
-                      active
-                        ? 'bg-[#F0FDF4] text-[#14532D]'
-                        : 'text-[#1F2937] hover:bg-[#F9FAFB] hover:text-[#14532D]'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <div className="pt-2">
+          <nav aria-label="Mobile" className="border-t border-[#166534] bg-[#052E16] px-4 pb-5 pt-3 md:hidden">
+            <div className="flex flex-col gap-1.5">
+              {SITE_CONFIG.navLinks.map((item) => (
                 <Link
-                  href="/all-tools"
-                  className="vt-transition flex min-h-11 w-full items-center justify-center rounded-lg bg-[#14532D] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#166534]"
+                  key={item.href}
+                  href={item.href}
+                  className={`flex min-h-12 items-center rounded-xl px-4 text-[15px] font-semibold ${
+                    isNavActive(item.href) ? 'bg-[#166534] text-white' : 'text-[#DCFCE7] hover:bg-white/10'
+                  }`}
                 >
-                  Explore Tools
+                  {item.label}
                 </Link>
-              </div>
+              ))}
+              <Link href="/all-tools" className="mt-2 flex min-h-12 items-center justify-center rounded-xl bg-[#4ADE80] text-[15px] font-bold text-[#052E16]">
+                Explore Tools
+              </Link>
             </div>
           </nav>
         )}
       </header>
 
-      {/* Lightweight search overlay */}
+      {/* Search overlay */}
       {searchOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Search VerdiTools"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#1F2937]/25 px-4 pt-20 backdrop-blur-[2px] sm:pt-28"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#021A0D]/70 px-4 pt-20 backdrop-blur-[2px] sm:pt-28"
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-[0_24px_60px_-20px_rgba(17,24,39,0.22)] sm:p-5"
+            className="w-full max-w-xl rounded-2xl border-2 border-[#14532D] bg-white p-4 shadow-2xl sm:p-5"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-4">
-              <span className="font-display text-sm font-medium text-[#1F2937]">
-                Search VerdiTools
-              </span>
+              <span className="font-display text-sm font-semibold text-[#052E16]">Search VerdiTools</span>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
-                className="vt-transition inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] hover:bg-[#F9FAFB] hover:text-[#1F2937]"
+                className="vt-transition inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#DCFCE7] text-[#052E16] hover:bg-[#BBF7D0]"
               >
-                <X size={16} />
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
-            <SearchBar
-              autoFocus
-              variant="modal"
-              onSelect={() => setSearchOpen(false)}
-            />
+            <SearchBar autoFocus variant="modal" onSelect={() => setSearchOpen(false)} />
           </div>
         </div>
       )}
