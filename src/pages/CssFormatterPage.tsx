@@ -1,229 +1,81 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { CssFormatter } from '../features/css-formatter/CssFormatter';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {CssFormatter} from '../features/css-formatter/CssFormatter';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const CSS_FAQS: FAQItem[] = [
-  {
-    question: 'Does this CSS Formatter upload my stylesheet?',
-    answer:
-      'No. Formatting and minifying run locally in your browser using JavaScript. Your CSS never leaves your device.',
-  },
-  {
-    question: 'Does minifying CSS change how my page looks?',
-    answer:
-      'No. Minifying only removes comments, extra spaces, line breaks, and unnecessary semicolons before closing braces while keeping every selector and property intact.',
-  },
-  {
-    question: 'Will pseudo-classes like :hover or ::before break when formatting?',
-    answer:
-      'No. The formatter keeps selectors like .card:hover, ::before, and @media queries intact while neatly indenting declarations inside each rule block.',
-  },
-  {
-    question: 'Does it support nested @media and @keyframes blocks?',
-    answer:
-      'Yes. Nested blocks like @media queries and @keyframes automatically indent one level deeper so the structure stays easy to read.',
-  },
-  {
-    question: 'Is the CSS Formatter & Minifier free to use?',
-    answer:
-      'Yes. It is completely free with no account, no sign-up, and no file size paywalls.',
-  },
-];
-
-const CSS_MODES: Array<{ mode: string; bestFor: string }> = [
-  { mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for modern stylesheets.' },
-  { mode: 'Format (4 spaces)', bestFor: 'Wider spacing for deeply nested @media and @supports rules.' },
-  { mode: 'Minify CSS', bestFor: 'Stripping comments and whitespace for faster production loads.' },
+const FAQS: FAQItem[] = [
+  {question: 'How do I format CSS online?', answer: 'Paste your CSS and choose 2 or 4 spaces. The indented version appears immediately.'},
+  {question: 'What does minifying CSS do?', answer: 'It removes comments, line breaks and unneeded spaces so the file is smaller.'},
+  {question: 'Does it check my CSS for errors?', answer: 'No. It changes layout only. Check for missing braces or wrong property names yourself.'},
+  {question: 'Should I keep the original file?', answer: 'Yes. Edit the readable version and publish the minified copy.'},
+  {question: 'Does it work with SCSS or Less?', answer: 'It is made for plain CSS. Preprocessor syntax, especially // comments, may not be handled correctly.'},
+  {question: 'Is my code uploaded?', answer: 'No. It is processed inside your browser.'},
+  {question: 'Is the tool free?', answer: 'Yes. It is free and needs no account.'},
 ];
 
 export function CssFormatterPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/css-formatter`;
     applyPageSeo({
-      title: 'Free Online CSS Formatter & Minifier | VerdiTools',
-      description:
-        'Beautify compressed CSS with 2 or 4 spaces or minify stylesheets for faster page loads in one click. Free, fast, and private.',
+      title: 'CSS Formatter & Minifier Online | VerdiTools',
+      description: 'Beautify or minify CSS online and see how much smaller your stylesheet gets. Free, no sign-up, runs in your browser.',
       path: '/css-formatter',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools CSS Formatter & Minifier',
-          url: `${SITE_CONFIG.url}/css-formatter`,
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based CSS formatter and minifier to beautify unreadable stylesheets or compress CSS for production.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Developer Tools',
-              item: `${SITE_CONFIG.url}/categories#developer`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'CSS Formatter & Minifier',
-              item: `${SITE_CONFIG.url}/css-formatter`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: CSS_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools CSS Formatter', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'CSS Formatter', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Developer Tools', href: '/categories#developer' },
-            { label: 'CSS Formatter & Minifier' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            CSS Formatter &amp; Minifier
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Beautify compressed stylesheets with clean indentation or minify CSS for
-            faster page loads. Runs privately in your browser.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <CssFormatter />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder slotId="css-formatter-mid" format="horizontal" className="my-8" />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Developer Tools', href: '/categories#developer'}, {label: 'CSS Formatter'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">CSS Formatter and Minifier</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Make a stylesheet readable again, or shrink it before you publish.</p>
+        <CssFormatter />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>Why Format or Minify CSS?</h2>
-            <p className="mt-3">
-              During development, clean indentation makes selectors, properties, and
-              media queries easy to read and debug. Before publishing, minifying CSS
-              strips comments and whitespace so browsers download smaller stylesheets
-              and render pages faster.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="css-formatter-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>Modes at a Glance</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Mode</th>
-                    <th className={TH_CLASS}>Best For</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {CSS_MODES.map((row) => (
-                    <tr key={row.mode}>
-                      <td className="px-4 py-3 font-medium text-[#1F2937]">{row.mode}</td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.bestFor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>How to format or minify CSS</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5">
+            <li>Paste your stylesheet into the first box.</li>
+            <li>Choose 2 spaces, 4 spaces or Minify.</li>
+            <li>Copy the result or download it as style.css.</li>
+          </ol>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Your Stylesheet Stays Private</h2>
-            <p className="mt-3">
-              Everything runs locally in your browser. Your CSS is never uploaded,
-              logged, or stored on any server.
-            </p>
-          </section>
+        <section className={CARD}>
+          <h2 className={H2}>Example: before and after minifying</h2>
+          <pre className="mt-4 overflow-x-auto rounded-xl bg-[#F0FDF4] p-4 text-sm">{'.card {\n  padding: 16px;\n  color: #052e16;\n}'}</pre>
+          <pre className="mt-3 overflow-x-auto rounded-xl bg-[#DCFCE7] p-4 text-sm">{'.card{padding:16px;color:#052e16}'}</pre>
+        </section>
 
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Formatting HTML markup as well?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Clean, minify, or encode HTML entities right next door with the{' '}
-              <Link href="/html-formatter" className={LINK_CLASS}>
-                HTML Formatter &amp; Encoder
-              </Link>
-              .
-            </p>
-            <div className="mt-4">
-              <Link
-                href="/html-formatter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open HTML Formatter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-          <section>
-            <h2 className={H2_CLASS}>When to Beautify and When to Minify CSS</h2>
-            <p className="mt-4 leading-[1.75]">
-              Beautify a compressed stylesheet when you need to find a rule or debug a layout. Minify a copy
-              for your live site and keep the readable file for editing. Check your pages afterwards,
-              especially if your CSS has text inside quotes, such as <code>content</code> values.
-            </p>
-          </section>
+        <section className={CARD}>
+          <h2 className={H2}>Why minify CSS?</h2>
+          <p className="mt-4">A smaller stylesheet means less data to download. The gain depends on your file and on server compression, so measure your page before and after.</p>
+          <p className="mt-3">Also try the <Link href="/html-formatter" className={LINK}>HTML Formatter</Link> and the <Link href="/js-formatter" className={LINK}>JavaScript Formatter</Link>.</p>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={CSS_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );

@@ -1,244 +1,84 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { JsFormatter } from '../features/js-formatter/JsFormatter';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {JsFormatter} from '../features/js-formatter/JsFormatter';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const JS_FAQS: FAQItem[] = [
-  {
-    question: 'Does this tool execute the JavaScript I paste?',
-    answer:
-      'No. Your code is treated purely as plain text—it is never executed or evaluated, and it never leaves your browser.',
-  },
-  {
-    question: 'Does minifying preserve strings and template literals?',
-    answer:
-      'Yes. Single-quoted, double-quoted, and backtick template strings stay intact while comments and unnecessary whitespace outside strings are removed.',
-  },
-  {
-    question: 'When should I use Format vs Minify?',
-    answer:
-      'Use Format (2 or 4 spaces) when reading minified scripts or cleaning up messy indentation. Use Minify when you want a smaller script for embedding or quick production use.',
-  },
-  {
-    question: 'Is my JavaScript code sent to any server?',
-    answer:
-      'No. Everything runs locally in your browser with zero uploads or logging.',
-  },
-  {
-    question: 'Is the JavaScript Formatter & Minifier free?',
-    answer:
-      'Yes. It is completely free with no account, no sign-up, and no limits.',
-  },
-];
-
-const JS_MODES: Array<{ mode: string; bestFor: string }> = [
-  { mode: 'Format (2 spaces)', bestFor: 'Standard readable indentation for modern JS and TypeScript.' },
-  { mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested functions and blocks.' },
-  { mode: 'Minify JS', bestFor: 'Removing comments and extra whitespace to shrink script size.' },
+const FAQS: FAQItem[] = [
+  {question: 'How do I beautify JavaScript online?', answer: 'Paste your code and choose 2 or 4 spaces. The indented version appears immediately.'},
+  {question: 'What does minifying JavaScript do?', answer: 'It removes comments and unneeded spaces. It does not rename variables, and line breaks are kept where they help code run safely.'},
+  {question: 'Does it find errors in my code?', answer: 'Minify reads the code first and tells you if it cannot be parsed. Formatting is not an error check.'},
+  {question: 'Can I format TypeScript or JSX?', answer: 'It is made for plain JavaScript. TypeScript and JSX may not be formatted correctly.'},
+  {question: 'Does it run my code?', answer: 'No. The code is only read and rearranged.'},
+  {question: 'Is my code uploaded?', answer: 'No. It is processed inside your browser.'},
+  {question: 'Is the tool free?', answer: 'Yes. It is free and needs no account.'},
 ];
 
 export function JsFormatterPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/js-formatter`;
     applyPageSeo({
-      title: 'Free Online JavaScript Formatter & Minifier | VerdiTools',
-      description:
-        'Beautify compressed JavaScript with 2 or 4 spaces or strip comments and whitespace to minify scripts instantly. Free and private.',
+      title: 'JavaScript Formatter & Minifier Online | VerdiTools',
+      description: 'Beautify or minify JavaScript online and compare file size. Free, no sign-up, runs in your browser.',
       path: '/js-formatter',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools JavaScript Formatter & Minifier',
-          url: `${SITE_CONFIG.url}/js-formatter`,
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based JavaScript formatter and minifier to beautify unreadable scripts or compress JS locally.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Developer Tools',
-              item: `${SITE_CONFIG.url}/categories#developer`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'JavaScript Formatter & Minifier',
-              item: `${SITE_CONFIG.url}/js-formatter`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: JS_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools JavaScript Formatter', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'JavaScript Formatter', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Developer Tools', href: '/categories#developer' },
-            { label: 'JavaScript Formatter & Minifier' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            JavaScript Formatter &amp; Minifier
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Beautify minified scripts with clean indentation or remove comments and
-            whitespace to shrink JS files. Runs privately in your browser.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <JsFormatter />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder slotId="js-formatter-mid" format="horizontal" className="my-8" />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Developer Tools', href: '/categories#developer'}, {label: 'JavaScript Formatter'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">JavaScript Formatter and Minifier</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Beautify compressed code so you can read it, or minify it before publishing.</p>
+        <JsFormatter />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>Why Format or Minify JavaScript?</h2>
-            <p className="mt-3">
-              Formatting turns dense single-line scripts into clean, indented code
-              that is easy to read and debug. Minifying strips comments and extra
-              whitespace to reduce file size when shipping lightweight snippets.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="js-formatter-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>Modes at a Glance</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Mode</th>
-                    <th className={TH_CLASS}>Best For</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {JS_MODES.map((row) => (
-                    <tr key={row.mode}>
-                      <td className="px-4 py-3 font-medium text-[#1F2937]">{row.mode}</td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.bestFor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>How to format or minify JavaScript</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5">
+            <li>Paste your code into the first box.</li>
+            <li>Choose 2 spaces, 4 spaces or Minify.</li>
+            <li>Test the result, then copy it or download script.js.</li>
+          </ol>
+        </section>
+
+        <section className={CARD}>
+          <h2 className={H2}>Beautify vs minify</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border-t-4 border-[#14532D] bg-[#F0FDF4] p-4">
+              <h3 className="font-bold text-[#052E16]">Beautify</h3>
+              <p className="mt-1 text-sm">For reading, debugging and reviewing code that arrived squeezed onto a few lines.</p>
             </div>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Your Code Stays Private</h2>
-            <p className="mt-3">
-              Everything runs locally in your browser. Your scripts are never
-              executed, uploaded, or stored on any server.
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Working on CSS or JSON as well?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Clean stylesheets in the{' '}
-              <Link href="/css-formatter" className={LINK_CLASS}>
-                CSS Formatter &amp; Minifier
-              </Link>{' '}
-              or validate payloads in the{' '}
-              <Link href="/json-formatter" className={LINK_CLASS}>
-                JSON Formatter
-              </Link>
-              .
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                href="/css-formatter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open CSS Formatter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link
-                href="/json-formatter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]"
-              >
-                <span>Open JSON Formatter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
+            <div className="rounded-xl border-t-4 border-[#14532D] bg-[#F0FDF4] p-4">
+              <h3 className="font-bold text-[#052E16]">Minify</h3>
+              <p className="mt-1 text-sm">For a smaller published file. Keep your original source and test the minified copy.</p>
             </div>
-          </section>
-          <section>
-            <h2 className={H2_CLASS}>Format for Reading, Minify With Care</h2>
-            <p className="mt-4 leading-[1.75]">
-              Formatting helps you read compressed scripts, such as a snippet from a third-party widget.
-              Minifying removes comments and extra whitespace from small scripts. Always keep the original
-              file and test the minified copy before using it.
-            </p>
-            <p className="mt-3 leading-[1.75]">
-              The minifier reads your code with a JavaScript parser and keeps line breaks where the original
-              had them. It does not rename variables, so for a production app a build tool such as Vite or
-              esbuild will give smaller files.
-            </p>
-          </section>
+          </div>
+          <p className="mt-4">Working on a web page? Use the <Link href="/html-formatter" className={LINK}>HTML Formatter</Link>, the <Link href="/css-formatter" className={LINK}>CSS Formatter</Link> and the <Link href="/json-formatter" className={LINK}>JSON Formatter</Link>.</p>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={JS_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );

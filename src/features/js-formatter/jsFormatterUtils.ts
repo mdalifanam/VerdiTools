@@ -70,9 +70,48 @@ export function minifyJs(input: string): string {
   return out;
 }
 
+// Set strings, templates and regex aside so the formatter cannot change them
+function protectLiterals(input: string) {
+  const spans: [number, number][] = [];
+  const stack: string[] = [];
+  let templateStart = 0;
+  try {
+    parse(input, {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      onToken: (token) => {
+        const label = token.type.label;
+        const inTemplate = stack.includes('`');
+        if (label === '`') {
+          if (stack[stack.length - 1] === '`') {
+            stack.pop();
+            if (!stack.includes('`')) spans.push([templateStart, token.end]);
+          } else {
+            if (!inTemplate) templateStart = token.start;
+            stack.push('`');
+          }
+        } else if (label === '{' || label === '${') stack.push('{');
+        else if (label === '}') stack.pop();
+        else if (!inTemplate && (label === 'regexp' || label === 'string')) spans.push([token.start, token.end]);
+      },
+    });
+  } catch {
+    return {code: input, restore: (value: string) => value};
+  }
+  const saved: string[] = [];
+  let code = '';
+  let last = 0;
+  for (const [start, end] of spans) {
+    code += `${input.slice(last, start)}__vt${saved.push(input.slice(start, end)) - 1}__`;
+    last = end;
+  }
+  code += input.slice(last);
+  return {code, restore: (value: string) => value.replace(/__vt(\d+)__/g, (_, n) => saved[Number(n)])};
+}
+
 export function formatJs(input: string, spaces: 2 | 4 = 2): string {
   const step = ' '.repeat(spaces);
-  const src = input.replace(/\r\n?/g, '\n').trim();
+  const {code: src, restore} = protectLiterals(input.replace(/\r\n?/g, '\n').trim());
   if (!src) return '';
 
   let out = '';
@@ -202,12 +241,13 @@ export function formatJs(input: string, spaces: 2 | 4 = 2): string {
     }
   }
 
-  return out
+  const formatted = out
     .split('\n')
     .map((line) => line.trimEnd())
     .filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''))
     .join('\n')
     .trim();
+  return restore(formatted);
 }
 
 export function processJs(

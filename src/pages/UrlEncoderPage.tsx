@@ -1,234 +1,75 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { UrlEncoder } from '../features/url-encoder/UrlEncoder';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {UrlEncoder} from '../features/url-encoder/UrlEncoder';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const URL_FAQS: FAQItem[] = [
-  {
-    question: 'Does this URL Encoder upload my links to a server?',
-    answer:
-      'No. Encoding and decoding run locally in your browser using JavaScript. Your URLs, API query strings, and tokens never leave your device.',
-  },
-  {
-    question: 'What is the difference between Encode Component and Encode Full URL?',
-    answer:
-      'Encode Component (encodeURIComponent) encodes everything including /, ?, &, and =—making it ideal for query parameter values. Encode Full URL (encodeURI) keeps the URL structure intact while encoding spaces and special characters.',
-  },
-  {
-    question: 'When should I use + for spaces?',
-    answer:
-      'HTML forms and many query strings encode spaces as + instead of %20. Turn on Use + for spaces when encoding form parameters, or Treat + as space when decoding a query string that contains plus signs.',
-  },
-  {
-    question: 'Why did decoding fail with an invalid encoding error?',
-    answer:
-      'Decoding fails when a % sign is not followed by two valid hexadecimal digits (0–9, A–F), such as a stray % or a truncated %2 at the end of a link.',
-  },
-  {
-    question: 'Is the URL Encoder & Decoder free?',
-    answer:
-      'Yes. It is completely free with no account, no sign-up, and no usage limits.',
-  },
+const FAQS: FAQItem[] = [
+  {question: 'How do I encode a URL?', answer: 'Use Encode value for a single parameter such as a search term. Use Encode full URL for a complete address.'},
+  {question: 'What is the difference between value and full URL?', answer: 'Encode value also converts characters such as : / ? & and =. Encode full URL leaves them so the address keeps working.'},
+  {question: 'Why do spaces become %20 or +?', answer: 'Spaces are not allowed in a URL. %20 is the general form; + is used in form-style query strings.'},
+  {question: 'Why do I get a decoding error?', answer: 'A % must be followed by two valid hexadecimal characters that form proper text. Check for a cut-off value.'},
+  {question: 'Does it work with Bangla and emoji?', answer: 'Yes. They are encoded as UTF-8 bytes and decoded back to the original text.'},
+  {question: 'Is my data uploaded?', answer: 'No. It is processed inside your browser.'},
+  {question: 'Is the tool free?', answer: 'Yes. It is free and needs no account.'},
 ];
 
-const URL_MODES: Array<{ mode: string; bestFor: string }> = [
-  { mode: 'Encode Component', bestFor: 'Encoding query parameter values, redirect URLs, and special symbols.' },
-  { mode: 'Decode Component', bestFor: 'Decoding %20, %2F, and %3F back into readable text.' },
-  { mode: 'Encode Full URL', bestFor: 'Encoding spaces and Unicode in a full link while keeping https:// and ? intact.' },
-  { mode: 'Decode Full URL', bestFor: 'Turning an encoded full link back into a human-readable URL.' },
-];
+const CODES = [['space', '%20'], ['&', '%26'], ['=', '%3D'], ['?', '%3F'], ['#', '%23'], ['/', '%2F'], [':', '%3A'], ['+', '%2B']];
 
 export function UrlEncoderPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/url-encoder`;
     applyPageSeo({
-      title: 'Free Online URL Encoder & Decoder | VerdiTools',
-      description:
-        'Percent-encode query parameters or full URLs and decode %20-encoded links back into readable text in one click. Free and private.',
+      title: 'URL Encoder & Decoder Online | VerdiTools',
+      description: 'Encode or decode URLs and query parameters online, with UTF-8 support. Free, no sign-up, runs in your browser.',
       path: '/url-encoder',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools URL Encoder & Decoder',
-          url: `${SITE_CONFIG.url}/url-encoder`,
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based URL encoder and decoder supporting encodeURIComponent, encodeURI, and query-string plus spaces.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Developer Tools',
-              item: `${SITE_CONFIG.url}/categories#developer`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'URL Encoder & Decoder',
-              item: `${SITE_CONFIG.url}/url-encoder`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: URL_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools URL Encoder Decoder', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'URL Encoder', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Developer Tools', href: '/categories#developer' },
-            { label: 'URL Encoder & Decoder' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            URL Encoder &amp; Decoder
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Percent-encode query values or full URLs and decode encoded links back
-            to readable text in one click. Runs privately in your browser.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <UrlEncoder />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder slotId="url-encoder-mid" format="horizontal" className="my-8" />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Developer Tools', href: '/categories#developer'}, {label: 'URL Encoder'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">URL Encoder and Decoder</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Make text safe for a web address, or turn an encoded link back into readable text.</p>
+        <UrlEncoder />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>Why Do URLs Need Percent-Encoding?</h2>
-            <p className="mt-3">
-              URLs only allow a safe subset of ASCII characters. Spaces, ampersands,
-              question marks, and non-English letters must be replaced with percent
-              codes (like <code>%20</code> for a space) so browsers and APIs parse
-              links and query strings reliably.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="url-encoder-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>Modes at a Glance</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Mode</th>
-                    <th className={TH_CLASS}>Best For</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {URL_MODES.map((row) => (
-                    <tr key={row.mode}>
-                      <td className="px-4 py-3 font-medium text-[#1F2937]">{row.mode}</td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.bestFor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>Common URL encoded characters</h2>
+          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {CODES.map(([char, code]) => (
+              <div key={code} className="rounded-xl border-t-4 border-[#14532D] bg-[#F0FDF4] p-3 text-center font-mono">
+                <dt className="font-bold text-[#052E16]">{char}</dt>
+                <dd className="mt-1 text-sm">{code}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4">Related tools: <Link href="/base64-tool" className={LINK}>Base64 Encoder</Link> and <Link href="/html-formatter" className={LINK}>HTML Encoder</Link>.</p>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Your Links Stay Private</h2>
-            <p className="mt-3">
-              Everything runs locally in your browser. Nothing is uploaded, logged, or
-              stored on any server.
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Need Base64 encoding as well?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Encode or decode UTF-8 and URL-safe Base64 strings with the{' '}
-              <Link href="/base64-tool" className={LINK_CLASS}>
-                Base64 Encoder &amp; Decoder
-              </Link>
-              .
-            </p>
-            <div className="mt-4">
-              <Link
-                href="/base64-tool"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open Base64 Tool</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Component or Full URL: Which Should You Encode?</h2>
-            <p className="mt-4 leading-[1.75]">
-              Encode a component when you have one value, such as a search term containing {'&'} or =.
-              Encode a full URL when you want to keep its structure, including slashes and the question
-              mark. Encoding a whole link as a component turns {'https://'} into {'https%3A%2F%2F'}.
-            </p>
-            <p className="mt-3 leading-[1.75]">
-              If you see %2520, the text was probably encoded twice. %25 is the code for the percent sign.
-            </p>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={URL_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );

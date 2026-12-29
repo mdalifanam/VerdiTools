@@ -19,7 +19,7 @@ function splitIntoIdentifierWords(line: string): string[] {
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
     .replace(/[_\-./]+/g, ' ')
-    .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+    .replace(/[^\p{L}\p{M}\p{N}\s]+/gu, ' ')
     .trim();
 
   if (!spaced) {
@@ -73,7 +73,7 @@ export function toTitleCase(text: string): string {
       return tokens
         .map((tok, idx) => {
           if (!tok.trim()) return tok;
-          const match = tok.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}'’-]+)([^\p{L}\p{N}]*)$/u);
+          const match = tok.match(/^([^\p{L}\p{M}\p{N}]*)([\p{L}\p{M}\p{N}'’-]+)([^\p{L}\p{M}\p{N}]*)$/u);
           if (!match) return tok;
 
           const [, leading, core, trailing] = match;

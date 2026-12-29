@@ -12,65 +12,19 @@ export const SAMPLE_CSS_TEXT = `/* Primary card styling */
 .card{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid #e5e7eb;border-radius:16px;background:#ffffff;transition:all 200ms ease;}.card:hover{border-color:#14532d;transform:translateY(-2px);}@media (max-width:640px){.card{padding:16px;gap:12px;}}`;
 
 export function minifyCss(input: string): string {
-  let out = '';
-  let inString: string | null = null;
-  let escaped = false;
-  let inComment = false;
-
-  const src = input.replace(/\r\n?/g, '\n');
-
-  for (let i = 0; i < src.length; i += 1) {
-    const ch = src[i];
-    const next = src[i + 1];
-
-    if (inComment) {
-      if (ch === '*' && next === '/') {
-        inComment = false;
-        i += 1;
-      }
-      continue;
-    }
-
-    if (inString) {
-      out += ch;
-      if (escaped) {
-        escaped = false;
-      } else if (ch === '\\') {
-        escaped = true;
-      } else if (ch === inString) {
-        inString = null;
-      }
-      continue;
-    }
-
-    if (ch === '/' && next === '*') {
-      inComment = true;
-      i += 1;
-      continue;
-    }
-
-    if (ch === '"' || ch === "'") {
-      inString = ch;
-      out += ch;
-      continue;
-    }
-
-    if (ch === '\n' || ch === '\t' || ch === ' ') {
-      if (out.length > 0 && !out.endsWith(' ')) {
-        out += ' ';
-      }
-      continue;
-    }
-
-    out += ch;
-  }
-
-  return out
-    .replace(/\s*([{};,>~])\s*/g, '$1')
-    .replace(/:\s+/g, ':')
+  // Strings are set aside first so their contents are never changed
+  const strings: string[] = [];
+  return input
+    .replace(/("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')|\/\*[\s\S]*?\*\//g, (_, str) =>
+      str ? `__vt${strings.push(str) - 1}__` : ' ',
+    )
+    .replace(/\s+/g, ' ')
+    .replace(/ ?([{};,>~]) ?/g, '$1')
+    .replace(/: /g, ':')
     .replace(/;}/g, '}')
-    .replace(/\s+!important/g, '!important')
-    .trim();
+    .replace(/ !important/g, '!important')
+    .trim()
+    .replace(/__vt(\d+)__/g, (_, n) => strings[Number(n)]);
 }
 
 export function formatCss(input: string, spaces: 2 | 4 = 2): string {

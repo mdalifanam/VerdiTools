@@ -1,399 +1,91 @@
-import React, {useMemo, useRef, useState} from 'react';
-import {
-  AlertCircle,
-  ArrowDown,
-  ArrowRight,
-  Check,
-  Copy,
-  Download,
-  Lock,
-  RotateCcw,
-  Trash2,
-} from 'lucide-react';
-import {
-  processXml,
-  SAMPLE_XML_TEXT,
-  type XmlActionMode,
-} from './xmlFormatterUtils';
+import {useDeferredValue, useMemo, useState} from 'react';
+import {Copy, Download, FileText, Trash2} from 'lucide-react';
+import {processXml, SAMPLE_XML_TEXT, type XmlActionMode} from './xmlFormatterUtils';
 
-const MODE_OPTIONS: Array<{id: XmlActionMode; label: string}> = [
-  {id: 'format-2', label: 'Format (2 spaces)'},
-  {id: 'format-4', label: 'Format (4 spaces)'},
-  {id: 'minify', label: 'Minify XML'},
+const BTN =
+  'vt-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D] disabled:cursor-not-allowed disabled:opacity-40';
+const SOLID = `${BTN} bg-[#14532D] text-white hover:bg-[#052E16]`;
+const LIGHT = `${BTN} border-2 border-[#14532D] bg-white text-[#052E16] hover:bg-[#DCFCE7]`;
+const BOX = 'block min-h-[340px] w-full resize-y p-4 font-mono text-sm leading-relaxed text-[#111827] focus:outline-none focus:ring-4 focus:ring-inset focus:ring-[#4ADE80]/50';
+const HEAD = 'flex justify-between gap-2 bg-[#052E16] px-4 py-3 text-sm font-semibold text-white';
+
+const MODES: [XmlActionMode, string][] = [
+  ['format-2', 'Format (2 spaces)'], ['format-4', 'Format (4 spaces)'], ['minify', 'Minify'],
 ];
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  return `${(bytes / 1024).toFixed(1)} KB`;
-}
 
 export function XmlFormatter() {
   const [text, setText] = useState('');
   const [mode, setMode] = useState<XmlActionMode>('format-2');
-  const [snapshot, setSnapshot] = useState<{
-    source: string;
-    mode: XmlActionMode;
-  } | null>(null);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [downloadDone, setDownloadDone] = useState(false);
-  const [emptyHint, setEmptyHint] = useState(false);
+  const [message, setMessage] = useState('');
+  const deferred = useDeferredValue(text);
+  const result = useMemo(() => (deferred.trim() ? processXml(deferred, mode) : null), [deferred, mode]);
 
-  const outputTopRef = useRef<HTMLDivElement>(null);
-  const editorRef = useRef<HTMLTextAreaElement>(null);
-
-  const result = useMemo(
-    () => (snapshot ? processXml(snapshot.source, snapshot.mode) : null),
-    [snapshot],
-  );
-
-  const hasRun = result !== null;
-  const hasChanges =
-    hasRun && (text !== snapshot.source || mode !== snapshot.mode);
-
-  const copyText = async (value: string, id: string) => {
+  const copy = async () => {
     try {
-      await navigator.clipboard.writeText(value);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
+      await navigator.clipboard.writeText(result?.output ?? '');
+      setMessage('Copied');
     } catch {
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = value;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        setCopiedId(id);
-        setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
-      } catch {
-        setCopiedId(null);
-      }
+      setMessage('Copy failed. Select the code and copy it manually.');
     }
+    setTimeout(() => setMessage(''), 2500);
   };
 
-  const handleDownload = () => {
-    if (!result || !result.valid || !snapshot) return;
-    const blob = new Blob([result.output], {
-      type: 'application/xml;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([result?.output ?? ''], {type: 'text/plain;charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url;
-    link.download =
-      snapshot.mode === 'minify'
-        ? 'verditools-minified.xml'
-        : 'verditools-formatted.xml';
-    document.body.appendChild(link);
+    link.download = 'formatted.xml';
     link.click();
-    document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    setDownloadDone(true);
-    setTimeout(() => setDownloadDone(false), 2000);
   };
-
-  const handleRun = () => {
-    if (!text.trim()) {
-      setEmptyHint(true);
-      editorRef.current?.focus();
-      return;
-    }
-    setEmptyHint(false);
-    setSnapshot({source: text, mode});
-    requestAnimationFrame(() => {
-      outputTopRef.current?.scrollIntoView({behavior: 'smooth', block: 'start'});
-    });
-  };
-
-  const handleReset = () => {
-    setText('');
-    setSnapshot(null);
-    setEmptyHint(false);
-    setCopiedId(null);
-    setDownloadDone(false);
-    setMode('format-2');
-    requestAnimationFrame(() => editorRef.current?.focus());
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
-      event.preventDefault();
-      handleRun();
-    }
-  };
-
-  const scrollToEditor = () => {
-    editorRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'});
-    setTimeout(() => editorRef.current?.focus(), 220);
-  };
-
-  const editorCard = (
-    <div
-      className={`overflow-hidden rounded-2xl border bg-white ${
-        hasRun
-          ? 'border-[#E5E7EB]'
-          : 'border-[#E5E7EB] shadow-[0_14px_38px_-26px_rgba(20,83,45,0.22)]'
-      }`}
-    >
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[#4B5563]">
-          <label htmlFor="xml-editor" className="font-medium text-[#1F2937]">
-            {hasRun ? 'Your XML (edit & re-run)' : 'Paste your XML'}
-          </label>
-          {!text && (
-            <>
-              <span aria-hidden="true" className="text-[#D1D5DB]">
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setText(SAMPLE_XML_TEXT);
-                  setEmptyHint(false);
-                }}
-                className="vt-transition text-xs font-medium text-[#14532D] underline decoration-[#DCFCE7] decoration-2 underline-offset-4 hover:decoration-[#14532D]"
-              >
-                Try sample XML
-              </button>
-            </>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => copyText(text, 'original')}
-            disabled={!text}
-            className="vt-transition inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D] disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            {copiedId === 'original' ? (
-              <>
-                <Check size={13} aria-hidden="true" className="text-[#166534]" />
-                <span>Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy size={13} aria-hidden="true" />
-                <span>Copy</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleReset}
-            disabled={!text && !hasRun}
-            className="vt-transition inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#6B7280] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#991B1B] disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <Trash2 size={13} aria-hidden="true" />
-            <span>Clear</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Textarea */}
-      <textarea
-        ref={editorRef}
-        id="xml-editor"
-        value={text}
-        onChange={(event) => {
-          setText(event.target.value);
-          if (emptyHint && event.target.value.trim()) {
-            setEmptyHint(false);
-          }
-        }}
-        onKeyDown={handleKeyDown}
-        placeholder="<root><item>Hello</item></root>"
-        spellCheck={false}
-        className={`vt-transition block w-full resize-y border-0 bg-white px-5 py-5 font-mono text-[14px] leading-[1.65] text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#166534]/20 sm:px-7 sm:py-6 ${
-          hasRun ? 'min-h-[150px]' : 'min-h-[220px] sm:min-h-[250px]'
-        }`}
-      />
-
-      {/* Mode Selector */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-[#E5E7EB] bg-white px-5 py-3.5 sm:px-7">
-        {MODE_OPTIONS.map((item) => {
-          const active = mode === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setMode(item.id)}
-              className={`vt-transition min-h-8 rounded-lg border px-3 py-1 text-xs font-medium ${
-                active
-                  ? 'border-[#14532D] bg-[#14532D] text-white'
-                  : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]'
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {emptyHint && (
-        <div
-          role="alert"
-          className="border-t border-[#FEE2E2] bg-[#FEF2F2]/70 px-5 py-2.5 text-xs font-medium text-[#B91C1C] sm:px-7"
-        >
-          Please paste some XML first, or click &ldquo;Try sample XML&rdquo; above.
-        </div>
-      )}
-
-      {/* Footer Bar */}
-      <div className="flex flex-col gap-4 border-t border-[#E5E7EB] bg-[#F9FAFB]/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6B7280]">
-          <span className="inline-flex items-center gap-1.5">
-            <Lock size={12} strokeWidth={1.75} aria-hidden="true" />
-            <span>Processed locally in your browser</span>
-          </span>
-          {hasChanges && (
-            <>
-              <span aria-hidden="true" className="text-[#D1D5DB]">
-                ·
-              </span>
-              <span className="font-medium text-[#B45309]">
-                Updated — click again to refresh
-              </span>
-            </>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={handleRun}
-          className="vt-transition inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#14532D] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#166534] active:scale-[0.98]"
-        >
-          <span>{mode === 'minify' ? 'Validate & Minify' : 'Validate & Format'}</span>
-          <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  );
 
   return (
-    <div ref={outputTopRef} className="scroll-mt-24 space-y-6">
-      {result && snapshot && (
-        <section
-          aria-label="XML output"
-          className={`vt-reveal overflow-hidden rounded-2xl border bg-white shadow-[0_18px_48px_-28px_rgba(20,83,45,0.22)] ${
-            result.valid ? 'border-[#BBF7D0]/80' : 'border-[#FECACA]'
-          }`}
-        >
-          {result.valid ? (
-            <>
-              <div className="flex flex-col gap-4 border-b border-[#E5E7EB] bg-[#F0FDF4]/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="font-display text-[26px] font-medium leading-tight tracking-[0.005em] text-[#14532D]">
-                      {snapshot.mode === 'minify' ? 'Valid & Minified XML' : 'Valid XML'}
-                    </h2>
-                    {snapshot.mode === 'minify' && result.savedPercent > 0 && (
-                      <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-xs font-medium text-[#14532D]">
-                        {result.savedPercent}% smaller
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-sm tabular-nums text-[#4B5563]">
-                    {result.lines.toLocaleString()}{' '}
-                    {result.lines === 1 ? 'line' : 'lines'} ·{' '}
-                    {formatBytes(result.outputBytes)}
-                  </p>
-                </div>
+    <div className="space-y-4">
+      <div role="group" aria-label="Action" className="flex flex-wrap gap-2 rounded-2xl border-2 border-[#A7D3B6] bg-white p-4">
+        {MODES.map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)} className={mode === id ? SOLID : LIGHT}>
+            {label}
+          </button>
+        ))}
+      </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => copyText(result.output, 'output')}
-                    className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#14532D] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#166534]"
-                  >
-                    {copiedId === 'output' ? (
-                      <>
-                        <Check size={14} aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={14} aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleDownload}
-                    className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#BBF7D0] bg-white px-3 py-1.5 text-xs font-medium text-[#14532D] hover:bg-[#DCFCE7]/50"
-                  >
-                    {downloadDone ? (
-                      <>
-                        <Check size={14} aria-hidden="true" />
-                        <span>Downloaded</span>
-                      </>
-                    ) : (
-                      <>
-                        <Download size={14} aria-hidden="true" />
-                        <span>Download XML</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={scrollToEditor}
-                    className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2937] hover:bg-[#F9FAFB]"
-                  >
-                    <ArrowDown size={13} aria-hidden="true" />
-                    <span>Edit</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="vt-transition inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#6B7280] hover:text-[#1F2937]"
-                  >
-                    <RotateCcw size={13} aria-hidden="true" />
-                    <span>New</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-7">
-                <pre className="max-h-[460px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-4 font-mono text-[13.5px] leading-[1.65] text-[#1F2937]">
-                  {result.output}
-                </pre>
-              </div>
-            </>
-          ) : (
-            <div role="alert" className="bg-[#FEF2F2]/70 p-5 sm:p-7">
-              <div className="flex items-start gap-3">
-                <AlertCircle
-                  size={20}
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-[#B91C1C]"
-                />
-                <div>
-                  <h2 className="font-display text-xl font-medium text-[#991B1B]">
-                    Invalid XML
-                  </h2>
-                  <p className="mt-1 font-mono text-sm text-[#7F1D1D]">
-                    {result.error}
-                  </p>
-                  <p className="mt-2 text-xs text-[#991B1B]/80">
-                    Check for unclosed tags, mismatched closing tag names, or unescaped
-                    &amp; characters.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-        </section>
+      {result && (
+        <p role="status" className={`break-words rounded-xl border-2 p-4 text-sm font-bold ${result.valid ? 'border-[#14532D] bg-[#DCFCE7] text-[#052E16]' : 'border-[#991B1B] bg-[#FEE2E2] text-[#7F1D1D]'}`}>
+          {result.valid ? 'Well-formed XML' : `Invalid XML: ${result.error}`}
+        </p>
       )}
 
-      {editorCard}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-2xl border-2 border-[#14532D] bg-white">
+          <div className={HEAD}><label htmlFor="xml-input">Your XML</label></div>
+          <textarea id="xml-input" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} placeholder="<root><item>1</item></root>" className={BOX} />
+        </div>
+        <div className="overflow-hidden rounded-2xl border-2 border-[#14532D] bg-[#F0FDF4]">
+          <div className={HEAD}>
+            <label htmlFor="xml-output">Result</label>
+            <span className="text-[#86EFAC]">{(result?.outputBytes ?? 0).toLocaleString()} bytes</span>
+          </div>
+          <textarea id="xml-output" value={result?.output ?? ''} readOnly spellCheck={false} placeholder="The result appears here." className={`${BOX} bg-[#F0FDF4]`} />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={copy} disabled={!result?.output} className={SOLID}>
+          <Copy size={16} aria-hidden="true" /> Copy result
+        </button>
+        <button type="button" onClick={download} disabled={!result?.output} className={LIGHT}>
+          <Download size={16} aria-hidden="true" /> Download
+        </button>
+        <button type="button" onClick={() => setText('')} disabled={!text} className={`${BTN} border-2 border-[#991B1B] bg-white text-[#991B1B]`}>
+          <Trash2 size={16} aria-hidden="true" /> Clear
+        </button>
+        {!text && (
+          <button type="button" onClick={() => setText(SAMPLE_XML_TEXT)} className={LIGHT}>
+            <FileText size={16} aria-hidden="true" /> Try sample
+          </button>
+        )}
+        <p role="status" className="text-sm font-semibold text-[#14532D]">{message}</p>
+      </div>
     </div>
   );
 }

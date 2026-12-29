@@ -132,8 +132,8 @@ function extractWords(text: string): string[] {
   const words: string[] = [];
   for (const token of rawTokens) {
     const cleaned = token
-      .replace(/^[^\p{L}\p{N}]+/gu, '')
-      .replace(/[^\p{L}\p{N}]+$/gu, '');
+      .replace(/^[^\p{L}\p{M}\p{N}]+/gu, '')
+      .replace(/[^\p{L}\p{M}\p{N}]+$/gu, '');
     if (cleaned.length > 0 && /[\p{L}\p{N}]/u.test(cleaned)) {
       words.push(cleaned);
     }
@@ -238,7 +238,7 @@ function getTopFrequentWords(words: string[], limit = 5): FrequentWord[] {
     const normalized = raw
       .toLowerCase()
       .replace(/[\u2018\u2019']s$/u, '')
-      .replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
+      .replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, '');
 
     if (
       normalized.length < 2 ||
@@ -269,7 +269,7 @@ function getTopFrequentWords(words: string[], limit = 5): FrequentWord[] {
 function getLongestWords(words: string[], limit = 3): string[] {
   const unique = new Map<string, string>();
   for (const word of words) {
-    const cleaned = word.replace(/[^\p{L}]/gu, '');
+    const cleaned = word.replace(/[^\p{L}\p{M}]/gu, '');
     if (cleaned.length < 4) continue;
     const key = cleaned.toLowerCase();
     if (!unique.has(key)) {
@@ -314,7 +314,7 @@ export function analyzeText(text: string): WordCounterStats {
 
   const uniqueWordSet = new Set(
     wordsList
-      .map((word) => word.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+      .map((word) => word.toLowerCase().replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, ''))
       .filter(Boolean),
   );
   const uniqueWords = uniqueWordSet.size;
@@ -348,7 +348,7 @@ export function analyzeText(text: string): WordCounterStats {
     .filter((line) => line.trim().length > 0).length;
 
   const totalWordChars = wordsList.reduce(
-    (sum, word) => sum + word.replace(/[^\p{L}\p{N}]/gu, '').length,
+    (sum, word) => sum + word.replace(/[^\p{L}\p{M}\p{N}]/gu, '').length,
     0,
   );
   const averageWordLength =

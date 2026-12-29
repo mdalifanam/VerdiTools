@@ -26,19 +26,26 @@ function validateXmlSyntax(xml: string): string | null {
   return rawMessage || 'Invalid XML syntax. Check for unclosed or mismatched tags.';
 }
 
+// CDATA content must stay exactly as written
+function protectCdata(input: string) {
+  const blocks: string[] = [];
+  const xml = input.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, (block) => `<!vt${blocks.push(block) - 1}>`);
+  const restore = (value: string) => value.replace(/<!vt(\d+)>/g, (_, n) => blocks[Number(n)]);
+  return {xml, restore};
+}
+
 export function minifyXml(input: string): string {
-  return input
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/>\s+</g, '><')
-    .trim();
+  const {xml, restore} = protectCdata(input);
+  return restore(xml.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').trim());
 }
 
 export function formatXml(input: string, spaces: 2 | 4 = 2): string {
   const step = ' '.repeat(spaces);
-  const compact = input.replace(/\r\n?/g, '\n').replace(/>\s+</g, '><').trim();
+  const {xml, restore} = protectCdata(input.replace(/\r\n?/g, '\n'));
+  const compact = xml.replace(/>\s+</g, '><').trim();
   const tokens =
     compact.match(
-      /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![\s\S]*?>|<\/?[^>]+>|[^<]+/g,
+      /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![\s\S]*?>|<\/?(?:"[^"]*"|'[^']*'|[^'">])+>|[^<]+/g,
     ) ?? [];
 
   const lines: string[] = [];
@@ -88,7 +95,7 @@ export function formatXml(input: string, spaces: 2 | 4 = 2): string {
     }
   }
 
-  return lines.join('\n');
+  return restore(lines.join('\n'));
 }
 
 export function processXml(

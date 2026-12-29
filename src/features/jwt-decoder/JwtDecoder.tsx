@@ -1,284 +1,78 @@
 import {useMemo, useState} from 'react';
-import {AlertCircle, Check, Copy, Lock, Trash2} from 'lucide-react';
+import {Copy, FileText, Trash2} from 'lucide-react';
 import {decodeJwt, SAMPLE_JWT_TOKEN} from './jwtDecoderUtils';
+
+const BTN =
+  'vt-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D] disabled:cursor-not-allowed disabled:opacity-40';
+const LIGHT = `${BTN} border-2 border-[#14532D] bg-white text-[#052E16] hover:bg-[#DCFCE7]`;
 
 export function JwtDecoder() {
   const [token, setToken] = useState('');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copied, setCopied] = useState('');
+  const result = useMemo(() => (token.trim() ? decodeJwt(token) : null), [token]);
 
-  const decoded = useMemo(
-    () => (token.trim() ? decodeJwt(token) : null),
-    [token],
-  );
-
-  const copyText = async (value: string, id: string) => {
+  const copy = async (value: string, id: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
+      setCopied(id);
     } catch {
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = value;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        setCopiedId(id);
-        setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
-      } catch {
-        setCopiedId(null);
-      }
+      setCopied('failed');
     }
+    setTimeout(() => setCopied(''), 2500);
   };
 
   return (
-    <div className="space-y-6">
-      {/* Input Card */}
-      <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_14px_38px_-26px_rgba(20,83,45,0.22)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 sm:px-6">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[#4B5563]">
-            <label htmlFor="jwt-editor" className="font-medium text-[#1F2937]">
-              Paste your JWT token
-            </label>
-            {!token && (
-              <>
-                <span aria-hidden="true" className="text-[#D1D5DB]">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setToken(SAMPLE_JWT_TOKEN)}
-                  className="vt-transition text-xs font-medium text-[#14532D] underline decoration-[#DCFCE7] decoration-2 underline-offset-4 hover:decoration-[#14532D]"
-                >
-                  Try sample JWT
-                </button>
-              </>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => copyText(token, 'token')}
-              disabled={!token}
-              className="vt-transition inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              {copiedId === 'token' ? (
-                <>
-                  <Check size={13} aria-hidden="true" className="text-[#166534]" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy size={13} aria-hidden="true" />
-                  <span>Copy</span>
-                </>
-              )}
+    <div className="space-y-4">
+      <div className="overflow-hidden rounded-2xl border-2 border-[#14532D] bg-white">
+        <label htmlFor="jwt-input" className="block bg-[#052E16] px-4 py-3 text-sm font-semibold text-white">Paste your JWT</label>
+        <textarea id="jwt-input" value={token} onChange={(e) => setToken(e.target.value)} spellCheck={false} autoComplete="off" placeholder="header.payload.signature" className="block min-h-[150px] w-full resize-y break-all p-4 font-mono text-sm text-[#111827] focus:outline-none focus:ring-4 focus:ring-inset focus:ring-[#4ADE80]/50" />
+        <div className="flex flex-wrap gap-2 border-t-2 border-[#A7D3B6] bg-[#F0FDF4] p-4">
+          {!token && (
+            <button type="button" onClick={() => setToken(SAMPLE_JWT_TOKEN)} className={LIGHT}>
+              <FileText size={16} aria-hidden="true" /> Try sample
             </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setToken('');
-                setCopiedId(null);
-              }}
-              disabled={!token}
-              className="vt-transition inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#6B7280] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#991B1B] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Trash2 size={13} aria-hidden="true" />
-              <span>Clear</span>
-            </button>
-          </div>
-        </div>
-
-        <textarea
-          id="jwt-editor"
-          value={token}
-          onChange={(event) => setToken(event.target.value)}
-          placeholder="Paste your eyJhbGci... token here (Bearer prefix is stripped automatically)"
-          spellCheck={false}
-          rows={4}
-          className="vt-transition block w-full resize-y border-0 bg-white px-5 py-5 font-mono text-[13.5px] leading-[1.65] text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#166534]/20 sm:px-7"
-        />
-
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] bg-[#F9FAFB]/70 px-5 py-3 text-xs text-[#6B7280] sm:px-7">
-          <span className="inline-flex items-center gap-1.5">
-            <Lock size={12} strokeWidth={1.75} aria-hidden="true" />
-            <span>Decoded locally in your browser. Never sent to any server.</span>
-          </span>
-          {decoded?.valid && decoded.algorithm && (
-            <span className="font-mono text-[#14532D]">
-              {decoded.tokenType ? `${decoded.tokenType} · ` : ''}
-              alg: {decoded.algorithm}
-            </span>
           )}
+          <button type="button" onClick={() => setToken('')} disabled={!token} className={`${BTN} border-2 border-[#991B1B] bg-white text-[#991B1B]`}>
+            <Trash2 size={16} aria-hidden="true" /> Clear
+          </button>
+          <p role="status" className="self-center text-sm font-semibold text-[#14532D]">
+            {copied === 'failed' ? 'Copy failed. Select the text and copy it manually.' : copied ? 'Copied' : ''}
+          </p>
         </div>
       </div>
 
-      {/* Invalid Error */}
-      {decoded && !decoded.valid && (
-        <div
-          role="alert"
-          className="vt-reveal flex items-start gap-3 rounded-2xl border border-[#FECACA] bg-[#FEF2F2]/80 p-5 sm:p-6"
-        >
-          <AlertCircle
-            size={20}
-            aria-hidden="true"
-            className="mt-0.5 shrink-0 text-[#B91C1C]"
-          />
-          <div>
-            <h2 className="font-display text-xl font-medium text-[#991B1B]">
-              Invalid JWT Token
-            </h2>
-            <p className="mt-1 text-sm text-[#7F1D1D]">{decoded.error}</p>
-          </div>
-        </div>
+      {result && !result.valid && (
+        <p role="alert" className="rounded-xl border-2 border-[#991B1B] bg-[#FEE2E2] p-4 text-sm font-bold text-[#7F1D1D]">{result.error}</p>
       )}
 
-      {/* Decoded Output */}
-      {decoded && decoded.valid && (
-        <div className="vt-reveal space-y-5">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {/* Header Card */}
-            <section
-              aria-label="Decoded JWT header"
-              className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white"
-            >
-              <div className="flex items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#F9FAFB] px-5 py-3.5">
-                <h2 className="font-display text-xl font-medium text-[#14532D]">
-                  Header
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => copyText(decoded.headerPretty ?? '', 'header')}
-                  className="vt-transition inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]"
-                >
-                  {copiedId === 'header' ? (
-                    <>
-                      <Check size={13} aria-hidden="true" className="text-[#166534]" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} aria-hidden="true" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+      {result?.valid && (
+        <>
+          <p role="status" className={`rounded-xl border-2 p-4 text-sm font-bold ${result.isExpired ? 'border-[#991B1B] bg-[#FEE2E2] text-[#7F1D1D]' : 'border-[#14532D] bg-[#DCFCE7] text-[#052E16]'}`}>
+            {result.isExpired === undefined ? 'No expiry time in this token' : result.isExpired ? `Expired on ${result.expiresAt}` : `Not expired. Expires ${result.expiresAt}`}
+            {' · Signature NOT verified'}
+          </p>
+          <dl className="grid gap-3 sm:grid-cols-3">
+            {[['Algorithm', result.algorithm], ['Issued at', result.issuedAt], ['Not before', result.notBefore]].map(([label, value]) => (
+              <div key={label} className="rounded-xl border-2 border-[#A7D3B6] bg-white p-3">
+                <dt className="text-xs font-semibold text-[#374151]">{label}</dt>
+                <dd className="mt-1 text-sm font-bold text-[#052E16]">{value ?? 'Not set'}</dd>
               </div>
-              <pre className="max-h-[340px] overflow-auto whitespace-pre-wrap break-words p-5 font-mono text-[13.5px] leading-[1.65] text-[#1F2937]">
-                {decoded.headerPretty}
-              </pre>
-            </section>
-
-            {/* Payload Card */}
-            <section
-              aria-label="Decoded JWT payload"
-              className="overflow-hidden rounded-2xl border border-[#BBF7D0]/80 bg-white"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCFCE7] bg-[#F0FDF4]/60 px-5 py-3.5">
-                <div className="flex items-center gap-2.5">
-                  <h2 className="font-display text-xl font-medium text-[#14532D]">
-                    Payload
-                  </h2>
-                  {decoded.isExpired !== undefined && (
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                        decoded.isExpired
-                          ? 'bg-[#FEE2E2] text-[#991B1B]'
-                          : 'bg-[#DCFCE7] text-[#14532D]'
-                      }`}
-                    >
-                      {decoded.isExpired ? 'Expired' : 'Active'}
-                    </span>
-                  )}
+            ))}
+          </dl>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {[['Header', result.headerPretty ?? ''], ['Payload', result.payloadPretty ?? '']].map(([title, json]) => (
+              <section key={title} className="overflow-hidden rounded-2xl border-2 border-[#14532D] bg-white">
+                <div className="flex items-center justify-between bg-[#052E16] px-4 py-2 text-white">
+                  <h2 className="text-sm font-semibold">{title}</h2>
+                  <button type="button" onClick={() => copy(json, title)} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#4ADE80] px-4 text-sm font-bold text-[#052E16]">
+                    <Copy size={14} aria-hidden="true" /> Copy
+                  </button>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => copyText(decoded.payloadPretty ?? '', 'payload')}
-                  className="vt-transition inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-[#14532D] px-3 py-1 text-xs font-medium text-white hover:bg-[#166534]"
-                >
-                  {copiedId === 'payload' ? (
-                    <>
-                      <Check size={13} aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} aria-hidden="true" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <pre className="max-h-[340px] overflow-auto whitespace-pre-wrap break-words p-5 font-mono text-[13.5px] leading-[1.65] text-[#1F2937]">
-                {decoded.payloadPretty}
-              </pre>
-
-              {(decoded.issuedAt || decoded.notBefore || decoded.expiresAt) && (
-                <div className="space-y-1 border-t border-[#E5E7EB] bg-[#F9FAFB] px-5 py-3 text-xs text-[#4B5563]">
-                  {decoded.issuedAt && (
-                    <p>
-                      <span className="font-medium text-[#1F2937]">Issued (iat):</span>{' '}
-                      {decoded.issuedAt}
-                    </p>
-                  )}
-                  {decoded.notBefore && (
-                    <p>
-                      <span className="font-medium text-[#1F2937]">Not before (nbf):</span>{' '}
-                      {decoded.notBefore}
-                    </p>
-                  )}
-                  {decoded.expiresAt && (
-                    <p>
-                      <span className="font-medium text-[#1F2937]">Expires (exp):</span>{' '}
-                      {decoded.expiresAt}
-                    </p>
-                  )}
-                </div>
-              )}
-            </section>
+                <pre className="max-h-[360px] overflow-auto bg-[#F0FDF4] p-4 text-sm text-[#052E16]">{json}</pre>
+              </section>
+            ))}
           </div>
-
-          {/* Signature Bar */}
-          {decoded.signature && (
-            <section
-              aria-label="JWT signature"
-              className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F9FAFB] px-5 py-3">
-                <h2 className="font-display text-lg font-medium text-[#1F2937]">
-                  Signature (Base64URL)
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => copyText(decoded.signature ?? '', 'sig')}
-                  className="vt-transition inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]"
-                >
-                  {copiedId === 'sig' ? (
-                    <>
-                      <Check size={13} aria-hidden="true" className="text-[#166534]" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} aria-hidden="true" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-              <p className="break-all px-5 py-3.5 font-mono text-xs text-[#6B7280]">
-                {decoded.signature}
-              </p>
-            </section>
-          )}
-        </div>
+        </>
       )}
     </div>
   );

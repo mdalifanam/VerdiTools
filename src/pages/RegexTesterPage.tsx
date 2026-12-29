@@ -1,238 +1,79 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { RegexTester } from '../features/regex-tester/RegexTester';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {RegexTester} from '../features/regex-tester/RegexTester';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const REGEX_FAQS: FAQItem[] = [
-  {
-    question: 'Which regex engine does this tester use?',
-    answer:
-      'It runs directly on your browser’s built-in JavaScript RegExp engine, so every match and syntax error behaves exactly as it will in modern JavaScript and TypeScript.',
-  },
-  {
-    question: 'Why is it only highlighting the first match?',
-    answer:
-      'Make sure the g (global) flag is turned on. Without g, JavaScript stops after the very first match in the text.',
-  },
-  {
-    question: 'Does this Regex Tester upload my text or patterns?',
-    answer:
-      'No. Everything runs locally in your browser with zero server requests, so it is safe for logs, user data, and private code.',
-  },
-  {
-    question: 'Can I see capture groups?',
-    answer:
-      'Yes. When your pattern contains parentheses like (\\d+)-(\\w+), each match chip below the preview displays the captured group values.',
-  },
-  {
-    question: 'Is the Regex Tester free to use?',
-    answer:
-      'Yes. It is completely free with no account, no sign-up, and no usage limits.',
-  },
+const FAQS: FAQItem[] = [
+  {question: 'How do I test a regular expression online?', answer: 'Type the pattern without slashes, choose flags and paste your text. Matches are highlighted immediately.'},
+  {question: 'Which regex flavour does this use?', answer: 'JavaScript. Some syntax from PCRE, Python or other engines behaves differently.'},
+  {question: 'What do the g, i and m flags do?', answer: 'g finds every match, i ignores capital letters, and m makes ^ and $ work on each line.'},
+  {question: 'Why does the page freeze on some patterns?', answer: 'Nested repeats such as (a+)+ can take a very long time on certain text. Reload and simplify the pattern.'},
+  {question: 'How many matches are shown?', answer: 'Up to 500. A plus sign after the count means there are more.'},
+  {question: 'Is my text uploaded?', answer: 'No. The pattern runs inside your browser.'},
+  {question: 'Is the Regex Tester free?', answer: 'Yes. It is free and needs no account.'},
 ];
 
-const QUICK_CHEATSHEET: Array<{ token: string; meaning: string }> = [
-  { token: '\\d / \\w / \\s', meaning: 'Any digit (0–9), word character, or whitespace' },
-  { token: '. / + / * / ?', meaning: 'Any char, 1 or more, 0 or more, optional (0 or 1)' },
-  { token: '^ and $', meaning: 'Start and end of string (or line with m flag)' },
-  { token: '[abc] / [^abc]', meaning: 'Character set matching a, b, or c (or anything except)' },
-  { token: '(...)', meaning: 'Capturing group to extract part of a match' },
-  { token: '\\b', meaning: 'Word boundary for matching whole words' },
+const CHEATS = [
+  ['.', 'Any character except a line break'], ['\\d', 'A digit'], ['\\w', 'Letter, digit or underscore'], ['\\s', 'Space, tab or line break'],
+  ['+', 'One or more'], ['*', 'Zero or more'], ['?', 'Optional'], ['{2,4}', 'Two to four times'],
+  ['^ and $', 'Start and end'], ['[abc]', 'Any one of these'], ['(…)', 'Capture group'], ['a|b', 'a or b'],
 ];
 
 export function RegexTesterPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/regex-tester`;
     applyPageSeo({
-      title: 'Free Online Regex Tester — Live Match Highlighter | VerdiTools',
-      description:
-        'Test JavaScript regular expressions in real time with live match highlighting, capture groups, and g, i, m flags. Free and private.',
+      title: 'Regex Tester Online (JavaScript) | VerdiTools',
+      description: 'Test regular expressions online with live highlighting, capture groups and a cheat sheet. Free, no sign-up, runs in your browser.',
       path: '/regex-tester',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools Regex Tester',
-          url: `${SITE_CONFIG.url}/regex-tester`,
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based JavaScript regular expression tester with live match highlighting, flags, and example presets.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Developer Tools',
-              item: `${SITE_CONFIG.url}/categories#developer`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Regex Tester',
-              item: `${SITE_CONFIG.url}/regex-tester`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: REGEX_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools Regex Tester', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'Regex Tester', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Developer Tools', href: '/categories#developer' },
-            { label: 'Regex Tester' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            Regex Tester
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Test JavaScript regular expressions with instant match highlighting,
-            capture groups, and flags. Runs privately in your browser.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <RegexTester />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder slotId="regex-tester-mid" format="horizontal" className="my-8" />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Developer Tools', href: '/categories#developer'}, {label: 'Regex Tester'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">Regex Tester for JavaScript</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Write a pattern and watch the matches light up in your text.</p>
+        <RegexTester />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>Test Regular Expressions Live</h2>
-            <p className="mt-3">
-              Writing regular expressions from memory is error-prone. Paste sample
-              text, type your pattern, and watch matches highlight live as you edit—no
-              need to run a build or open a terminal.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="regex-tester-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>Quick Regex Cheat Sheet</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Token</th>
-                    <th className={TH_CLASS}>Meaning</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {QUICK_CHEATSHEET.map((row) => (
-                    <tr key={row.token}>
-                      <td className="px-4 py-3 font-mono text-sm font-medium text-[#14532D]">
-                        {row.token}
-                      </td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.meaning}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>Regex cheat sheet</h2>
+          <dl className="mt-4 grid gap-2 sm:grid-cols-2">
+            {CHEATS.map(([symbol, meaning]) => (
+              <div key={symbol} className="flex gap-3 rounded-xl bg-[#F0FDF4] p-3">
+                <dt className="w-20 shrink-0 font-mono font-bold text-[#052E16]">{symbol}</dt>
+                <dd className="text-sm">{meaning}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4">Full reference: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank" rel="noopener noreferrer" className={LINK}>MDN guide to regular expressions</a>. You may also need the <Link href="/json-formatter" className={LINK}>JSON Formatter</Link> or <Link href="/text-cleaner" className={LINK}>Text Cleaner</Link>.</p>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Your Data Stays Private</h2>
-            <p className="mt-3">
-              Everything runs locally in your browser. Nothing is uploaded, stored, or
-              logged on any server.
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Working on JavaScript code as well?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Clean and format your scripts in the{' '}
-              <Link href="/js-formatter" className={LINK_CLASS}>
-                JavaScript Formatter &amp; Minifier
-              </Link>
-              .
-            </p>
-            <div className="mt-4">
-              <Link
-                href="/js-formatter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open JS Formatter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Why a Pattern May Not Match as Expected</h2>
-            <ul className="mt-4 list-disc space-y-2 pl-5 leading-[1.75]">
-              <li><strong>Only one result:</strong> turn on the g flag to find every match.</li>
-              <li><strong>Line anchors:</strong> use the m flag so ^ and $ work on each line.</li>
-              <li><strong>Special characters:</strong> write \. to match a real dot.</li>
-              <li><strong>Other languages:</strong> this tool uses JavaScript syntax, which differs in places from PCRE or Python.</li>
-            </ul>
-            <p className="mt-4 leading-[1.75]">
-              Nested repeats such as (a+)+ can freeze a page on long input, so test them on short text.
-            </p>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={REGEX_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );

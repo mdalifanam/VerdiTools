@@ -84,7 +84,8 @@ function parseCellValue(raw: string, autoType: boolean): string | number | boole
   if (!autoType) return trimmed;
   if (trimmed === 'true') return true;
   if (trimmed === 'false') return false;
-  if (trimmed !== '' && !Number.isNaN(Number(trimmed)) && !/^0\d+/.test(trimmed)) {
+  // Phone numbers (+880...), leading zeros and very long IDs stay as text
+  if (/^-?(0|[1-9]\d*)(\.\d+)?$/.test(trimmed) && trimmed.replace(/\D/g, '').length <= 15) {
     return Number(trimmed);
   }
   return trimmed;
@@ -117,7 +118,14 @@ export function convertCsvToJson(input: string, autoType: boolean): CsvJsonResul
     };
   }
 
-  const headers = rows[0].map((h, idx) => h.trim() || `column_${idx + 1}`);
+  const seen = new Set<string>();
+  const headers = rows[0].map((h, idx) => {
+    const base = h.trim() || `column_${idx + 1}`;
+    let name = base;
+    for (let n = 2; seen.has(name); n += 1) name = `${base}_${n}`;
+    seen.add(name);
+    return name;
+  });
   const dataRows = rows.slice(1).map((cols) => {
     const obj: Record<string, string | number | boolean> = {};
     headers.forEach((key, idx) => {

@@ -43,7 +43,7 @@ const STOP_WORDS = new Set([
 ]);
 
 function tokenize(text: string): string[] {
-  const matches = text.toLowerCase().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu);
+  const matches = text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:['’\u200C\u200D-][\p{L}\p{M}\p{N}]+)*/gu);
   return matches ?? [];
 }
 

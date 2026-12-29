@@ -1,241 +1,81 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { XmlFormatter } from '../features/xml-formatter/XmlFormatter';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {XmlFormatter} from '../features/xml-formatter/XmlFormatter';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const XML_FAQS: FAQItem[] = [
-  {
-    question: 'Does this XML Formatter upload my file to a server?',
-    answer:
-      'No. Validation, formatting, and minifying happen locally in your browser using JavaScript. Your XML never leaves your device.',
-  },
-  {
-    question: 'Does it validate XML syntax before formatting?',
-    answer:
-      'Yes. It checks your XML with your browser’s built-in XML parser and clearly reports syntax issues like unclosed tags, mismatched tag names, or unescaped characters.',
-  },
-  {
-    question: 'Can I format sitemap.xml, RSS feeds, and SVG files?',
-    answer:
-      'Yes. Any well-formed XML document—including sitemap.xml, RSS/Atom feeds, Android manifests, SOAP payloads, and SVG markup—can be formatted or minified here.',
-  },
-  {
-    question: 'Does it preserve XML declarations and CDATA blocks?',
-    answer:
-      'Yes. Processing instructions like <?xml version="1.0"?>, comments, self-closing tags, and <![CDATA[...]]> sections are preserved when formatting.',
-  },
-  {
-    question: 'Is the XML Formatter free to use?',
-    answer:
-      'Yes. It is completely free with no account, no sign-up, and no usage limits.',
-  },
+const FAQS: FAQItem[] = [
+  {question: 'How do I format XML online?', answer: 'Paste your XML and choose 2 or 4 spaces. If it is well-formed, the indented result appears immediately.'},
+  {question: 'What does well-formed mean?', answer: 'Tags are properly closed and nested, there is one root element and special characters are escaped.'},
+  {question: 'Does it validate against an XSD or DTD?', answer: 'No. It checks syntax only, not your own schema rules.'},
+  {question: 'What happens to comments and CDATA?', answer: 'Formatting keeps both. Minify removes comments and keeps CDATA content unchanged.'},
+  {question: 'Can formatting change whitespace?', answer: 'Spacing between tags is changed. If your data depends on it, keep the original file.'},
+  {question: 'Is my XML uploaded?', answer: 'No. It is processed inside your browser.'},
+  {question: 'Is the tool free?', answer: 'Yes. It is free and needs no account.'},
 ];
 
-const XML_MODES: Array<{ mode: string; bestFor: string }> = [
-  { mode: 'Format (2 spaces)', bestFor: 'Clean, compact indentation for sitemaps, feeds, and configs.' },
-  { mode: 'Format (4 spaces)', bestFor: 'Wider indentation for deeply nested XML trees.' },
-  { mode: 'Minify XML', bestFor: 'Removing comments and extra whitespace for smaller payloads.' },
+const ERRORS = [
+  ['Unclosed tag', '<name>Rahim', '<name>Rahim</name>'],
+  ['Wrong nesting', '<a><b></a></b>', '<a><b></b></a>'],
+  ['Bare ampersand', '<t>A & B</t>', '<t>A &amp; B</t>'],
+  ['Unquoted attribute', '<item id=1/>', '<item id="1"/>'],
 ];
 
 export function XmlFormatterPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/xml-formatter`;
     applyPageSeo({
-      title: 'Free Online XML Formatter, Validator & Minifier | VerdiTools',
-      description:
-        'Format, validate, and minify XML files cleanly in your browser. Great for sitemaps, RSS feeds, and API responses with zero uploads.',
+      title: 'XML Formatter & Validator Online | VerdiTools',
+      description: 'Format, minify and check XML syntax online. Free, no sign-up, runs in your browser.',
       path: '/xml-formatter',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools XML Formatter',
-          url: `${SITE_CONFIG.url}/xml-formatter`,
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based XML formatter, validator, and minifier with 2 or 4 space indentation. Runs 100% locally.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Developer Tools',
-              item: `${SITE_CONFIG.url}/categories#developer`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'XML Formatter',
-              item: `${SITE_CONFIG.url}/xml-formatter`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: XML_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools XML Formatter', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'XML Formatter', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Developer Tools', href: '/categories#developer' },
-            { label: 'XML Formatter' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            XML Formatter
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Validate syntax, beautify nested tags with clean indentation, or minify
-            XML in one click. Runs privately in your browser.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <XmlFormatter />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder slotId="xml-formatter-mid" format="horizontal" className="my-8" />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Developer Tools', href: '/categories#developer'}, {label: 'XML Formatter'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">XML Formatter and Validator</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Indent, shrink and check the syntax of your XML.</p>
+        <XmlFormatter />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>What Does an XML Formatter Do?</h2>
-            <p className="mt-3">
-              XML feeds, sitemaps, and API responses often arrive compressed onto a
-              single line. This tool validates your XML for syntax errors and indents
-              every nested element cleanly—or minifies it back into a compact line
-              whenever you need smaller output.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="xml-formatter-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>Modes at a Glance</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Mode</th>
-                    <th className={TH_CLASS}>Best For</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {XML_MODES.map((row) => (
-                    <tr key={row.mode}>
-                      <td className="px-4 py-3 font-medium text-[#1F2937]">{row.mode}</td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.bestFor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>Common XML errors and fixes</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {ERRORS.map(([name, wrong, right]) => (
+              <div key={name} className="rounded-xl border-t-4 border-[#14532D] bg-[#F0FDF4] p-4">
+                <h3 className="font-bold text-[#052E16]">{name}</h3>
+                <p className="mt-2 break-words font-mono text-sm text-[#991B1B]">Wrong: {wrong}</p>
+                <p className="mt-1 break-words font-mono text-sm text-[#14532D]">Right: {right}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4">Related tools: <Link href="/json-formatter" className={LINK}>JSON Formatter</Link>, <Link href="/html-formatter" className={LINK}>HTML Formatter</Link> and <Link href="/sitemap-generator" className={LINK}>Sitemap Generator</Link>.</p>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Your XML Stays Private</h2>
-            <p className="mt-3">
-              Everything runs locally in your browser. Nothing is uploaded, logged, or
-              stored on any server.
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Working with JSON or HTML too?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Format API payloads in the{' '}
-              <Link href="/json-formatter" className={LINK_CLASS}>
-                JSON Formatter
-              </Link>{' '}
-              or tidy web markup in the{' '}
-              <Link href="/html-formatter" className={LINK_CLASS}>
-                HTML Formatter &amp; Encoder
-              </Link>
-              .
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                href="/json-formatter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open JSON Formatter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link
-                href="/html-formatter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]"
-              >
-                <span>Open HTML Formatter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-          <section>
-            <h2 className={H2_CLASS}>Checking Sitemaps, Feeds and API Responses</h2>
-            <p className="mt-4 leading-[1.75]">
-              Common XML errors include a missing closing tag, tag names with different capital letters, and
-              a bare {'&'} that should be written as {'&amp;'}. A file can be well formed and still be a bad
-              sitemap, so also check that it lists the correct URLs. Minifying removes comments.
-            </p>
-          </section>
-
-
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={XML_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );
