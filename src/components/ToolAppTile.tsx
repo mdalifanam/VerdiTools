@@ -1,4 +1,3 @@
-
 import {
   ArrowLeftRight,
   ArrowUpDown,
@@ -16,6 +15,7 @@ import {
   FileText,
   Fingerprint,
   FlipHorizontal2,
+  Image,
   KeyRound,
   Link as LinkIcon,
   Link2,
@@ -34,6 +34,7 @@ import type { ToolEntry } from '../lib/tools';
 import { Link } from './Router';
 
 export const TOOL_ICON_MAP = {
+  Image,
   FileText,
   CaseSensitive,
   CalendarClock,

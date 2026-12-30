@@ -1,175 +1,88 @@
-import {useEffect, useMemo, useState} from 'react';
-import {Search, X} from 'lucide-react';
+import {useEffect, useState} from 'react';
+import {ArrowRight} from 'lucide-react';
 import {Breadcrumb} from '../components/Breadcrumb';
-import {ToolAppTile} from '../components/ToolAppTile';
+import {Link} from '../components/Router';
+import {TOOL_ICON_MAP} from '../components/ToolAppTile';
 import {applyPageSeo} from '../lib/seo';
 import {SITE_CONFIG} from '../lib/site';
-import {
-  getAvailableTools,
-  TOOL_CATEGORIES,
-  type ToolCategoryId,
-} from '../lib/tools';
+import {getAvailableTools, TOOL_CATEGORIES, type ToolCategoryId} from '../lib/tools';
 
-type FilterId = 'all' | ToolCategoryId;
+const BTN = 'vt-transition inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532D]';
 
 export function AllToolsPage() {
-  const [activeCategory, setActiveCategory] = useState<FilterId>('all');
+  const [category, setCategory] = useState<'all' | ToolCategoryId>('all');
   const [query, setQuery] = useState('');
+  const allTools = getAvailableTools();
+  const words = query.trim().toLowerCase().split(/\s+/);
+  const tools = allTools.filter((tool) => {
+    if (category !== 'all' && tool.categoryId !== category) return false;
+    const haystack = [tool.name, tool.shortLabel, tool.description, ...tool.keywords].join(' ').toLowerCase();
+    return words.every((word) => haystack.includes(word));
+  });
 
   useEffect(() => {
     applyPageSeo({
-      title: 'All Tools — VerdiTools',
-      description:
-        'Browse all free online tools on VerdiTools. Open Word Counter, Case Converter, and Age Calculator instantly in your browser.',
+      title: 'All Free Online Tools | VerdiTools',
+      description: 'Browse all free VerdiTools: text, developer, SEO and everyday tools that work in your browser. No account needed.',
       path: '/all-tools',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${SITE_CONFIG.url}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'All Tools',
-            item: `${SITE_CONFIG.url}/all-tools`,
-          },
-        ],
-      },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          itemListElement: getAvailableTools().map((tool, i) => ({'@type': 'ListItem', position: i + 1, name: tool.name, url: `${SITE_CONFIG.url}${tool.href}`})),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+            {'@type': 'ListItem', position: 2, name: 'All Tools', item: `${SITE_CONFIG.url}/all-tools`},
+          ],
+        },
+      ],
     });
   }, []);
 
-  const allTools = getAvailableTools();
-
-  const filteredTools = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return allTools.filter((tool) => {
-      const matchesCat =
-        activeCategory === 'all' || tool.categoryId === activeCategory;
-      if (!matchesCat) return false;
-      if (!q) return true;
-      return [tool.name, tool.shortLabel, tool.description, ...tool.keywords]
-        .join(' ')
-        .toLowerCase()
-        .includes(q);
-    });
-  }, [allTools, activeCategory, query]);
-
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1100px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <Breadcrumb
-          items={[
-            {label: 'Home', href: '/'},
-            {label: 'All Tools'},
-          ]}
-        />
+    <main className="bg-[#E8F3EC]">
+      <section className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'All Tools'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">All Free Online Tools</h1>
+        <p className="mt-3 text-[#374151]">{allTools.length} tools. Search or pick a category.</p>
 
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="font-display text-[clamp(2.25rem,4vw,3.1rem)] font-medium leading-[1.1] tracking-[-0.005em] text-[#14532D]">
-              All Tools
-            </h1>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Tap any tool to open it. Everything runs free right in your browser.
-            </p>
-          </div>
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search tools: json, word, sitemap..." aria-label="Search tools" className="mt-6 min-h-14 w-full rounded-2xl border-2 border-[#14532D] bg-white px-5 text-base text-[#111827] focus:outline-none focus:ring-4 focus:ring-[#4ADE80]/50" />
 
-          <div className="relative w-full sm:w-72">
-            <Search
-              size={16}
-              strokeWidth={1.75}
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7280]"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter tools..."
-              aria-label="Filter tools"
-              className="vt-transition h-10 w-full rounded-xl border border-[#E5E7EB] bg-white pl-10 pr-9 text-sm text-[#1F2937] placeholder:text-[#6B7280] focus:border-[#166534] focus:outline-none focus:ring-4 focus:ring-[#DCFCE7]/70"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear filter"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#6B7280] hover:text-[#1F2937]"
-              >
-                <X size={14} />
-              </button>
-            )}
-          </div>
+        <div role="group" aria-label="Category" className="mt-4 flex flex-wrap gap-2">
+          {[{id: 'all' as const, name: 'All'}, ...TOOL_CATEGORIES].map((c) => (
+            <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => setCategory(c.id)} className={`${BTN} ${category === c.id ? 'bg-[#14532D] text-white' : 'border-2 border-[#14532D] bg-white text-[#052E16] hover:bg-[#DCFCE7]'}`}>
+              {c.name}
+            </button>
+          ))}
         </div>
 
-        {/* Clean interactive category filter tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter by category"
-          className="mt-8 inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#F9FAFB] p-1"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === 'all'}
-            onClick={() => setActiveCategory('all')}
-            className={`vt-transition whitespace-nowrap rounded-lg px-4 py-2 text-xs font-medium ${
-              activeCategory === 'all'
-                ? 'bg-white text-[#14532D] shadow-sm'
-                : 'text-[#6B7280] hover:text-[#1F2937]'
-            }`}
-          >
-            All ({allTools.length})
-          </button>
-          {TOOL_CATEGORIES.map((category) => {
-            const count = allTools.filter((t) => t.categoryId === category.id).length;
-            const active = activeCategory === category.id;
+        <p role="status" className="sr-only">{tools.length} tools shown</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool) => {
+            const Icon = TOOL_ICON_MAP[tool.iconName] ?? TOOL_ICON_MAP.FileText;
             return (
-              <button
-                key={category.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(category.id)}
-                className={`vt-transition whitespace-nowrap rounded-lg px-4 py-2 text-xs font-medium ${
-                  active
-                    ? 'bg-white text-[#14532D] shadow-sm'
-                    : 'text-[#6B7280] hover:text-[#1F2937]'
-                }`}
-              >
-                {category.name} ({count})
-              </button>
+              <li key={tool.id}>
+                <Link href={tool.href} className="vt-transition group flex h-full items-center gap-3 rounded-2xl border-2 border-[#A7D3B6] bg-white p-4 shadow-md hover:border-[#14532D] hover:shadow-xl">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#14532D] text-white"><Icon size={22} aria-hidden="true" /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-bold text-[#052E16]">{tool.name}</span>
+                    <span className="block text-sm text-[#374151]">{tool.shortLabel}</span>
+                  </span>
+                  <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-[#14532D]" />
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        {/* Android-style app grid */}
-        {filteredTools.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB]/60 px-6 py-12 text-center">
-            <p className="text-sm text-[#6B7280]">
-              No tools match &ldquo;{query.trim()}&rdquo;.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setQuery('');
-                setActiveCategory('all');
-              }}
-              className="vt-transition mt-3 text-sm font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]"
-            >
-              Show all tools
-            </button>
-          </div>
-        ) : (
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4">
-            {filteredTools.map((tool) => (
-              <ToolAppTile key={tool.id} tool={tool} />
-            ))}
+        {tools.length === 0 && (
+          <div className="mt-6 rounded-2xl border-2 border-[#A7D3B6] bg-white p-8 text-center">
+            <p className="font-bold text-[#052E16]">No tool found.</p>
+            <button type="button" onClick={() => { setQuery(''); setCategory('all'); }} className={`${BTN} mt-3 bg-[#14532D] text-white`}>Show all tools</button>
           </div>
         )}
       </section>

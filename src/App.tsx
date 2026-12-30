@@ -3,6 +3,8 @@ import {Header} from './components/Header';
 import {RelatedTools} from './components/RelatedTools';
 import {RouterProvider, useRouter} from './components/Router';
 import {AboutPage} from './pages/AboutPage';
+import {ImageResizerPage} from './pages/ImageResizerPage';
+import {ImageCompressorPage} from './pages/ImageCompressorPage';
 import {AgeCalculatorPage} from './pages/AgeCalculatorPage';
 import {AllToolsPage} from './pages/AllToolsPage';
 import {Base64ToolPage} from './pages/Base64ToolPage';
@@ -68,6 +70,8 @@ const TOOL_PATHS = [
   '/redirect-checker',
   '/seo-slug-generator',
   '/age-calculator',
+  '/image-compressor',
+  '/image-resizer',
 ];
 
 function AppRoutes() {
@@ -135,6 +139,10 @@ function AppRoutes() {
         return <RedirectCheckerPage />;
       case '/seo-slug-generator':
         return <SeoSlugGeneratorPage />;
+      case '/image-resizer':
+        return <ImageResizerPage />;
+      case '/image-compressor':
+        return <ImageCompressorPage />;
       case '/age-calculator':
         return <AgeCalculatorPage />;
       case '/about':

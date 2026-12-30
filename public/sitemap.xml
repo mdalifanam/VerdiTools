@@ -140,4 +140,12 @@
     <loc>https://tools.shavesmartly.com/terms</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
+  <url>
+    <loc>https://tools.shavesmartly.com/image-compressor</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://tools.shavesmartly.com/image-resizer</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>

@@ -1,11 +1,11 @@
-export type ToolCategoryId = 'text' | 'developer' | 'seo' | 'calculators';
+export type ToolCategoryId = 'text' | 'developer' | 'seo' | 'calculators' | 'image';
 
 export interface ToolCategory {
   id: ToolCategoryId;
   name: string;
   shortName: string;
   description: string;
-  iconName: 'FileText' | 'Code2' | 'Globe' | 'Calculator';
+  iconName: 'FileText' | 'Code2' | 'Globe' | 'Calculator' | 'Image';
 }
 
 export interface ToolEntry {
@@ -18,6 +18,7 @@ export interface ToolEntry {
   description: string;
   keywords: string[];
   iconName:
+    | 'Image'
     | 'FileText'
     | 'CaseSensitive'
     | 'CalendarClock'
@@ -51,6 +52,13 @@ export interface ToolEntry {
 }
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
+  {
+    id: 'image',
+    name: 'Image Tools',
+    shortName: 'Image',
+    description: 'Make pictures smaller and ready to share, right in your browser.',
+    iconName: 'Image',
+  },
   {
     id: 'text',
     name: 'Text Tools',
@@ -641,6 +649,30 @@ export const TOOLS_REGISTRY: ToolEntry[] = [
     ],
     iconName: 'Link',
     addedAt: '2026-12-25',
+  },
+  {
+    id: 'image-compressor',
+    name: 'Image Compressor',
+    slug: 'image-compressor',
+    href: '/image-compressor',
+    categoryId: 'image',
+    shortLabel: 'Shrink JPG, PNG & WebP',
+    description: 'Compress and resize images in your browser without uploading them.',
+    keywords: ['image compressor', 'compress image', 'reduce image size', 'photo size kb', 'jpg compressor'],
+    iconName: 'Image',
+    addedAt: '2026-12-30',
+  },
+  {
+    id: 'image-resizer',
+    name: 'Image Resizer & Cropper',
+    slug: 'image-resizer',
+    href: '/image-resizer',
+    categoryId: 'image',
+    shortLabel: 'Crop & resize by pixels',
+    description: 'Crop and resize photos to exact pixel sizes in your browser.',
+    keywords: ['image resizer', 'crop image', 'resize photo', 'photo 300x300', 'signature 300x80'],
+    iconName: 'Image',
+    addedAt: '2026-12-30',
   },
   {
     id: 'age-calculator',

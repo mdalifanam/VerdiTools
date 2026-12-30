@@ -105,7 +105,7 @@ export function HomePage() {
 
       {/* Tools */}
       <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <nav aria-label="Jump to category" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <nav aria-label="Jump to category" className="lg:grid-cols-4">
           {TOOL_CATEGORIES.map((c) => (
             <a key={c.id} href={`#${c.id}`} className={`${BTN} !px-3 text-center bg-[#14532D] text-white shadow-md hover:bg-[#052E16] focus-visible:outline-[#14532D]`}>
               {c.name} ({getToolsByCategory(c.id).length})
@@ -175,7 +175,7 @@ export function HomePage() {
       <section className="bg-[#052E16]">
         <div className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <h2 className="font-display text-[28px] font-semibold text-white">Why choose VerdiTools?</h2>
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {BENEFITS.map((benefit) => {
               const Icon = benefit.icon;
               return (

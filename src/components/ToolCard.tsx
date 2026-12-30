@@ -1,4 +1,3 @@
-
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -15,6 +14,7 @@ import {
   FileDiff,
   FilePenLine,
   FileText,
+  Image,
   Fingerprint,
   FlipHorizontal2,
   KeyRound,
@@ -35,6 +35,7 @@ import { getCategoryById, type ToolEntry } from '../lib/tools';
 import { Link } from './Router';
 
 const TOOL_ICON_MAP = {
+  Image,
   FileText,
   CaseSensitive,
   CalendarClock,

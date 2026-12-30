@@ -4,148 +4,61 @@ import {Link} from '../components/Router';
 import {applyPageSeo} from '../lib/seo';
 import {SITE_CONFIG} from '../lib/site';
 
+const EMAIL = 'alifanam3210@gmail.com';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
+
+const SECTIONS: {title: string; body: string[]}[] = [
+  {title: '1. Who we are', body: ['VerdiTools operates tools.shavesmartly.com, a collection of free online tools. No account is needed to use them.']},
+  {title: '2. What you type into our tools', body: ['Text, code, dates and files you enter into our tools are processed in your browser. We do not upload or store them.', 'The Redirect Checker is the exception. When you use “Check a URL”, the address you enter is sent to our server, which requests that address and returns the result. Do not enter private links or links containing passwords or tokens.', 'Some preview features load an image from an address you provide. The website hosting that image can then see the request from your browser.']},
+  {title: '3. Server logs', body: ['Our hosting provider, Vercel, may record technical information such as IP address, browser type, requested page and time, including the address sent to the Redirect Checker. This is used to run and protect the website.']},
+  {title: '4. Search Console', body: ['We use Google Search Console to see how our pages perform in Google Search. It gives us combined search statistics and does not add tracking code or cookies to this website. We do not use Google Analytics.']},
+  {title: '5. Advertising and cookies', body: ['We plan to show ads through Google AdSense. When ads are enabled, third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites.', 'Google’s advertising cookies let it and its partners show ads based on your visits to this site and other sites on the internet. Where the law requires consent, we will ask for it before those cookies are used.']},
+  {title: '6. When you contact us', body: ['If you email us, we receive your email address and message and use them only to reply and to handle your request.']},
+  {title: '7. Your choices', body: ['You can block or delete cookies in your browser settings. You can ask us what personal information we hold from your messages, or ask us to delete it.']},
+  {title: '8. Children', body: ['This website is for a general audience and is not directed at children under 13. We do not knowingly collect their personal information.']},
+  {title: '9. Changes', body: ['We may update this policy. The date at the top shows the latest version.']},
+];
+
 export function PrivacyPolicyPage() {
   useEffect(() => {
     applyPageSeo({
       title: 'Privacy Policy — VerdiTools',
-      description:
-                'How VerdiTools handles your data. The Word Counter, Case Converter and Age Calculator run locally in your browser, and we never upload your text or dates.',
+      description: 'How VerdiTools handles your data, server logs, cookies and advertising.',
       path: '/privacy-policy',
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${SITE_CONFIG.url}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Privacy Policy',
-            item: `${SITE_CONFIG.url}/privacy-policy`,
-          },
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${SITE_CONFIG.url}/privacy-policy`},
         ],
       },
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <Breadcrumb
-          items={[
-            {label: 'Home', href: '/'},
-            {label: 'Privacy Policy'},
-          ]}
-        />
+    <main className="bg-[#E8F3EC]">
+      <article className="mx-auto max-w-[860px] px-4 py-10 sm:px-6 sm:py-14">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Privacy Policy'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">Privacy Policy</h1>
+        <p className="mt-3 text-sm text-[#374151]">Last updated: December 30, 2026</p>
 
-        <h1 className="font-display text-[clamp(2.25rem,4vw,3.1rem)] font-medium leading-[1.1] tracking-[-0.005em] text-[#14532D]">
-          Privacy Policy
-        </h1>
-        <p className="mt-3 text-sm text-[#6B7280]">Last updated: December 21, 2026</p>
+        <div className="mt-8 space-y-4 leading-relaxed text-[#1F2937]">
+          {SECTIONS.map((s) => (
+            <section key={s.title} className="rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 sm:p-7">
+              <h2 className="font-display text-xl font-semibold text-[#052E16]">{s.title}</h2>
+              {s.body.map((p) => <p key={p} className="mt-3">{p}</p>)}
+            </section>
+          ))}
 
-        <div className="mt-10 space-y-9 border-t border-[#E5E7EB] pt-10 text-[15px] leading-[1.78] text-[#374151]">
-          <section>
-            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              1. Overview
-            </h2>
-            <p className="mt-3">
-              VerdiTools (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;)
-              operates <strong>tools.shavesmartly.com</strong>. This policy explains
-              how information is handled when you visit the website and use our
-              browser-based tools.
-            </p>
+          <section className="rounded-2xl bg-[#052E16] p-5 text-white sm:p-7">
+            <h2 className="font-display text-xl font-semibold">10. Contact</h2>
+            <p className="mt-3">Questions about privacy: <a href={`mailto:${EMAIL}`} className="break-all font-bold text-[#86EFAC] underline">{EMAIL}</a></p>
           </section>
 
-          <section>
-            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-                            2. Text and dates you enter into our tools
-            </h2>
-            <p className="mt-3">
-              Every VerdiTools tool runs strictly inside your web browser. This covers
-              the Word Counter (word, character, sentence and paragraph counts, reading
-              time and word frequency), the Case Converter (all 12 text formats) and the
-              Age Calculator (your date of birth and the dates you compare). We do not
-              transmit, log, collect, or store the text or dates you enter or paste
-              into these tools.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              3. Cookies and future advertising
-            </h2>
-            <p className="mt-3">
-              VerdiTools currently operates without user accounts or third-party
-              advertising trackers. In the future, we may integrate third-party
-              advertising services such as Google AdSense to help keep our tools free
-              to use. If advertising is enabled, those providers may use cookies or
-              similar technologies in accordance with their own privacy policies and
-              your regional consent choices. We will update this page before any
-              advertising service is activated.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              4. Server logs and analytics
-            </h2>
-            <p className="mt-3">
-              Like most websites, our hosting provider may automatically record basic
-              technical request metadata such as browser type, referring page, date,
-              and time of access for reliability and security purposes. This metadata
-              is separate from any text you enter inside our tools.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              5. External links
-            </h2>
-            <p className="mt-3">
-              Pages on VerdiTools may occasionally reference external websites for
-              general context. We are not responsible for the content or privacy
-              practices of third-party websites.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              6. Changes to this policy
-            </h2>
-            <p className="mt-3">
-              As new tools and features are added to VerdiTools, we may update this
-              Privacy Policy to reflect accurate practices. The &ldquo;Last
-              updated&rdquo; date at the top of this page will always indicate the most
-              recent revision.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-xl font-semibold text-[#1F2937]">
-              7. Contact
-            </h2>
-            <p className="mt-3">
-              If you have questions about this Privacy Policy, please visit our{' '}
-              <Link
-                href="/contact"
-                className="font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]"
-              >
-                Contact page
-              </Link>{' '}
-              or email{' '}
-              <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="font-medium text-[#14532D] underline underline-offset-4 hover:text-[#166534]"
-              >
-                {SITE_CONFIG.contactEmail}
-              </a>
-              .
-            </p>
-          </section>
+          <p>
+            Learn how <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={LINK}>Google uses data from partner sites</a>, or turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className={LINK}>Google Ads Settings</a>. See also our <Link href="/terms" className={LINK}>Terms</Link>.
+          </p>
         </div>
       </article>
     </main>

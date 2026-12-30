@@ -52,6 +52,8 @@ export const SITE_CONFIG = {
       {label: 'Redirect Checker', href: '/redirect-checker'},
       {label: 'SEO Slug Generator', href: '/seo-slug-generator'},
       {label: 'Age Calculator', href: '/age-calculator'},
+      {label: 'Image Compressor', href: '/image-compressor'},
+      {label: 'Image Resizer', href: '/image-resizer'},
     ],
     company: [
       {label: 'About', href: '/about'},
