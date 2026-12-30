@@ -120,8 +120,8 @@ export const SAMPLE_SCHEMA_FORM: SchemaFormData = {
   orgName: 'VerdiTools',
   orgUrl: 'https://tools.shavesmartly.com/',
   orgLogo: 'https://tools.shavesmartly.com/favicon.svg',
-  orgEmail: 'alifanam3210@gmail.com',
-  orgSocials: 'https://github.com/verditools\nhttps://x.com/verditools',
+  orgEmail: 'hello@example.com',
+  orgSocials: 'https://www.facebook.com/your-page',
 
   bizName: 'Green Leaf Studio',
   bizUrl: 'https://example.com/',
@@ -269,7 +269,8 @@ export function formatSchemaOutput(
   form: SchemaFormData,
   wrapScriptTag: boolean,
 ): string {
-  const json = JSON.stringify(buildSchemaObject(type, form), null, 2);
+  // Escape < so a value can never close the script tag early
+  const json = JSON.stringify(buildSchemaObject(type, form), null, 2).replace(/</g, '\\u003c');
   if (!wrapScriptTag) return json;
   return `<script type="application/ld+json">\n${json}\n</script>`;
 }

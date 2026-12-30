@@ -1,248 +1,70 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { SitemapGenerator } from '../features/sitemap-generator/SitemapGenerator';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {SitemapGenerator} from '../features/sitemap-generator/SitemapGenerator';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const SITEMAP_FAQS: FAQItem[] = [
-  {
-    question: 'Where should I place sitemap.xml on my website?',
-    answer:
-      'Upload sitemap.xml to the root folder of your site so it loads at https://yourdomain.com/sitemap.xml, then reference it in robots.txt and submit it in Google Search Console.',
-  },
-  {
-    question: 'Does Google still use changefreq and priority tags?',
-    answer:
-      'Google focuses on <loc> and accurate <lastmod> dates and largely ignores <changefreq> and <priority>. Both remain valid in the sitemaps.org protocol, so you can leave them off or include them if other crawlers need them.',
-  },
-  {
-    question: 'Can I paste relative paths like /about instead of full URLs?',
-    answer:
-      'Yes. Enter your Website Domain once in the top field, then paste relative paths like /about or /blog/post-1—the generator combines them into valid absolute URLs automatically.',
-  },
-  {
-    question: 'What happens if I paste duplicate URLs?',
-    answer:
-      'Duplicate URLs are removed automatically so every <url> entry in your sitemap.xml is unique.',
-  },
-  {
-    question: 'Is this XML Sitemap Generator free?',
-    answer:
-      'Yes. It runs 100% locally in your browser with no sign-up, no uploads, and no URL paywalls.',
-  },
-];
-
-const SITEMAP_TAGS: Array<{ tag: string; role: string }> = [
-  { tag: '<loc>', role: 'Required. The full canonical URL of each page (including https://).' },
-  { tag: '<lastmod>', role: 'Optional. The YYYY-MM-DD date when the page was last meaningfully updated.' },
-  { tag: '<changefreq>', role: 'Optional. Hint about how often the page changes (daily, weekly, monthly).' },
-  { tag: '<priority>', role: 'Optional. Relative importance of the URL on your site (0.0 to 1.0).' },
+const FAQS: FAQItem[] = [
+  {question: 'What is an XML sitemap?', answer: 'A file listing the pages of your site so search engines can discover them.'},
+  {question: 'Where do I put sitemap.xml?', answer: 'Upload it to the root of your site, such as https://example.com/sitemap.xml.'},
+  {question: 'Does a sitemap guarantee indexing?', answer: 'No. It helps discovery. Search engines decide what to index.'},
+  {question: 'How many URLs can one sitemap hold?', answer: 'Up to 50,000 URLs and 50 MB uncompressed. Larger sites split them and use a sitemap index.'},
+  {question: 'Do I need priority and change frequency?', answer: 'Google ignores both. You can leave them out.'},
+  {question: 'Does this crawl my website?', answer: 'No. You paste the list of pages yourself.'},
+  {question: 'Is my data uploaded?', answer: 'No. The file is built inside your browser.'},
 ];
 
 export function SitemapGeneratorPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/sitemap-generator`;
     applyPageSeo({
-      title: 'Free XML Sitemap Generator — Create sitemap.xml Online | VerdiTools',
-      description:
-        'Generate a clean, valid sitemap.xml file from your page URLs or paths with automatic deduplication and lastmod dates. Free and private.',
+      title: 'XML Sitemap Generator Online Free | VerdiTools',
+      description: 'Turn a list of pages into a valid sitemap.xml and download it. Free, no sign-up, runs in your browser.',
       path: '/sitemap-generator',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools XML Sitemap Generator',
-          url: `${SITE_CONFIG.url}/sitemap-generator`,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based XML sitemap generator supporting relative paths, automatic deduplication, lastmod, changefreq, and priority tags.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'SEO Tools',
-              item: `${SITE_CONFIG.url}/categories#seo`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'XML Sitemap Generator',
-              item: `${SITE_CONFIG.url}/sitemap-generator`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: SITEMAP_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools Sitemap Generator', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'Sitemap Generator', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'SEO Tools', href: '/categories#seo' },
-            { label: 'XML Sitemap Generator' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            XML Sitemap Generator
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Turn a list of URLs or site paths into a clean, valid{' '}
-            <code>sitemap.xml</code> ready for Google Search Console and Bing.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <SitemapGenerator />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder
-          slotId="sitemap-generator-mid"
-          format="horizontal"
-          className="my-8"
-        />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'SEO Tools', href: '/categories#seo'}, {label: 'Sitemap Generator'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">XML Sitemap Generator</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Paste your page addresses and download a ready sitemap.xml.</p>
+        <SitemapGenerator />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>Why Your Website Needs an XML Sitemap</h2>
-            <p className="mt-3">
-              An XML sitemap gives search engines a clear index of every important
-              page on your site along with when it was last updated. It is especially
-              helpful for new websites, landing pages, and sites that regularly
-              publish fresh content.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="sitemap-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>XML Sitemap Tags Explained</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Tag</th>
-                    <th className={TH_CLASS}>Role</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {SITEMAP_TAGS.map((row) => (
-                    <tr key={row.tag}>
-                      <td className="px-4 py-3 font-mono text-sm font-medium text-[#14532D]">
-                        {row.tag}
-                      </td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.role}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>How to create and submit a sitemap</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5">
+            <li>Enter your website address and paste one page per line.</li>
+            <li>Download sitemap.xml and upload it to your site’s root.</li>
+            <li>Open Google Search Console, choose Sitemaps and submit its address.</li>
+          </ol>
+          <p className="mt-4">See Google’s <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener noreferrer" className={LINK}>sitemap guide</a>. Add the sitemap address to your file with the <Link href="/robots-txt-generator" className={LINK}>Robots.txt Generator</Link>, and write page tags with the <Link href="/meta-tag-generator" className={LINK}>Meta Tag Generator</Link>.</p>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Built Locally in Your Browser</h2>
-            <p className="mt-3">
-              Everything runs locally on your device. Your URLs are never uploaded,
-              stored, or logged on any server.
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Ready to link your sitemap in robots.txt?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Generate a matching crawler file with the{' '}
-              <Link href="/robots-txt-generator" className={LINK_CLASS}>
-                Robots.txt Generator
-              </Link>{' '}
-              or validate existing XML in the{' '}
-              <Link href="/xml-formatter" className={LINK_CLASS}>
-                XML Formatter
-              </Link>
-              .
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                href="/robots-txt-generator"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open Robots.txt Generator</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link
-                href="/xml-formatter"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]"
-              >
-                <span>Open XML Formatter</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>What Belongs in a Sitemap</h2>
-            <p className="mt-4 leading-[1.75]">
-              List the main version of each page you want in search. Leave out redirects, error pages and
-              noindex pages. Change the last modified date only when the content really changes. Google
-              ignores the priority and changefreq values.
-            </p>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={SITEMAP_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );

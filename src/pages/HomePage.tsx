@@ -19,7 +19,7 @@ const HOME_FAQS: FAQItem[] = [
   },
   {
     question: 'Is my data kept private?',
-    answer: 'Text and dates you enter are processed in your browser and are not uploaded to our servers. The Redirect Checker is different: it has to send a request to the URL you enter.',
+    answer: 'Text and dates you enter are processed in your browser the address you enter is sent to our server, which requests it. and are not uploaded to our servers. The Redirect Checker is different: ',
   },
   {
     question: 'Does VerdiTools work well on phones and tablets?',

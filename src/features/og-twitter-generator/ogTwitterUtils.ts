@@ -36,7 +36,7 @@ export const SAMPLE_OG_FORM: OgTwitterFormState = {
   siteName: 'VerdiTools',
   ogType: 'website',
   twitterCard: 'summary_large_image',
-  twitterHandle: '@verditools',
+  twitterHandle: '@yourhandle',
 };
 
 function escapeAttr(value: string): string {
@@ -94,8 +94,6 @@ export function generateOgTwitterHtml(form: OgTwitterFormState): string {
   }
   if (imageUrl) {
     lines.push(`<meta property="og:image" content="${escapeAttr(imageUrl)}" />`);
-    lines.push('<meta property="og:image:width" content="1200" />');
-    lines.push('<meta property="og:image:height" content="630" />');
     if (imageAlt) {
       lines.push(
         `<meta property="og:image:alt" content="${escapeAttr(imageAlt)}" />`,

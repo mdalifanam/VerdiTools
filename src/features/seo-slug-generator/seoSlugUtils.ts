@@ -43,7 +43,8 @@ export function generateSeoSlug(
   // Normalize accented Latin characters (e.g. café -> cafe)
   let normalized = input
     .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC');
 
   if (options.lowercase) {
     normalized = normalized.toLowerCase();
@@ -53,7 +54,7 @@ export function generateSeoSlug(
   normalized = normalized
     .replace(/&/g, ' and ')
     .replace(/['’]/g, '')
-    .replace(/[^A-Za-z0-9\s_-]+/g, ' ')
+    .replace(/[^\p{L}\p{M}\p{N}\s_-]+/gu, ' ')
     .replace(/[-_]+/g, ' ')
     .trim();
 

@@ -1,248 +1,75 @@
-import { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { AdPlaceholder } from '../components/AdPlaceholder';
-import { Breadcrumb } from '../components/Breadcrumb';
-import { FAQ, type FAQItem } from '../components/FAQ';
-import { Link } from '../components/Router';
-import { RedirectChecker } from '../features/redirect-checker/RedirectChecker';
-import { applyPageSeo } from '../lib/seo';
-import { SITE_CONFIG } from '../lib/site';
+import {useEffect} from 'react';
+import {Breadcrumb} from '../components/Breadcrumb';
+import {FAQ, type FAQItem} from '../components/FAQ';
+import {Link} from '../components/Router';
+import {AdPlaceholder} from '../components/AdPlaceholder';
+import {RedirectChecker} from '../features/redirect-checker/RedirectChecker';
+import {applyPageSeo} from '../lib/seo';
+import {SITE_CONFIG} from '../lib/site';
 
-const H2_CLASS =
-  'font-display text-[26px] font-medium tracking-[0.005em] text-[#14532D]';
-const LINK_CLASS =
-  'font-medium text-[#14532D] underline decoration-[#14532D]/30 underline-offset-2 hover:decoration-[#14532D]';
-const TABLE_WRAP_CLASS = 'mt-5 overflow-x-auto rounded-xl border border-[#E5E7EB]';
-const TABLE_CLASS = 'w-full border-collapse text-left text-[15px]';
-const THEAD_CLASS = 'bg-[#F9FAFB] text-[#14532D]';
-const TH_CLASS = 'px-4 py-3 font-medium';
-const TBODY_CLASS = 'divide-y divide-[#E5E7EB]';
+const CARD = 'rounded-2xl border-2 border-[#A7D3B6] bg-white p-5 shadow-md sm:p-7';
+const H2 = 'border-l-[5px] border-[#166534] pl-3 font-display text-2xl font-semibold text-[#052E16]';
+const LINK = 'font-semibold text-[#14532D] underline underline-offset-2';
 
-const REDIRECT_FAQS: FAQItem[] = [
-  {
-    question: 'What is the difference between a 301 and 302 redirect?',
-    answer:
-      'A 301 redirect signals that a page has permanently moved and passes ranking signals to the new URL. A 302 (or 307) redirect signals a temporary move, so search engines usually keep the original URL indexed.',
-  },
-  {
-    question: 'Why are multi-hop redirect chains bad for SEO?',
-    answer:
-      'Each extra redirect hop adds latency for visitors and wastes crawl budget for search engines. Aim to point every old URL directly to the final 200 OK destination in a single 301 hop.',
-  },
-  {
-    question: 'Why does the browser block some live cross-origin URL checks?',
-    answer:
-      'Modern browsers enforce CORS security so web pages cannot silently read private HTTP headers from other domains. Running curl -sIL in your terminal and pasting the output into Analyze Redirect Chain lets you inspect every single hop privately.',
-  },
-  {
-    question: 'Does this tool store or log the URLs or headers I paste?',
-    answer:
-      'No. Header parsing runs 100% locally in your browser using JavaScript. Nothing is uploaded or logged on any server.',
-  },
-  {
-    question: 'Is the Redirect Checker free to use?',
-    answer:
-      'Yes. It is completely free with no account, no sign-up, and no limits.',
-  },
+const FAQS: FAQItem[] = [
+  {question: 'How do I check a redirect?', answer: 'Enter the address and press Check redirects. Each step is listed with its status code and destination.'},
+  {question: 'What is the difference between 301 and 302?', answer: '301 means the page moved permanently. 302 means the move is temporary.'},
+  {question: 'What is a redirect chain?', answer: 'One redirect leading to another. Point the first address straight to the final one.'},
+  {question: 'Does it follow JavaScript or meta refresh redirects?', answer: 'No. It follows HTTP redirects only.'},
+  {question: 'Why can a result differ from my browser?', answer: 'Some sites respond differently by country, device, login or cookies, and some block automated requests.'},
+  {question: 'Is the URL sent to a server?', answer: 'Yes. In Check a URL, our server receives the address and requests it. Do not enter private links. Pasted headers stay in your browser.'},
+  {question: 'Is the Redirect Checker free?', answer: 'Yes. It is free and needs no account.'},
 ];
 
-const STATUS_CODE_GUIDE: Array<{ code: string; meaning: string }> = [
-  { code: '200 OK', meaning: 'Final destination loaded normally.' },
-  { code: '301 / 308', meaning: 'Permanent redirect — preferred for SEO migrations.' },
-  { code: '302 / 307', meaning: 'Temporary redirect — use only for short-term moves.' },
-  { code: '404 / 410', meaning: 'Broken or removed destination — fix or redirect to a live page.' },
-];
+const CODES = [['301', 'Moved permanently'], ['302', 'Found (temporary)'], ['307', 'Temporary, keeps the request method'], ['308', 'Permanent, keeps the request method']];
 
 export function RedirectCheckerPage() {
   useEffect(() => {
+    const url = `${SITE_CONFIG.url}/redirect-checker`;
     applyPageSeo({
-      title: 'Free Redirect Checker & HTTP Chain Analyzer (301/302) | VerdiTools',
-      description:
-        'Trace 301 and 302 redirect chains, spot redirect loops, and inspect HTTP status codes locally in your browser. Free and private.',
+      title: 'Redirect Checker: Test 301 & 302 Redirects | VerdiTools',
+      description: 'Check where a URL redirects, see every step and status code, and find chains and loops. Free, no sign-up.',
       path: '/redirect-checker',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'VerdiTools Redirect Checker',
-          url: `${SITE_CONFIG.url}/redirect-checker`,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Any',
-          description:
-            'Free browser-based HTTP redirect chain analyzer to inspect 301, 302, 307, 308 hops, detect loops, and check final destinations.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.url}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'SEO Tools',
-              item: `${SITE_CONFIG.url}/categories#seo`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: 'Redirect Checker',
-              item: `${SITE_CONFIG.url}/redirect-checker`,
-            },
-          ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: REDIRECT_FAQS.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
+        {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'VerdiTools Redirect Checker', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/`},
+          {'@type': 'ListItem', position: 2, name: 'Redirect Checker', item: url},
+        ]},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({'@type': 'Question', name: f.question, acceptedAnswer: {'@type': 'Answer', text: f.answer}}))},
       ],
     });
   }, []);
 
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-[1040px] px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <Breadcrumb
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'SEO Tools', href: '/categories#seo' },
-            { label: 'Redirect Checker' },
-          ]}
-        />
-
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.15rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.005em] text-[#14532D]">
-            Redirect Checker
-          </h1>
-          <p className="mt-2.5 text-[16px] leading-relaxed text-[#6B7280]">
-            Inspect 301/302 redirect hops, catch multi-hop chains and loops, and
-            verify final HTTP status codes right in your browser.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <RedirectChecker />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
-        <AdPlaceholder
-          slotId="redirect-checker-mid"
-          format="horizontal"
-          className="my-8"
-        />
+    <main className="bg-[#E8F3EC]">
+      <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'SEO Tools', href: '/categories#seo'}, {label: 'Redirect Checker'}]} />
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">Redirect Checker</h1>
+        <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Follow a URL step by step and see where it really ends up.</p>
+        <RedirectChecker />
       </div>
 
-      <article className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-12 text-[16px] leading-[1.8] text-[#374151]">
-          <section>
-            <h2 className={H2_CLASS}>Why Check Redirect Chains?</h2>
-            <p className="mt-3">
-              During site redesigns, HTTPS migrations, or URL cleanups, old redirects
-              often stack on top of each other. Checking your redirect path ensures
-              visitors and search engines land on the right 200 OK page in a single
-              permanent hop.
-            </p>
-          </section>
+      <div className="mx-auto max-w-[1100px] px-4 sm:px-6"><AdPlaceholder slotId="redirect-below-tool" /></div>
 
-          <section>
-            <h2 className={H2_CLASS}>Common HTTP Status Codes</h2>
-            <div className={TABLE_WRAP_CLASS}>
-              <table className={TABLE_CLASS}>
-                <thead className={THEAD_CLASS}>
-                  <tr>
-                    <th className={TH_CLASS}>Status Code</th>
-                    <th className={TH_CLASS}>SEO Meaning</th>
-                  </tr>
-                </thead>
-                <tbody className={TBODY_CLASS}>
-                  {STATUS_CODE_GUIDE.map((row) => (
-                    <tr key={row.code}>
-                      <td className="px-4 py-3 font-mono text-sm font-medium text-[#14532D]">
-                        {row.code}
-                      </td>
-                      <td className="px-4 py-3 text-[#6B7280]">{row.meaning}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <article className="mx-auto max-w-[860px] space-y-6 px-4 py-10 leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>Redirect status codes</h2>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+            {CODES.map(([code, meaning]) => (
+              <div key={code} className="rounded-xl border-t-4 border-[#14532D] bg-[#F0FDF4] p-4">
+                <dt className="font-mono text-lg font-bold text-[#052E16]">{code}</dt>
+                <dd className="mt-1 text-sm">{meaning}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4">Google explains <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" target="_blank" rel="noopener noreferrer" className={LINK}>redirects and search</a>. Related tools: <Link href="/sitemap-generator" className={LINK}>Sitemap Generator</Link> and <Link href="/robots-txt-generator" className={LINK}>Robots.txt Generator</Link>.</p>
+        </section>
 
-          <section>
-            <h2 className={H2_CLASS}>Private by Design</h2>
-            <p className="mt-3">
-              Header analysis runs 100% locally in your browser. Nothing is uploaded,
-              stored, or logged on any server.
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
-            <h2 className="font-display text-[22px] font-medium text-[#14532D]">
-              Updating your sitemap or robots.txt after a migration?
-            </h2>
-            <p className="mt-2 text-[15px] text-[#6B7280]">
-              Rebuild clean URLs in the{' '}
-              <Link href="/sitemap-generator" className={LINK_CLASS}>
-                XML Sitemap Generator
-              </Link>{' '}
-              or update crawler rules in the{' '}
-              <Link href="/robots-txt-generator" className={LINK_CLASS}>
-                Robots.txt Generator
-              </Link>
-              .
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                href="/sitemap-generator"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#166534]"
-              >
-                <span>Open Sitemap Generator</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link
-                href="/robots-txt-generator"
-                className="vt-transition inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:border-[#bbf7d0] hover:bg-[#F0FDF4] hover:text-[#14532D]"
-              >
-                <span>Open Robots.txt Generator</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Fixing Redirect Chains</h2>
-            <p className="mt-4 leading-[1.75]">
-              Point old addresses straight to the final page and update internal links to use it. Use 301 or
-              308 for permanent moves, and 302 or 307 for temporary ones. When your browser cannot read
-              another site’s headers, run the curl command shown and paste the result here.
-            </p>
-          </section>
-
-          <section>
-            <h2 className={H2_CLASS}>Frequently Asked Questions</h2>
-            <div className="mt-5">
-              <FAQ items={REDIRECT_FAQS} />
-            </div>
-          </section>
-        </div>
+        <section className={CARD}>
+          <h2 className={`${H2} mb-5`}>Frequently asked questions</h2>
+          <FAQ items={FAQS} defaultOpenIndex={0} />
+        </section>
       </article>
     </main>
   );

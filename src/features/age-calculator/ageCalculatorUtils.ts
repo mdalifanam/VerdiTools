@@ -132,6 +132,7 @@ function getChineseZodiac(year: number): string {
 }
 
 function getGenerationLabel(year: number): string {
+  if (year >= 2025) return 'Generation Beta';
   if (year >= 2013) return 'Generation Alpha';
   if (year >= 1997) return 'Generation Z';
   if (year >= 1981) return 'Millennial';
@@ -187,21 +188,18 @@ export function calculateAgeDetails(
     };
   }
 
-  // Exact calendar years, months, days
-  let years = ref.year - birth.year;
-  let months = ref.month - birth.month;
-  let days = ref.day - birth.day;
-
-  if (days < 0) {
-    months -= 1;
-    const prevMonth = ref.month === 0 ? 11 : ref.month - 1;
-    const prevYear = ref.month === 0 ? ref.year - 1 : ref.year;
-    days += daysInMonth(prevYear, prevMonth);
-  }
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
+  // Count whole months first, then the days left over (month ends are clamped)
+  const monthAnchor = (count: number) => {
+    const index = birth.month + count;
+    const year = birth.year + Math.floor(index / 12);
+    const month = index % 12;
+    return toUtcTimestamp(year, month, Math.min(birth.day, daysInMonth(year, month)));
+  };
+  let wholeMonths = (ref.year - birth.year) * 12 + ref.month - birth.month;
+  if (monthAnchor(wholeMonths) > refMs) wholeMonths -= 1;
+  let years = Math.floor(wholeMonths / 12);
+  let months = wholeMonths % 12;
+  let days = Math.round((refMs - monthAnchor(wholeMonths)) / MS_PER_DAY);
 
   const totalDays = Math.floor((refMs - birthMs) / MS_PER_DAY);
   const totalWeeks = Math.floor(totalDays / 7);
@@ -260,7 +258,7 @@ export function calculateAgeDetails(
   for (const age of ageMilestones) {
     if (age > years) {
       candidates.push({
-        label: `${age}th birthday`,
+        label: `${age}${age % 10 === 1 ? 'st' : 'th'} birthday`,
         ms: getBirthdayTimestamp(birth.year + age, birth.month, birth.day),
       });
     }

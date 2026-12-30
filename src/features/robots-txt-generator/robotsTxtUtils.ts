@@ -51,7 +51,7 @@ export const ROBOTS_PRESETS: RobotsPreset[] = [
     label: 'WordPress',
     config: {
       defaultAccess: 'allow',
-      disallowPaths: '/wp-admin/\n/wp-includes/\n/?s=',
+      disallowPaths: '/wp-admin/\n/?s=',
       allowPaths: '/wp-admin/admin-ajax.php',
       sitemapUrl: 'https://example.com/sitemap_index.xml',
       crawlDelay: '',
