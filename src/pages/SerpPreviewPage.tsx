@@ -42,7 +42,7 @@ const FAQS: FAQItem[] = [
   {
     question: 'Why does Google sometimes rewrite my title tag or meta description?',
     answer:
-      'Google treats your <title> and meta description as strong suggestions, not strict commands. It often rewrites titles that are stuffed with keywords, duplicated across pages, overly long, or out of sync with your visible <h1>. For descriptions, Google frequently pulls a sentence directly from your page body if that sentence answers a specific long-tail query more directly.',
+      'Google treats your <title> and meta description as strong suggestions, not strict commands. It often rewrites titles that are stuffed with keywords, duplicated across pages, overly long, or out of sync with your visible <h2>. For descriptions, Google frequently pulls a sentence directly from your page body if that sentence answers a specific long-tail query more directly.',
   },
   {
     question: 'Does entering a Search keyword improve my ranking?',
