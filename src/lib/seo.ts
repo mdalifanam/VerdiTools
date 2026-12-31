@@ -10,7 +10,7 @@ export interface PageSeoConfig {
 }
 
 const TITLE_OVERRIDES: Record<string, string> = {
-    '/': 'Free Online Tools for Text, Code & SEO | VerdiTools',
+  '/': 'Free Online Tools for Text, Images, Code & SEO | VerdiTools',
   '/html-formatter': 'HTML Formatter, Minifier & Entity Encoder | VerdiTools',
   '/jwt-decoder': 'JWT Decoder: Inspect Header & Payload | VerdiTools',
   '/keyword-density': 'Free Keyword Density Checker (1–3 Words) | VerdiTools',
