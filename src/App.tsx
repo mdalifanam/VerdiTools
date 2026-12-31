@@ -3,6 +3,9 @@ import {Header} from './components/Header';
 import {RelatedTools} from './components/RelatedTools';
 import {RouterProvider, useRouter} from './components/Router';
 import {AboutPage} from './pages/AboutPage';
+import {FaviconGeneratorPage} from './pages/FaviconGeneratorPage';
+import {ImageBase64Page} from './pages/ImageBase64Page';
+import {ImageConverterPage} from './pages/ImageConverterPage';
 import {ImageResizerPage} from './pages/ImageResizerPage';
 import {ImageCompressorPage} from './pages/ImageCompressorPage';
 import {AgeCalculatorPage} from './pages/AgeCalculatorPage';
@@ -72,6 +75,9 @@ const TOOL_PATHS = [
   '/age-calculator',
   '/image-compressor',
   '/image-resizer',
+  '/image-converter',
+  '/image-base64',
+  '/favicon-generator',
 ];
 
 function AppRoutes() {
@@ -139,6 +145,12 @@ function AppRoutes() {
         return <RedirectCheckerPage />;
       case '/seo-slug-generator':
         return <SeoSlugGeneratorPage />;
+      case '/favicon-generator':
+        return <FaviconGeneratorPage />;
+      case '/image-base64':
+        return <ImageBase64Page />;
+      case '/image-converter':
+        return <ImageConverterPage />;
       case '/image-resizer':
         return <ImageResizerPage />;
       case '/image-compressor':
