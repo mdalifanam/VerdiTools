@@ -10,6 +10,8 @@ export interface PageSeoConfig {
 }
 
 const TITLE_OVERRIDES: Record<string, string> = {
+  '/age-calculator': 'Age Calculator: Find Exact Age by Date of Birth | VerdiTools',
+  '/word-counter': 'Word Counter: Free Word Count Checker Online | VerdiTools',
   '/': 'Free Online Tools for Text, Images, Code & SEO | VerdiTools',
   '/html-formatter': 'HTML Formatter, Minifier & Entity Encoder | VerdiTools',
   '/jwt-decoder': 'JWT Decoder: Inspect Header & Payload | VerdiTools',
@@ -18,8 +20,8 @@ const TITLE_OVERRIDES: Record<string, string> = {
   '/redirect-checker': '301/302 Redirect Chain Analyzer | VerdiTools',
   '/regex-tester': 'Regex Tester with Live Highlighting | VerdiTools',
   '/seo-slug-generator': 'SEO Slug Generator (Single & Bulk) | VerdiTools',
-  '/serp-preview': 'Google SERP Snippet Preview Tool | VerdiTools',
-  '/sitemap-generator': 'Free XML Sitemap Generator | VerdiTools',
+  '/serp-preview': 'Free SERP Preview Tool: Google Snippet Checker | VerdiTools',
+  '/sitemap-generator': 'Free XML Sitemap Generator Online | VerdiTools',
   '/text-diff': 'Text Diff Checker: Compare Two Texts | VerdiTools',
   '/text-reverser': 'Text Reverser: Reverse Words & Lines | VerdiTools',
   '/all-tools': 'All Free Online Tools: Text, Code & SEO | VerdiTools',
@@ -29,6 +31,10 @@ const TITLE_OVERRIDES: Record<string, string> = {
 };
 
 const DESCRIPTION_OVERRIDES: Record<string, string> = {
+  '/age-calculator': 'Enter your date of birth to find your exact age in years, months and days, on today or any date. Free age calculator.',
+  '/sitemap-generator': 'Generate an XML sitemap from your list of URLs and download sitemap.xml. Free, no sign-up, removes duplicate pages.',
+  '/serp-preview': 'Free Google SERP tool: preview your title and meta description on mobile and desktop and check their length before you publish.',
+  '/word-counter': 'Check your word count online as you type or paste. Free word counter for words, characters, sentences and reading time. No sign-up.',
   '/all-tools':
     'Browse free online text, developer, SEO and calculator tools. Count words, format JSON, preview search snippets and more, with no sign-up.',
   '/about':

@@ -206,7 +206,7 @@ export function WordCounterPage() {
             ]}
           />
           <h1 className="font-display text-[clamp(2.1rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">
-            Free Online Word Counter
+            Free Word Counter &amp; Word Count Checker
           </h1>
           <p className="mb-7 mt-3 max-w-2xl text-base leading-relaxed text-[#374151]">
             Type or paste your text to count words, characters, sentences, and paragraphs live—plus instant reading time,
@@ -221,6 +221,16 @@ export function WordCounterPage() {
       </div>
 
       <article className="mx-auto max-w-[860px] space-y-6 px-4 py-12 text-base leading-relaxed text-[#1F2937] sm:px-6">
+        <section className={CARD}>
+          <h2 className={H2}>Check Your Word Count Online</h2>
+          <p className="mt-4">
+            To check the number of words, paste your text into the box above. The word count appears at once, next to the character, sentence and paragraph counts. There is no file to upload and no button you have to press.
+          </p>
+          <p className="mt-3">
+            It is a quick word count check for an essay with a word limit, an assignment, a blog post or a job application. Copy the text from Word, Google Docs, an email or a web page, paste it here, and edit until you reach your target.
+          </p>
+        </section>
+
         <section className={CARD}>
           <h2 className={H2}>What This Word Counter Measures</h2>
           <p className="mt-4">

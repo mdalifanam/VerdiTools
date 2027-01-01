@@ -43,7 +43,9 @@ export function AgeCalculatorPage() {
     <main className="bg-[#E8F3EC]">
       <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
         <Breadcrumb items={[{label: 'Home', href: '/'}, {label: 'Everyday Tools', href: '/categories#calculators'}, {label: 'Age Calculator'}]} />
-        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">Age Calculator</h1>
+        <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">
+            Age Calculator by Date of Birth
+          </h1>
         <p className="mb-7 mt-3 max-w-2xl leading-relaxed text-[#374151]">Enter your date of birth to get your exact age in years, months and days.</p>
         <AgeCalculator />
       </div>

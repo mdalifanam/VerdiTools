@@ -198,7 +198,7 @@ export function SerpPreviewPage() {
             ]}
           />
           <h1 className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#052E16]">
-            Google SERP Snippet Preview Tool
+            Free Google SERP Preview Tool
           </h1>
           <p className="mb-7 mt-3 max-w-2xl text-base leading-relaxed text-[#374151]">
             Preview your title tag, URL breadcrumb, publish date, and meta description on mobile and desktop search
