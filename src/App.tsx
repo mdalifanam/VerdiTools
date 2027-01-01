@@ -3,6 +3,9 @@ import {Header} from './components/Header';
 import {RelatedTools} from './components/RelatedTools';
 import {RouterProvider, useRouter} from './components/Router';
 import {AboutPage} from './pages/AboutPage';
+import {PercentageCalculatorPage} from './pages/PercentageCalculatorPage';
+import {ImageRotatorPage} from './pages/ImageRotatorPage';
+import {ImageColorPickerPage} from './pages/ImageColorPickerPage';
 import {FaviconGeneratorPage} from './pages/FaviconGeneratorPage';
 import {ImageBase64Page} from './pages/ImageBase64Page';
 import {ImageConverterPage} from './pages/ImageConverterPage';
@@ -78,6 +81,9 @@ const TOOL_PATHS = [
   '/image-converter',
   '/image-base64',
   '/favicon-generator',
+  '/image-color-picker',
+  '/image-rotator',
+  '/percentage-calculator',
 ];
 
 function AppRoutes() {
@@ -145,6 +151,12 @@ function AppRoutes() {
         return <RedirectCheckerPage />;
       case '/seo-slug-generator':
         return <SeoSlugGeneratorPage />;
+      case '/percentage-calculator':
+        return <PercentageCalculatorPage />;
+      case '/image-rotator':
+        return <ImageRotatorPage />;
+      case '/image-color-picker':
+        return <ImageColorPickerPage />;
       case '/favicon-generator':
         return <FaviconGeneratorPage />;
       case '/image-base64':
