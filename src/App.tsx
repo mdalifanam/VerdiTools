@@ -3,6 +3,10 @@ import {Header} from './components/Header';
 import {RelatedTools} from './components/RelatedTools';
 import {RouterProvider, useRouter} from './components/Router';
 import {AboutPage} from './pages/AboutPage';
+import {ProfitMarginCalculatorPage} from './pages/ProfitMarginCalculatorPage';
+import {LoanCalculatorPage} from './pages/LoanCalculatorPage';
+import {GpaCalculatorPage} from './pages/GpaCalculatorPage';
+import {BmiCalculatorPage} from './pages/BmiCalculatorPage';
 import {PercentageCalculatorPage} from './pages/PercentageCalculatorPage';
 import {ImageRotatorPage} from './pages/ImageRotatorPage';
 import {ImageColorPickerPage} from './pages/ImageColorPickerPage';
@@ -84,6 +88,10 @@ const TOOL_PATHS = [
   '/image-color-picker',
   '/image-rotator',
   '/percentage-calculator',
+  '/bmi-calculator',
+  '/gpa-calculator',
+  '/loan-calculator',
+  '/profit-margin-calculator',
 ];
 
 function AppRoutes() {
@@ -151,6 +159,14 @@ function AppRoutes() {
         return <RedirectCheckerPage />;
       case '/seo-slug-generator':
         return <SeoSlugGeneratorPage />;
+      case '/profit-margin-calculator':
+        return <ProfitMarginCalculatorPage />;
+      case '/loan-calculator':
+        return <LoanCalculatorPage />;
+      case '/gpa-calculator':
+        return <GpaCalculatorPage />;
+      case '/bmi-calculator':
+        return <BmiCalculatorPage />;
       case '/percentage-calculator':
         return <PercentageCalculatorPage />;
       case '/image-rotator':
